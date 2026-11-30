@@ -30,6 +30,83 @@ flowchart LR
 控制面（腾讯云 Lighthouse / Dify）与数据面（AutoDL / Ollama）
 分离；LLM 为 Qwen2.5-7B-Instruct Q4_K_M，Embedding 为 bge-m3。
 
+## 核心引擎：Ontology-driven Evidence Gate (本体驱动的证据门禁)
+
+### 1. 本体架构 (Ontology Architecture)
+
+本项目摒弃了将业务逻辑硬编码的传统方式，采用**四层本体架构**，将“能力概念”、“关系依赖”、“校验规则”与“执行引擎”彻底解耦。规则不再是散落在代码里的 `if-else`，而是可配置、可推理的结构化元数据。
+
+```mermaid
+classDiagram
+    class Role {
+        +String role_id
+        +String title
+        +List~String~ domains
+    }
+
+    class SkillNode {
+        +String node_id
+        +String capability_signal
+        +List~String~ evidence_requirements
+        +String status
+    }
+
+    class RuleConstraint {
+        +Int parallel_limit
+        +Enum prerequisite_policy
+        +Enum required_evidence_status
+    }
+
+    class Evidence {
+        +String evidence_id
+        +String repo_url
+        +String commit_hash
+        +Enum status(verified/warn/rejected)
+    }
+
+    Role "1" *-- "many" SkillNode : 包含
+    SkillNode "1" -- "many" SkillNode : 依赖 (strong/moderate)
+    SkillNode "1" *-- "many" Evidence : 需要提供
+    RuleConstraint ..> SkillNode : 门禁约束
+    RuleConstraint ..> Evidence : 状态判定
+```
+概念层 (Conceptual)：定义岗位（Role）、技能节点（SkillNode）及其能力信号。
+
+关系层 (Relational)：定义节点间的强/弱依赖（Strong/Moderate）及证据迁移通道。
+
+规则层 (Axiomatic)：定义全局约束（如 parallel_limit=2，evidence_gate=verified）。
+
+实例层 (Instance)：用户提交的真实代码、文档和运行轨迹，作为 Evidence 实例被 AI 校验。
+
+### 2. 自动化门禁流转 (Pipeline Flow)
+
+本项目不仅是一张静态图谱，更是一个自动化的能力审查引擎。基于 YAML 定义岗位能力本体，结合 LLM 强制 JSON 输出，构建了“规则约束 + AI 审查 + 真实 Git/Trace 追溯”的三重门禁系统，实现了从“代码提交”到“能力认证”的自动化闭环。
+
+```mermaid
+flowchart TD
+    Submit["提交证据 (代码/文档/Trace)"] --> AIReview["AI 审查器 (DeepSeek/Claude)"]
+    AIReview -->|"提取 JSON 结果"| Gate{"本体规则门禁 (Rule Engine)"}
+    Gate -->|"parallel_limit = 2"| Check1["并发校验"]
+    Gate -->|"prerequisite_policy"| Check2["前置卡点预警"]
+    Gate -->|"evidence_gate"| Check3["证据状态门禁 (verified/warn)"]
+    
+    Check1 --> Result{"认证结果"}
+    Check2 --> Result
+    Check3 --> Result
+    Result -->|"Pass"| Unlock["解锁节点 A1"]
+    Result -->|"Reject"| Feedback["输出缺失信号 (missing_signals) 供迭代"]
+```
+## 核心实现文件：
+
+graph/rules.yaml：Ontology 运行时约束（并行限制、门禁标准）。
+
+scripts/rule_engine.py：轻量级本体规则引擎。
+
+scripts/evidence_checker.py：基于 LLM 的结构化代码审查器。
+
+scripts/agent_workflow.py：具备重试与降级机制的 Agent 编排实现。
+
+scripts/pipeline_test.py：将规则引擎与 AI 审查串联的自动化测试流。
 
 ## 核心应用证据 (Dify Apps)
 本项目不仅定义了图谱，还通过真实的 Dify 工作流跑通了业务闭环。以下应用导出了完整的 DSL 与架构决策文档：

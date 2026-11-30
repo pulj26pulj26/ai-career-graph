@@ -21,11 +21,14 @@ class OntologyRuleEngine:
 
     def check_parallel_limit(self, active_nodes, target_node_id):
         """校验：并行激活的节点数量是否超限"""
+        # 修复：先检查重复激活
+        if target_node_id in active_nodes:
+            return False, f"⚠️ 重复激活：节点 {target_node_id} 已经在激活列表中。"
+            
         limit = self.rules.get("parallel_limit", 2)
         if len(active_nodes) >= limit:
             return False, f"⛔ 并行超限：规则限制最多同时激活 {limit} 个节点，当前已激活 {len(active_nodes)} 个。"
-        if target_node_id in active_nodes:
-            return False, f"⚠️ 重复激活：节点 {target_node_id} 已经在激活列表中。"
+            
         return True, "✅ 并行限制通过。"
 
     def check_prerequisite_warning(self, target_node_id):
@@ -93,12 +96,13 @@ if __name__ == "__main__":
     print("\n" + "="*50)
     print("🧪 测试 3：证据门禁规则 (evidence_gate)")
     print("="*50)
-    # 场景 A：假设 A1 的证据是 warn 状态，尝试解锁 A2
-    user_evidences_warn = {"A1": "warn"}
-    success, msg = engine.check_evidence_gate("A2", user_evidences_warn)
-    print(f"场景 A (A1状态=warn): {msg}")
 
-    # 场景 B：假设 A1 的证据是 verified 状态，尝试解锁 A2
-    user_evidences_verified = {"A1": "verified"}
+    # 场景 A：假设 S1 的证据是 warn 状态，尝试解锁 A2
+    user_evidences_warn = {"S1": "warn"}
+    success, msg = engine.check_evidence_gate("A2", user_evidences_warn)
+    print(f"场景 A (S1状态=warn): {msg}")
+
+    # 场景 B：假设 S1 的证据是 verified 状态，尝试解锁 A2
+    user_evidences_verified = {"S1": "verified"}
     success, msg = engine.check_evidence_gate("A2", user_evidences_verified)
-    print(f"场景 B (A1状态=verified): {msg}")
+    print(f"场景 B (S1状态=verified): {msg}")

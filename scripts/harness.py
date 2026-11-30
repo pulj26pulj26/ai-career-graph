@@ -58,6 +58,36 @@ class AIHarness:
                 time.sleep(2 ** attempt)
         return "❌ Claude Opus 5.5 调用失败。"
 
+
+# 在 AIHarness 类中添加这两个方法：
+    def stream_deepseek(self, prompt, system_prompt="You are a helpful AI assistant."):
+        """流式调用 DeepSeek"""
+        response = self.deepseek.chat.completions.create(
+            model="deepseek-chat",
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": prompt}
+            ],
+            stream=True # 开启流式
+        )
+        for chunk in response:
+            if chunk.choices[0].delta.content:
+                yield chunk.choices[0].delta.content
+
+    def stream_claude(self, prompt, system_prompt="You are a helpful AI assistant."):
+        """流式调用 Claude (Atoms)"""
+        response = self.claude.chat.completions.create(
+            model="claude-opus-5-5",
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": prompt}
+            ],
+            stream=True # 开启流式
+        )
+        for chunk in response:
+            if chunk.choices[0].delta.content:
+                yield chunk.choices[0].delta.content
+
 if __name__ == "__main__":
     harness = AIHarness()
     

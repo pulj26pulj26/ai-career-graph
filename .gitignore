@@ -4,3 +4,5 @@
 *.swp
 *.swo
 .ipynb_checkpoints/
+.env
+.venv/

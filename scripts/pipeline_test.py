@@ -29,6 +29,12 @@ def run_pipeline():
     # 新增：获取目录树结构
     import subprocess
     try:
+        tree_out = subprocess.check_output(["tree", "-L", "2", "scripts", "docs"]).decode("utf-8")
+    except Exception:
+        tree_out = "无法获取 tree 结构"        
+        
+    # 新增：自动读取最近的 Git Commit 记录作为证据
+    try:
         # 抓取最近 3 次 commit 的详细记录，并保存到文件作为硬证据
         git_log = subprocess.check_output(["git", "log", "-3", "--pretty=format:%H%n%an%n%s%n%b%n----"]).decode("utf-8").strip()
         os.makedirs("docs/evidence", exist_ok=True)

@@ -63,25 +63,27 @@ class AgentWorkflow:
         return f"⚠️ [系统降级输出] {reason}。请联系人工核查。"
 
 if __name__ == "__main__":
+    import os
     agent = AgentWorkflow()
     
-    print("=== 正常模式运行 ===")
-    # 假设 README.md 存在
+    print("=== 模式 1：正常模式运行 ===")
     result = agent.run("README.md")
-    print(f"\n最终输出:\n{result}")
     
-    print("\n=== 受控失败模式运行 (模拟读取不存在的文件) ===")
-    # 故意读取一个不存在的文件，触发工具调用失败，看系统是否能优雅降级
+    print("\n=== 模式 2：受控失败 1 (工具调用失败) ===")
     fail_result = agent.run("this_file_does_not_exist_123.txt")
-    print(f"\n降级输出:\n{fail_result}")
+    
+    print("\n=== 模式 3：受控失败 2 (模拟 LLM 彻底宕机触发降级) ===")
+    # 用猴子补丁 (Monkey Patching) 模拟大模型 API 彻底瘫痪
+    def broken_llm(prompt):
+        raise Exception("LLM API 连接超时 (模拟彻底宕机)")
+    agent.harness.ask_deepseek = broken_llm
+    llm_fail_result = agent.run("README.md")
     
     print("\n=== 运行轨迹 (Trace) ===")
     for t in agent.trace:
         print(t)
     
-    # 把 trace 落盘作为证据
-    import os
     os.makedirs("docs/evidence", exist_ok=True)
     with open("docs/evidence/a1_trace_log.txt", "w", encoding="utf-8") as f:
         f.write("\n".join(agent.trace))
-    print("\n✅ 运行轨迹已保存至 docs/evidence/a1_trace_log.txt")
+    print("\n✅ 完整的容错轨迹已保存至 docs/evidence/a1_trace_log.txt")

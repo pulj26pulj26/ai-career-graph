@@ -65,11 +65,23 @@ class AgentWorkflow:
 if __name__ == "__main__":
     agent = AgentWorkflow()
     
-    print("=== 正常运行测试 ===")
-    # 确保根目录下有这个文件，比如 README.md
+    print("=== 正常模式运行 ===")
+    # 假设 README.md 存在
     result = agent.run("README.md")
     print(f"\n最终输出:\n{result}")
+    
+    print("\n=== 受控失败模式运行 (模拟读取不存在的文件) ===")
+    # 故意读取一个不存在的文件，触发工具调用失败，看系统是否能优雅降级
+    fail_result = agent.run("this_file_does_not_exist_123.txt")
+    print(f"\n降级输出:\n{fail_result}")
     
     print("\n=== 运行轨迹 (Trace) ===")
     for t in agent.trace:
         print(t)
+    
+    # 把 trace 落盘作为证据
+    import os
+    os.makedirs("docs/evidence", exist_ok=True)
+    with open("docs/evidence/a1_trace_log.txt", "w", encoding="utf-8") as f:
+        f.write("\n".join(agent.trace))
+    print("\n✅ 运行轨迹已保存至 docs/evidence/a1_trace_log.txt")

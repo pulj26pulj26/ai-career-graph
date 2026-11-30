@@ -1,3 +1,14 @@
+commit d582dd2ff0c3f56009fc408abb8213820d360150
+Author: pulj26pulj26 <pulj26@qq.com>
+Date:   Mon Nov 30 16:39:23 2026 +0800
+
+    fix(test): read git history from file and add env metadata to trace log
+
+ docs/evidence/git_history.txt | 50 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ scripts/agent_workflow.py     | 14 +++++++++++++-
+ scripts/pipeline_test.py      |  7 ++-----
+ 3 files changed, 65 insertions(+), 6 deletions(-)
+
 commit 72bcb52388ad620c44f76737248549b823634ce9
 Author: pulj26pulj26 <pulj26@qq.com>
 Date:   Mon Nov 30 16:34:25 2026 +0800
@@ -39,12 +50,3 @@ Date:   Mon Nov 30 16:23:45 2026 +0800
  docs/a1-architecture-note.md | 20 ++++++--------------
  scripts/pipeline_test.py     | 26 +++++++++++++++++++++-----
  2 files changed, 27 insertions(+), 19 deletions(-)
-
-commit 2f372913f7109b7327c661af3995352d5db1d7dc
-Author: pulj26pulj26 <pulj26@qq.com>
-Date:   Mon Nov 30 16:11:10 2026 +0800
-
-    docs(A1): add LLM-total-failure trace. Decision: chose sequential over routing because strict dependency exists; chose static methods for tools to avoid state pollution.
-
- scripts/agent_workflow.py | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)

@@ -1,3 +1,10 @@
+=== 运行环境与元数据 ===
+运行时间: 2026-11-30 16:39:30
+操作系统: Linux 5.15.0-78-generic
+Python版本: 3.12.3
+执行命令: python scripts/agent_workflow.py
+==========================
+
 [INFO] Workflow Start: Target: README.md
 [SUCCESS] Step 1: ReadFile: Read 3147 chars.
 [INFO] Step 2: LLM Processing: Attempt 1

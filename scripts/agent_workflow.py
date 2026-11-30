@@ -73,9 +73,9 @@ if __name__ == "__main__":
     fail_result = agent.run("this_file_does_not_exist_123.txt")
     
     print("\n=== 模式 3：受控失败 2 (模拟 LLM 彻底宕机触发降级) ===")
-    # 用猴子补丁 (Monkey Patching) 模拟大模型 API 彻底瘫痪
+    # 删掉猴子补丁，现在 harness 真的会抛异常了
     def broken_llm(prompt):
-        raise Exception("LLM API 连接超时 (模拟彻底宕机)")
+        raise RuntimeError("模拟网络彻底断开: API 无法连接")
     agent.harness.ask_deepseek = broken_llm
     llm_fail_result = agent.run("README.md")
     

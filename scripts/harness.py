@@ -36,7 +36,8 @@ class AIHarness:
             except Exception as e:
                 print(f"⚠️ 调用失败，第 {attempt + 1} 次重试... 错误: {e}")
                 time.sleep(2 ** attempt)
-        return "❌ DeepSeek 调用失败。"
+        # return "❌ DeepSeek 调用失败。"
+        raise RuntimeError("❌ DeepSeek 调用失败，已达最大重试次数。")
 
     def ask_claude(self, prompt, system_prompt="You are a helpful AI assistant.", max_retries=3):
         """调用 Claude Opus 5.5 (通过 Atoms OpenAI 兼容网关)"""
@@ -56,7 +57,8 @@ class AIHarness:
             except Exception as e:
                 print(f"⚠️ 调用失败，第 {attempt + 1} 次重试... 错误: {e}")
                 time.sleep(2 ** attempt)
-        return "❌ Claude Opus 5.5 调用失败。"
+        # return "❌ Claude Opus 5.5 调用失败。"
+        raise RuntimeError("❌ Claude 调用失败，已达最大重试次数。")
 
 
 # 在 AIHarness 类中添加这两个方法：

@@ -5,3 +5,11 @@
 [INFO] Workflow Start: Target: this_file_does_not_exist_123.txt
 [FAILED] Step 1: ReadFile: 文件不存在: this_file_does_not_exist_123.txt
 [WARN] Fallback Triggered: 工具调用失败，无法读取源文件。
+[INFO] Workflow Start: Target: README.md
+[SUCCESS] Step 1: ReadFile: Read 3147 chars.
+[INFO] Step 2: LLM Processing: Attempt 1
+[WARN] Step 2: LLM Processing: LLM 调用异常: LLM API 连接超时 (模拟彻底宕机)
+[INFO] Step 2: LLM Processing: Attempt 2
+[WARN] Step 2: LLM Processing: LLM 调用异常: LLM API 连接超时 (模拟彻底宕机)
+[FATAL] Step 2: LLM Processing: LLM 达到最大重试次数。
+[WARN] Fallback Triggered: LLM 调用彻底失败，已触发降级。

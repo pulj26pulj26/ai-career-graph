@@ -11,13 +11,27 @@ def run_pipeline():
     node_id = "A1"
     
     print("================ 阶段 1：打包证据并请求审查 ================")
-    
+
+    # 1. 读取核心代码
     with open("scripts/agent_workflow.py", "r", encoding="utf-8") as f:
         code_content = f.read()
+    with open("scripts/harness.py", "r", encoding="utf-8") as f:
+        harness_content = f.read()
+
+    # 2. 读取架构说明文档    
     with open("docs/a1-architecture-note.md", "r", encoding="utf-8") as f:
         doc_content = f.read()
+
+    # 3. 读取刚刚生成的失败日志
     with open("docs/evidence/a1_trace_log.txt", "r", encoding="utf-8") as f:
         trace_content = f.read()
+
+    # 新增：获取目录树结构
+    import subprocess
+    try:
+        tree_out = subprocess.check_output(["tree", "-L", "2", "scripts", "docs"]).decode("utf-8")
+    except Exception:
+        tree_out = "无法获取 tree 结构"        
         
     # 新增：自动读取最近的 Git Commit 记录作为证据
     try:
@@ -25,10 +39,12 @@ def run_pipeline():
     except Exception:
         git_log = "未获取到 Git Commit"
 
-    submission = "### 1. Python 代码实现\n```python\n" + code_content + "\n```\n\n"
-    submission += "### 2. 架构设计说明 (README)\n" + doc_content + "\n\n"
-    submission += "### 3. 运行轨迹日志 (包含受控失败的降级证据)\n```text\n" + trace_content + "\n```\n\n"
-    submission += "### 4. 最近的 Git Commit 记录 (决策记录)\n```text\n" + git_log + "\n```"
+    submission = "### 1. 仓库目录结构\n```text\n" + tree_out + "\n```\n\n"
+    submission += "### 2. 核心代码实现\n**agent_workflow.py**\n```python\n" + code_content + "\n```\n"
+    submission += "**底层依赖 harness.py**\n```python\n" + harness_content + "\n```\n\n"
+    submission += "### 3. 架构设计说明 (README)\n" + doc_content + "\n\n"
+    submission += "### 4. 运行轨迹日志 (包含受控失败的降级证据)\n```text\n" + trace_content + "\n```\n\n"
+    submission += "### 5. 最近的 Git Commit 记录 (决策记录)\n```text\n" + git_log + "\n```"
     
     review_result = checker.review_evidence(node_id, submission)
     ai_status = review_result.get("status")

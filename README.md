@@ -1,7 +1,15 @@
 # AI Career Graph MVP
 
-一句话定位：以 GitHub 为原生证据载体的 AI 职业岗位图谱，
-用可追溯的工程决策（而非课程证书）作为能力通关判定。
+一句话定位：以 GitHub 为原生证据载体的 AI 职业岗位图谱，用可追溯的工程决策（而非课程证书）作为能力通关判定。
+
+## 🎬 产品演示 (Demo)
+
+![Web Console Demo](docs/assets/web_console_demo.png)
+
+项目不仅包含底层的图谱本体与审查引擎，还内置了基于 Streamlit 的可视化架构控制台。
+- **双模型驱动**：支持动态切换 DeepSeek 与 Claude。
+- **状态感知**：通过动态上下文装配（Dynamic Context Assembly），让大模型实时掌握图谱通关进度与项目全貌。
+- **一键审查**：在网页端即可提交代码，实时查看 AI 审查与规则门禁的裁决过程。
 
 ## 架构
 

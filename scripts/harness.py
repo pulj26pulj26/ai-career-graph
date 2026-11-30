@@ -19,8 +19,24 @@ class AIHarness:
             base_url=os.getenv("CLAUDE_BASE_URL")
         )
 
+    # 在 AIHarness 类里加一个方法
+    def _get_system_prompt(self, base_prompt):
+        """自动装配项目上下文"""
+        context_path = "PROJECT_CONTEXT.md"
+        if os.path.exists(context_path):
+            with open(context_path, "r", encoding="utf-8") as f:
+                context = f.read()
+            return f"【当前项目背景信息】\n{context}\n\n【你的角色与指令】\n{base_prompt}"
+        return base_prompt
+
+    # 修改 ask_deepseek 和 stream_deepseek，在第一行加上：
+    # system_prompt = self._get_system_prompt(system_prompt)
+
+    # ================= 普通调用 =================    
     def ask_deepseek(self, prompt, system_prompt="You are a helpful AI assistant.", max_retries=3):
-        """调用 DeepSeek (带重试机制)"""
+        # 自动注入项目背景
+        system_prompt = self._get_system_prompt(system_prompt)
+        
         print("🧠 [Harness] 正在路由至 DeepSeek...")
         for attempt in range(max_retries):
             try:
@@ -36,11 +52,13 @@ class AIHarness:
             except Exception as e:
                 print(f"⚠️ 调用失败，第 {attempt + 1} 次重试... 错误: {e}")
                 time.sleep(2 ** attempt)
-        # return "❌ DeepSeek 调用失败。"
-        raise RuntimeError("❌ DeepSeek 调用失败，已达最大重试次数。")
+        return "❌ DeepSeek 调用失败。"
 
     def ask_claude(self, prompt, system_prompt="You are a helpful AI assistant.", max_retries=3):
         """调用 Claude Opus 5.5 (通过 Atoms OpenAI 兼容网关)"""
+        # 自动注入项目背景
+        system_prompt = self._get_system_prompt(system_prompt)
+        
         print("🎨 [Harness] 正在路由至 Claude Opus 5.5 (via Atoms)...")
         for attempt in range(max_retries):
             try:
@@ -57,39 +75,39 @@ class AIHarness:
             except Exception as e:
                 print(f"⚠️ 调用失败，第 {attempt + 1} 次重试... 错误: {e}")
                 time.sleep(2 ** attempt)
-        # return "❌ Claude Opus 5.5 调用失败。"
-        raise RuntimeError("❌ Claude 调用失败，已达最大重试次数。")
+        return "❌ Claude Opus 5.5 调用失败。"
 
-
-# 在 AIHarness 类中添加这两个方法：
+    # ================= 流式调用 (打字机效果) =================
     def stream_deepseek(self, prompt, system_prompt="You are a helpful AI assistant."):
-        """流式调用 DeepSeek"""
+        system_prompt = self._get_system_prompt(system_prompt)
         response = self.deepseek.chat.completions.create(
             model="deepseek-chat",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt}
             ],
-            stream=True # 开启流式
+            stream=True
         )
         for chunk in response:
             if chunk.choices[0].delta.content:
                 yield chunk.choices[0].delta.content
 
     def stream_claude(self, prompt, system_prompt="You are a helpful AI assistant."):
-        """流式调用 Claude (Atoms)"""
+        system_prompt = self._get_system_prompt(system_prompt)
         response = self.claude.chat.completions.create(
             model="claude-opus-5-5",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt}
             ],
-            stream=True # 开启流式
+            max_tokens=8192,
+            stream=True
         )
         for chunk in response:
             if chunk.choices[0].delta.content:
                 yield chunk.choices[0].delta.content
 
+                
 if __name__ == "__main__":
     harness = AIHarness()
     

@@ -64,6 +64,10 @@ class AgentWorkflow:
 
 if __name__ == "__main__":
     import os
+    import platform
+    import sys
+    from datetime import datetime
+    
     agent = AgentWorkflow()
     
     print("=== 模式 1：正常模式运行 ===")
@@ -85,5 +89,13 @@ if __name__ == "__main__":
     
     os.makedirs("docs/evidence", exist_ok=True)
     with open("docs/evidence/a1_trace_log.txt", "w", encoding="utf-8") as f:
+        # 新增：在日志头部写入时间戳、环境、运行命令
+        f.write("=== 运行环境与元数据 ===\n")
+        f.write(f"运行时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+        f.write(f"操作系统: {platform.system()} {platform.release()}\n")
+        f.write(f"Python版本: {sys.version.split()[0]}\n")
+        f.write("执行命令: python scripts/agent_workflow.py\n")
+        f.write("==========================\n\n")
+        
         f.write("\n".join(agent.trace))
-    print("\n✅ 完整的容错轨迹已保存至 docs/evidence/a1_trace_log.txt")
+    print("\n✅ 带时间戳与环境的完整轨迹已保存至 docs/evidence/a1_trace_log.txt")

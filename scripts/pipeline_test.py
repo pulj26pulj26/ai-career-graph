@@ -35,11 +35,8 @@ def run_pipeline():
         
     # 新增：自动读取最近的 Git Commit 记录作为证据
     try:
-        # 抓取最近 3 次 commit 的详细记录，并保存到文件作为硬证据
-        git_log = subprocess.check_output(["git", "log", "-3", "--pretty=format:%H%n%an%n%s%n%b%n----"]).decode("utf-8").strip()
-        os.makedirs("docs/evidence", exist_ok=True)
-        with open("docs/evidence/git_history.txt", "w", encoding="utf-8") as f:
-            f.write(git_log)
+        with open("docs/evidence/git_history.txt", "r", encoding="utf-8", errors="ignore") as f:
+            git_log = f.read()
     except Exception:
         git_log = "未获取到 Git Commit"
 

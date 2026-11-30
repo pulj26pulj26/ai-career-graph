@@ -1,0 +1,50 @@
+commit 72bcb52388ad620c44f76737248549b823634ce9
+Author: pulj26pulj26 <pulj26@qq.com>
+Date:   Mon Nov 30 16:34:25 2026 +0800
+
+    fix(harness): raise exception on max retries to make agent fallback reachable
+
+ docs/evidence/a1_trace_log.txt | 4 ++--
+ scripts/pipeline_test.py       | 6 ++++++
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+commit c12056af063483a98357e2a0771175206718ec67
+Author: pulj26pulj26 <pulj26@qq.com>
+Date:   Mon Nov 30 16:31:52 2026 +0800
+
+    fix(harness): raise exception on max retries to make agent fallback reachable
+
+ docs/a1-architecture-note.md   |  9 ++++++---
+ docs/evidence/a1_trace_log.txt | 10 +++++++++-
+ scripts/agent_workflow.py      |  4 ++--
+ scripts/harness.py             |  6 ++++--
+ scripts/pipeline_test.py       | 14 ++++++--------
+ 5 files changed, 27 insertions(+), 16 deletions(-)
+
+commit cd272a207d4e926f898e59725e627de6c8bbb303
+Author: pulj26pulj26 <pulj26@qq.com>
+Date:   Mon Nov 30 16:23:45 2026 +0800
+
+    arch(A1): decision to use sequential over routing (no branching needed) and parallel (strict data dependency barrier exists)
+
+ docs/a1-architecture-note.md | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 66c2b318de33e01d3512fc333a378c15171730a7
+Author: pulj26pulj26 <pulj26@qq.com>
+Date:   Mon Nov 30 16:23:45 2026 +0800
+
+    docs(A1): update architecture note and pipeline test structure
+
+ docs/a1-architecture-note.md | 20 ++++++--------------
+ scripts/pipeline_test.py     | 26 +++++++++++++++++++++-----
+ 2 files changed, 27 insertions(+), 19 deletions(-)
+
+commit 2f372913f7109b7327c661af3995352d5db1d7dc
+Author: pulj26pulj26 <pulj26@qq.com>
+Date:   Mon Nov 30 16:11:10 2026 +0800
+
+    docs(A1): add LLM-total-failure trace. Decision: chose sequential over routing because strict dependency exists; chose static methods for tools to avoid state pollution.
+
+ scripts/agent_workflow.py | 20 +++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)

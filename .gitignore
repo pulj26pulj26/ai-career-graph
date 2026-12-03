@@ -1,10 +1,17 @@
-*.swp
-*.swo
-*.swp
-*.swp
-*.swo
-.ipynb_checkpoints/
-.env
-.venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+
+# 环境变量 (防止 API Key 泄露)
+.env
+
+# 云穿透工具二进制
+cloudflared
+ngrok
+
+# 其他
+.DS_Store
+*.log

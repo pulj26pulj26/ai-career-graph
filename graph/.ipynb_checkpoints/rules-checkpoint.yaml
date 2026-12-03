@@ -1,0 +1,18 @@
+# 图谱运行时的本体约束规则
+
+# 1. 并行约束
+# 用户同时激活的节点不能超过此上限
+parallel_limit: 2
+
+# 2. 前置依赖策略
+# 定义了当用户尝试进入一个节点时，针对不同强度的依赖边采取的行动
+# warn_and_allow: 允许进入，但返回警告（卡点预警）
+# block: 直接阻断（本项目暂不采用）
+prerequisite_policy:
+  strong: "warn_and_allow"
+  moderate: "silent_allow"
+
+# 3. 证据门禁
+# 决定节点是否能被“通关解锁”的条件
+evidence_gate:
+  required_status_for_unlock: "verified"  # 证据必须是 verified 状态（warn 或 missing 均不可解锁）

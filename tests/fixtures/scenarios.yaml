@@ -1,0 +1,26 @@
+- id: primary_flaky_then_ok
+  description: 主模型两次限流后成功
+  primary: { behaviors: [rate_limit, rate_limit, ok] }
+  fallback: { behaviors: [ok] }
+  expect:
+    success: true
+    degraded: false
+    primary_calls: 3
+    fallback_calls: 0
+
+- id: primary_timeout_fallback_ok
+  description: 主模型超时，备用接管
+  primary: { behaviors: [timeout] }
+  fallback: { behaviors: [ok] }
+  expect:
+    success: true
+    degraded: true
+    fallback_calls: 1
+
+- id: all_models_down
+  description: 双模型全挂，结构化失败
+  primary: { behaviors: [server_error] }
+  fallback: { behaviors: [server_error] }
+  expect:
+    success: false
+    raises: "AllModelsFailed"

@@ -4,7 +4,26 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 load_dotenv()
+# 新增异常体系
+class LLMError(Exception): pass
+class RateLimitError(LLMError): pass
+class ServerError(LLMError): pass
 
+# 新增全局指标记录器
+class RealMetrics:
+    def __init__(self):
+        self.primary_calls = 0
+        self.primary_failures = 0
+        self.fallback_successes = 0
+
+    def get_report(self):
+        return {
+            "primary_calls": self.primary_calls,
+            "primary_failure_rate": self.primary_failures / max(1, self.primary_calls),
+            "fallback_successes": self.fallback_successes
+        }
+
+GLOBAL_METRICS = RealMetrics()
 class AIHarness:
     def __init__(self):
         # 初始化 DeepSeek 客户端
@@ -19,77 +38,96 @@ class AIHarness:
             base_url=os.getenv("CLAUDE_BASE_URL")
         )
 
-    def ask_deepseek(self, prompt, system_prompt="You are a helpful AI assistant.", max_retries=3):
-        """调用 DeepSeek (带重试机制)"""
-        print("🧠 [Harness] 正在路由至 DeepSeek...")
+    # 在 AIHarness 类里加一个方法
+    def _get_system_prompt(self, base_prompt):
+        """自动装配项目上下文"""
+        context_path = "PROJECT_CONTEXT.md"
+        if os.path.exists(context_path):
+            with open(context_path, "r", encoding="utf-8") as f:
+                context = f.read()
+            return f"【当前项目背景信息】\n{context}\n\n【你的角色与指令】\n{base_prompt}"
+        return base_prompt
+
+    # 修改 ask_deepseek 和 stream_deepseek，在第一行加上：
+    # system_prompt = self._get_system_prompt(system_prompt)
+
+    # ================= 普通调用 =================    
+    def ask_deepseek(self, prompt, system_prompt="...", max_retries=3):
+        system_prompt = self._get_system_prompt(system_prompt)
+        GLOBAL_METRICS.primary_calls += 1
+        
         for attempt in range(max_retries):
             try:
                 response = self.deepseek.chat.completions.create(
                     model="deepseek-chat",
-                    messages=[
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": prompt}
-                    ],
-                    temperature=0.3
+                    messages=[{"role": "system", "content": system_prompt}, {"role": "user", "content": prompt}]
                 )
                 return response.choices[0].message.content
             except Exception as e:
-                print(f"⚠️ 调用失败，第 {attempt + 1} 次重试... 错误: {e}")
+                # 【核心修复】无论如何，只要抛出异常，就计入失败
+                if attempt == max_retries - 1:
+                    GLOBAL_METRICS.primary_failures += 1
+                    if "429" in str(e): raise RateLimitError("Rate Limit")
+                    elif "500" in str(e) or "503" in str(e): raise ServerError("Server Error")
+                    else: raise LLMError(f"Max retries exceeded: {e}")
                 time.sleep(2 ** attempt)
-        # return "❌ DeepSeek 调用失败。"
-        raise RuntimeError("❌ DeepSeek 调用失败，已达最大重试次数。")
 
     def ask_claude(self, prompt, system_prompt="You are a helpful AI assistant.", max_retries=3):
-        """调用 Claude Opus 5.5 (通过 Atoms OpenAI 兼容网关)"""
+        system_prompt = self._get_system_prompt(system_prompt)
         print("🎨 [Harness] 正在路由至 Claude Opus 5.5 (via Atoms)...")
+        
+        GLOBAL_METRICS.primary_calls += 1  # Claude 作为备用时，也算一次实际调用
+        
         for attempt in range(max_retries):
             try:
                 response = self.claude.chat.completions.create(
-                    model="claude-opus-5-5",  # 关键修改：官方标准模型 ID
+                    model="claude-opus-5-5",
                     messages=[
                         {"role": "system", "content": system_prompt},
                         {"role": "user", "content": prompt}
                     ],
-                    max_tokens=8192,  # Opus 5.5 最大输出 128K，8192 够用且安全
-                    # 注意：Opus 5.5 的 temperature 参数已被弃用，直接移除
+                    max_tokens=8192,
                 )
                 return response.choices[0].message.content
             except Exception as e:
-                print(f"⚠️ 调用失败，第 {attempt + 1} 次重试... 错误: {e}")
+                # 同样抛出真实异常
+                if "429" in str(e): raise RateLimitError("Rate Limit")
+                elif "500" in str(e) or "503" in str(e): raise ServerError("Server Error")
+                elif attempt == max_retries - 1:
+                    raise LLMError("Claude Max retries exceeded")
                 time.sleep(2 ** attempt)
-        # return "❌ Claude Opus 5.5 调用失败。"
-        raise RuntimeError("❌ Claude 调用失败，已达最大重试次数。")
 
-
-# 在 AIHarness 类中添加这两个方法：
+    # ================= 流式调用 (打字机效果) =================
     def stream_deepseek(self, prompt, system_prompt="You are a helpful AI assistant."):
-        """流式调用 DeepSeek"""
+        system_prompt = self._get_system_prompt(system_prompt)
         response = self.deepseek.chat.completions.create(
             model="deepseek-chat",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt}
             ],
-            stream=True # 开启流式
+            stream=True
         )
         for chunk in response:
             if chunk.choices[0].delta.content:
                 yield chunk.choices[0].delta.content
 
     def stream_claude(self, prompt, system_prompt="You are a helpful AI assistant."):
-        """流式调用 Claude (Atoms)"""
+        system_prompt = self._get_system_prompt(system_prompt)
         response = self.claude.chat.completions.create(
             model="claude-opus-5-5",
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": prompt}
             ],
-            stream=True # 开启流式
+            max_tokens=8192,
+            stream=True
         )
         for chunk in response:
             if chunk.choices[0].delta.content:
                 yield chunk.choices[0].delta.content
 
+                
 if __name__ == "__main__":
     harness = AIHarness()
     

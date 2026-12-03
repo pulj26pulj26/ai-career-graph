@@ -1,0 +1,49 @@
+{
+  "component_metrics": {
+    "primary_calls": 1,
+    "primary_failure_rate": 0.0,
+    "fallback_successes": 0
+  },
+  "structured_failure_taxonomy": {
+    "ToolUnavailable": 1,
+    "AllModelsFailed": 1
+  },
+  "constraint_behavior_comparison": {
+    "Scenario_Normal_Normal": {
+      "baseline": {
+        "degraded": false,
+        "output_shape": "raw_text",
+        "status": "success"
+      },
+      "actual": {
+        "degraded": false,
+        "output_shape": "raw_text",
+        "status": "success"
+      }
+    },
+    "Scenario_ToolFail_ToolUnavailable": {
+      "baseline": {
+        "degraded": false,
+        "output_shape": "raw_text",
+        "status": "success"
+      },
+      "actual": {
+        "degraded": false,
+        "output_shape": "safe_mode_text",
+        "status": "aborted"
+      }
+    },
+    "Scenario_AllFail_AllModelsFailed": {
+      "baseline": {
+        "degraded": false,
+        "output_shape": "raw_text",
+        "status": "success"
+      },
+      "actual": {
+        "degraded": true,
+        "output_shape": "safe_mode_text",
+        "status": "aborted"
+      }
+    }
+  }
+}

@@ -9,6 +9,8 @@ class OntologyRuleEngine:
         self.nodes = self._load_yaml("nodes.yaml", "nodes")
         self.edges = self._load_yaml("edges.yaml", "edges")
         self.rules = self._load_yaml("rules.yaml", None)
+        # 节点目标经验矢量统一从 YAML 读取，单一事实源
+        self.NODE_REQS = self._load_yaml("experience_vector.yaml", "node_requirements")
 
     def _load_yaml(self, filename, root_key):
         filepath = os.path.join(self.graph_dir, filename)
@@ -21,21 +23,20 @@ class OntologyRuleEngine:
 
     def check_parallel_limit(self, active_nodes, target_node_id):
         """校验：并行激活的节点数量是否超限"""
-        # 修复：先检查重复激活
         if target_node_id in active_nodes:
             return False, f"⚠️ 重复激活：节点 {target_node_id} 已经在激活列表中。"
-            
+
         limit = self.rules.get("parallel_limit", 2)
         if len(active_nodes) >= limit:
             return False, f"⛔ 并行超限：规则限制最多同时激活 {limit} 个节点，当前已激活 {len(active_nodes)} 个。"
-            
+
         return True, "✅ 并行限制通过。"
 
     def check_prerequisite_warning(self, target_node_id):
         """校验：进入该节点是否有前置卡点（返回警告列表）"""
         warnings = []
         strong_policy = self.rules.get("prerequisite_policy", {}).get("strong")
-        
+
         for edge in self.edges:
             if edge["to"] == target_node_id and edge["strength"] == "strong":
                 if strong_policy == "warn_and_allow":
@@ -43,12 +44,9 @@ class OntologyRuleEngine:
         return warnings
 
     def check_evidence_gate(self, target_node_id, source_evidence_statuses):
-        """
-        校验：是否有资格解锁该节点。
-        source_evidence_statuses: 字典，格式为 { 'A1': 'verified', 'S2': 'warn' }
-        """
+        """校验：是否有资格解锁该节点。"""
         required_status = self.rules.get("evidence_gate", {}).get("required_status_for_unlock", "verified")
-        
+
         incoming_edges = [e for e in self.edges if e["to"] == target_node_id]
         if not incoming_edges:
             return True, f"✅ 节点 {target_node_id} 无前置依赖，可直接解锁。"
@@ -56,53 +54,63 @@ class OntologyRuleEngine:
         for edge in incoming_edges:
             source_node = edge["from"]
             actual_status = source_evidence_statuses.get(source_node, "missing")
-            
+
             if actual_status != required_status:
                 return False, f"⛔ 证据门禁拒绝：解锁 {target_node_id} 需要 {source_node} 的 {required_status} 证据，但当前状态为 {actual_status}。"
-                
+
         return True, f"✅ 证据门禁通过，允许解锁 {target_node_id}。"
+
+    # ================= 经验矢量评估方法 =================
+    @staticmethod
+    def _normalize_vector(v):
+        """兜底：把旧字段名 evidence 归一到 evidence_strength，防御契约漂移"""
+        if "evidence" in v and "evidence_strength" not in v:
+            v = dict(v)
+            v["evidence_strength"] = v.pop("evidence")
+        return v
+
+    def compute_gap(self, node_id, user_vector):
+        """目标矢量 - 用户矢量 = 能力缺口（分维度）"""
+        user_vector = self._normalize_vector(user_vector)
+        req = self.NODE_REQS.get(node_id, self.NODE_REQS["A1"])
+        gap = {dim: max(0, req[dim] - user_vector.get(dim, 0)) for dim in req}
+        return gap, sum(gap.values())
+
+    def can_unlock_by_vector(self, node_id, user_vector, evidence_status):
+        """通过经验矢量判断是否允许解锁"""
+        if evidence_status != "verified":
+            return False, "❌ 证据尚未 verified"
+
+        gap, total_gap = self.compute_gap(node_id, user_vector)
+
+        # 策略：总缺口 ≤ 2 且 evidence_strength 维度已满足才放行
+        is_evidence_met = gap.get("evidence_strength", 1) == 0
+        return total_gap <= 2 and is_evidence_met, gap
+
 
 # ================= 模拟测试执行 =================
 if __name__ == "__main__":
     engine = OntologyRuleEngine()
-    
-    print("="*50)
-    print("🧪 测试 1：并行限制规则 (parallel_limit = 2)")
-    print("="*50)
-    # 假设用户当前已经激活了 A1 和 S2
-    active = ["A1", "S2"]
-    print(f"当前已激活: {active}")
-    
-    # 测试尝试激活第三个节点 S1
-    success, msg = engine.check_parallel_limit(active, "S1")
-    print(f"尝试激活 S1: {msg}")
-    
-    # 测试尝试激活已经存在的节点 A1
-    success, msg = engine.check_parallel_limit(active, "A1")
-    print(f"尝试激活 A1: {msg}")
 
-    print("\n" + "="*50)
-    print("🧪 测试 2：前置卡点预警 (prerequisite_policy)")
-    print("="*50)
-    # 假设用户尝试直接进入 A2 (强依赖 A1)
-    target = "A2"
-    warnings = engine.check_prerequisite_warning(target)
-    if warnings:
-        for w in warnings:
-            print(w)
-    else:
-        print("✅ 无卡点预警。")
+    print("=" * 50)
+    print("🧪 测试 4：经验矢量缺口分析 (compute_gap)")
+    print("=" * 50)
 
-    print("\n" + "="*50)
-    print("🧪 测试 3：证据门禁规则 (evidence_gate)")
-    print("="*50)
+    # 用与 LLM 契约一致的字段名做 mock，避免“测试绿了但线上挂”的陷阱
+    mock_user_vector = {
+        "complexity": 2,
+        "scale": 1,
+        "uncertainty": 3,
+        "autonomy": 1,
+        "evidence_strength": 2
+    }
 
-    # 场景 A：假设 S1 的证据是 warn 状态，尝试解锁 A2
-    user_evidences_warn = {"S1": "warn"}
-    success, msg = engine.check_evidence_gate("A2", user_evidences_warn)
-    print(f"场景 A (S1状态=warn): {msg}")
+    target_node = "A2"
+    gap, total = engine.compute_gap(target_node, mock_user_vector)
 
-    # 场景 B：假设 S1 的证据是 verified 状态，尝试解锁 A2
-    user_evidences_verified = {"S1": "verified"}
-    success, msg = engine.check_evidence_gate("A2", user_evidences_verified)
-    print(f"场景 B (S1状态=verified): {msg}")
+    print(f"目标节点: {target_node}")
+    print(f"当前用户矢量: {mock_user_vector}")
+    print(f"能力缺口: {gap} | 总缺口分: {total}")
+
+    can_unlock, detail = engine.can_unlock_by_vector(target_node, mock_user_vector, "verified")
+    print(f"是否允许解锁? {can_unlock} | 详情: {detail}")

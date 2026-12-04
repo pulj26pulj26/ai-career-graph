@@ -218,13 +218,13 @@ with tab2:
 
                 # 2. 从规则引擎获取目标矢量
                 target_req_dict = engine.NODE_REQS.get(node_id, engine.NODE_REQS["A1"])
-                # 转为列表，顺序：complexity, scale, uncertainty, autonomy, evidence
+                # 转为列表，顺序：complexity, scale, uncertainty, autonomy, evidence_strength
                 target_scores = [
                     target_req_dict["complexity"],
                     target_req_dict["scale"],
                     target_req_dict["uncertainty"],
                     target_req_dict["autonomy"],
-                    target_req_dict["evidence"]
+                    target_req_dict["evidence_strength"]
                 ]
 
                 # 3. 绘制雷达图

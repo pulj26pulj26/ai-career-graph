@@ -3,62 +3,63 @@ import os
 import time
 import json
 from collections import defaultdict
-from harness import AIHarness, GLOBAL_METRICS, SemanticLossError
+from harness import AIHarness, GLOBAL_METRICS, SemanticLossError, LLMError
 
-class AgentWorkflow:
+class RealAgentWorkflow:
     def __init__(self):
         self.harness = AIHarness()
-        self.audit_logs = [] # 样本级审计库
+        self.trace = []
+        self.ab_test_results = {}
+        self.sample_failures = []
 
-    def run(self, target_file, scenario_id, force_fail=False, token_limit=100):
-        start_time = time.time()
-        prompt = "请用一句话总结以下内容：\n" + "A" * (token_limit * 5) # 故意造长文本以测试截断
+    def log(self, step, status, detail=""):
+        self.trace.append(f"[{status}] {step}: {detail}")
+
+    def run(self, prompt, scenario_name):
+        start = time.time()
+        self.log("Workflow", "INFO", f"Scenario: {scenario_name}")
         
         try:
-            # 走真实业务链路
-            result = self.harness.ask_deepseek(prompt, force_fail=force_fail, token_limit=token_limit)
-            latency = (time.time() - start_time) * 1000
-            return {"status": "success", "latency_ms": round(latency, 2), "result": result}
+            # 真实调用主模型
+            result = self.harness.ask_deepseek(prompt)
+            self.ab_test_results[scenario_name] = {"status": "success", "latency": round(time.time()-start, 2)}
+            return result
             
         except SemanticLossError as e:
-            # 捕获真实的语义丢失异常
-            latency = (time.time() - start_time) * 1000
-            self.audit_logs.append({
-                "sample_id": scenario_id,
-                "expected": "success",
-                "actual": "abort_semantic_loss",
+            # 业务层记录真实的截断样本
+            self.ab_test_results[scenario_name] = {"status": "abort_semantic_loss", "latency": round(time.time()-start, 2)}
+            self.sample_failures.append({
+                "sample_id": scenario_name,
                 "replay_input": prompt[:20] + "...",
-                "error_detail": str(e),
-                "latency_ms": round(latency, 2)
+                "expected": "success",
+                "actual": str(e)
             })
-            return {"status": "abort_semantic_loss", "latency_ms": round(latency, 2)}
+            return "⚠️ [系统拦截] 触发语义丢失截断"
             
-        except Exception as e:
-            # 触发降级 (Fallback)
+        except LLMError as e:
+            # 触发主备降级
+            self.log("Fallback", "WARN", f"DeepSeek Failed: {e}. Switching to Claude...")
             try:
-                result = self.harness.ask_claude(prompt, force_fail=force_fail)
-                GLOBAL_METRICS.fallback_successes += 1
-                latency = (time.time() - start_time) * 1000
-                return {"status": "degraded_success", "latency_ms": round(latency, 2), "result": result}
-            except Exception as ex:
-                latency = (time.time() - start_time) * 1000
-                self.audit_logs.append({
-                    "sample_id": scenario_id,
-                    "expected": "success",
-                    "actual": "all_models_failed",
+                result = self.harness.ask_claude(prompt)
+                self.ab_test_results[scenario_name] = {"status": "degraded_success", "latency": round(time.time()-start, 2)}
+                return result
+            except LLMError as fallback_e:
+                self.ab_test_results[scenario_name] = {"status": "all_models_failed", "latency": round(time.time()-start, 2)}
+                self.sample_failures.append({
+                    "sample_id": scenario_name,
                     "replay_input": prompt[:20] + "...",
-                    "error_detail": f"Primary: {e} | Fallback: {ex}",
-                    "latency_ms": round(latency, 2)
+                    "expected": "success",
+                    "actual": "All models failed"
                 })
-                return {"status": "all_models_failed", "latency_ms": round(latency, 2)}
+                return "⚠️ [系统崩溃] 所有模型均不可用"
 
-    def generate_final_report(self):
-        report = {
+    def generate_report(self):
+        return json.dumps({
             "component_metrics": GLOBAL_METRICS.get_report(),
-            "sample_level_failure_taxonomy": self.audit_logs
-        }
-        return json.dumps(report, indent=2, ensure_ascii=False)
-
+            "ab_test_results": self.ab_test_results,
+            "sample_level_failures": self.sample_failures
+        }, indent=2, ensure_ascii=False)
+        
 if __name__ == "__main__":
     agent = AgentWorkflow()
     

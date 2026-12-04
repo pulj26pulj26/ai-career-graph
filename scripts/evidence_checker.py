@@ -28,25 +28,34 @@ class EvidenceChecker:
 
         reqs_str = "\n".join([f"- {r}" for r in reqs])
         
-        system_prompt = """你是一位极其严格的技术评审专家。
+        system_prompt = """你是一位拥有 15 年经验的架构评审专家。
 你需要审查用户提交的代码/文档，判断其是否满足指定节点的能力要求。
-你必须严格输出 JSON 格式，不要包含任何 Markdown 代码块符号（如 ```json ），直接输出纯 JSON 字符串。
-JSON 结构必须包含以下三个字段：
+你必须严格输出 JSON 格式，不要包含任何 Markdown 代码块符号，直接输出纯 JSON 字符串。
+JSON 结构必须包含以下四个字段：
 {
   "status": "verified" | "warn" | "rejected",
-  "reason": "简要说明你的判定理由",
-  "missing_signals": ["缺失的证据1", "缺失的证据2"]
+  "reason": "简要说明判定理由",
+  "missing_signals": ["缺失的证据1"],
+  "experience_vector": {
+    "complexity": 0.0到5.0之间的浮点数,
+    "scale": 0.0到5.0之间的浮点数,
+    "uncertainty": 0.0到5.0之间的浮点数,
+    "autonomy": 0.0到5.0之间的浮点数,
+    "evidence_strength": 0.0到5.0之间的浮点数
+  }
 }
 判定标准：
-- verified: 完全满足所有 evidence_requirements。
-- warn: 部分满足，或者代码能跑但缺少关键的设计取舍/边界条件说明。
-- rejected: 未满足核心要求。
-【审查边界声明】
-作为审查专家，你只需验证用户是否提供了以下核心证据：
-1. 包含异常体系与重试逻辑的测试代码（允许使用 Mock）。
-2. 包含成功率/降级率等指标的 JSON 报告。
-只要满足上述条件，且测试代码能跑通（有 passed 日志），你必须给出 `verified` 结论。
-不要再去纠结“是否有生产环境真实调用”、“指标是否完美”等次要因素，也不要再要求用户提供额外的 A/B 测试或更细分的维度。"""
+- verified: 完全满足 evidence_requirements。
+- warn: 部分满足。
+- rejected: 未满足。
+
+对于 experience_vector 的评分标准（满分5分）：
+- complexity: 逻辑复杂度（简单CRUD得1，包含回退/重试/状态机得4-5）。
+- scale: 规模（单文件得1，包含多模块/多模型路由得3-5）。
+- uncertainty: 不确定性处理（无异常处理得1，有完备容错/混沌工程得4-5）。
+- autonomy: 自主决策程度（需人指令得1，能自动规划重试得4-5）。
+- evidence_strength: 证据强度（只有代码得2，有日志、Git记录、A/B测试得4-5）。
+"""
 
         user_prompt = f"""
 【目标节点】: {node_id}

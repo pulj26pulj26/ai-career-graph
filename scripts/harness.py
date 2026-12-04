@@ -39,21 +39,38 @@ class AIHarness:
         )
 
     # 在 AIHarness 类里加一个方法
-    def _get_system_prompt(self, base_prompt):
-        """自动装配项目上下文"""
+    def _get_system_prompt(self, base_prompt, user_prompt):
+        """动态装配项目上下文：只有在触发关键词时才注入"""
         context_path = "PROJECT_CONTEXT.md"
-        if os.path.exists(context_path):
+        
+        project_keywords = [
+            "AI Career Graph", "图谱", "Ontology", "本体", 
+            "Dify", "Ollama", "Harness", "SRE", "证据审查", 
+            "节点", "A1", "A2", "A3", "S1", "S2", "S3", "项目上下文"
+        ]
+        
+        is_project_related = any(keyword.lower() in user_prompt.lower() for keyword in project_keywords)
+
+        if is_project_related and os.path.exists(context_path):
             with open(context_path, "r", encoding="utf-8") as f:
                 context = f.read()
+            print("💉 [Harness] 检测到项目相关提问，已自动注入项目上下文。")
             return f"【当前项目背景信息】\n{context}\n\n【你的角色与指令】\n{base_prompt}"
-        return base_prompt
-
-    # 修改 ask_deepseek 和 stream_deepseek，在第一行加上：
-    # system_prompt = self._get_system_prompt(system_prompt)
+        
+        # 【核心修复】：如果不相关，强制加上“禁止脑补”的指令
+        print("🚫 [Harness] 未命中关键词，纯通用模式（不注入项目上下文）")
+        no_context_prompt = (
+            "You are a helpful AI assistant. "
+            "The user is asking a GENERAL question that is NOT related to any specific software project. "
+            "DO NOT mention or assume anything about 'AI Career Graph', '职业图谱', 'Ontology', 'SRE', or '能力评估' "
+            "unless the user explicitly brings them up in their prompt."
+        )
+        return f"{no_context_prompt}\n\n【你的角色与指令】\n{base_prompt}"
 
     # ================= 普通调用 =================    
     def ask_deepseek(self, prompt, system_prompt="...", max_retries=3):
-        system_prompt = self._get_system_prompt(system_prompt)
+        # 【修改点】传入 prompt 进行判断
+        system_prompt = self._get_system_prompt(system_prompt, prompt)
         GLOBAL_METRICS.primary_calls += 1
         
         for attempt in range(max_retries):
@@ -73,7 +90,8 @@ class AIHarness:
                 time.sleep(2 ** attempt)
 
     def ask_claude(self, prompt, system_prompt="You are a helpful AI assistant.", max_retries=3):
-        system_prompt = self._get_system_prompt(system_prompt)
+        # 【修改点】传入 prompt 进行判断
+        system_prompt = self._get_system_prompt(system_prompt, prompt)
         print("🎨 [Harness] 正在路由至 Claude Opus 5.5 (via Atoms)...")
         
         GLOBAL_METRICS.primary_calls += 1  # Claude 作为备用时，也算一次实际调用
@@ -99,7 +117,9 @@ class AIHarness:
 
     # ================= 流式调用 (打字机效果) =================
     def stream_deepseek(self, prompt, system_prompt="You are a helpful AI assistant."):
-        system_prompt = self._get_system_prompt(system_prompt)
+        # 【修改点】传入 prompt 进行判断
+        system_prompt = self._get_system_prompt(system_prompt, prompt)
+        
         response = self.deepseek.chat.completions.create(
             model="deepseek-chat",
             messages=[
@@ -113,7 +133,9 @@ class AIHarness:
                 yield chunk.choices[0].delta.content
 
     def stream_claude(self, prompt, system_prompt="You are a helpful AI assistant."):
-        system_prompt = self._get_system_prompt(system_prompt)
+        # 【修改点】传入 prompt 进行判断
+        system_prompt = self._get_system_prompt(system_prompt, prompt)
+        
         response = self.claude.chat.completions.create(
             model="claude-opus-5-5",
             messages=[

@@ -1,4 +1,5 @@
 # scripts/harness.py
+# scripts/harness.py (完全替换)
 import os
 import time
 from dotenv import load_dotenv
@@ -6,13 +7,11 @@ from openai import OpenAI
 
 load_dotenv()
 
-# 1. 真实异常体系
 class LLMError(Exception): pass
 class RateLimitError(LLMError): pass
 class ServerError(LLMError): pass
-class SemanticLossError(LLMError): pass # Token 超限
+class SemanticLossError(LLMError): pass
 
-# 2. 真实全局指标
 class RealMetrics:
     def __init__(self):
         self.primary_calls = 0
@@ -45,23 +44,28 @@ class AIHarness:
             api_key=os.getenv("CLAUDE_API_KEY"),
             base_url=os.getenv("CLAUDE_BASE_URL")
         )
-        self.token_limit = 100 # 默认 Token 预算
 
     def _get_system_prompt(self, base_prompt, user_prompt):
-        # (保留你原来的动态注入逻辑)
+        """动态装配项目上下文：只有在触发关键词时才注入"""
+        context_path = "PROJECT_CONTEXT.md"
+        project_keywords = ["AI Career Graph", "图谱", "Ontology", "SRE", "Harness", "A2", "项目上下文"]
+        
+        is_project_related = any(keyword.lower() in user_prompt.lower() for keyword in project_keywords)
+        if is_project_related and os.path.exists(context_path):
+            with open(context_path, "r", encoding="utf-8") as f:
+                context = f.read()
+            return f"【当前项目背景信息】\n{context}\n\n【你的角色与指令】\n{base_prompt}"
         return base_prompt
 
-    # 核心：加入真实的 Token 预算检查
-    def _check_token_budget(self, prompt):
-        estimated_tokens = len(prompt) // 4
-        if estimated_tokens > self.token_limit:
-            raise SemanticLossError(f"Token limit exceeded: {estimated_tokens} > {self.token_limit}")
+    def _check_token_budget(self, prompt, token_limit):
+        if token_limit:
+            estimated_tokens = len(prompt) // 4
+            if estimated_tokens > token_limit:
+                raise SemanticLossError(f"Token limit exceeded: {estimated_tokens} > {token_limit}")
 
-    def ask_deepseek(self, prompt, system_prompt="...", max_retries=2):
+    def ask_deepseek(self, prompt, system_prompt="...", max_retries=2, token_limit=None):
         system_prompt = self._get_system_prompt(system_prompt, prompt)
-        
-        # 1. 真实拦截
-        self._check_token_budget(prompt) 
+        self._check_token_budget(prompt, token_limit)
         
         GLOBAL_METRICS.primary_calls += 1
         for attempt in range(max_retries):
@@ -74,15 +78,16 @@ class AIHarness:
             except Exception as e:
                 if attempt == max_retries - 1:
                     GLOBAL_METRICS.primary_failures += 1
-                    if "429" in str(e): 
+                    err_msg = str(e)
+                    if "429" in err_msg: 
                         GLOBAL_METRICS.record_taxonomy("RateLimitError")
                         raise RateLimitError("Rate Limit")
-                    elif "500" in str(e) or "503" in str(e): 
+                    elif "500" in err_msg or "503" in err_msg: 
                         GLOBAL_METRICS.record_taxonomy("ServerError")
                         raise ServerError("Server Error")
                     else: 
                         GLOBAL_METRICS.record_taxonomy("UnknownError")
-                        raise LLMError(f"Max retries exceeded: {e}")
+                        raise LLMError(f"Max retries exceeded: {err_msg}")
                 time.sleep(1)
 
     def ask_claude(self, prompt, system_prompt="...", max_retries=2):
@@ -103,6 +108,7 @@ class AIHarness:
                     GLOBAL_METRICS.record_taxonomy("ClaudeError")
                     raise LLMError(f"Claude Max retries exceeded: {e}")
                 time.sleep(1)
+                
      # ================= 流式调用 (打字机效果) =================
     def stream_deepseek(self, prompt, system_prompt="You are a helpful AI assistant."):
         # 【修改点】传入 prompt 进行判断

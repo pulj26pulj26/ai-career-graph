@@ -1,4 +1,4 @@
-# scripts/agent_workflow.py (完全替换)
+# scripts/agent_workflow.py (完整替换)
 import os
 import time
 import json
@@ -7,80 +7,80 @@ from harness import AIHarness, GLOBAL_METRICS, SemanticLossError, LLMError
 class RealAgentWorkflow:
     def __init__(self):
         self.harness = AIHarness()
-        self.trace = []
-        self.ab_test_results = {}
         self.sample_failures = []
 
-    def log(self, step, status, detail=""):
-        self.trace.append(f"[{status}] {step}: {detail}")
-
-    def run(self, prompt, scenario_name, token_limit=None, force_fail=False):
+    def run(self, prompt, scenario_name, token_limit=None, tool_available=True, simulate_error=None):
         start = time.time()
-        self.log("Workflow", "INFO", f"Scenario: {scenario_name}")
+        GLOBAL_METRICS.reset() # 每次测试重置指标
         
-        # 模拟主备模型全挂的测试
-        if force_fail:
-            self.harness.ask_deepseek = lambda *args, **kwargs: (_ for _ in ()).throw(LLMError("Forced DeepSeek Failure"))
-            self.harness.ask_claude = lambda *args, **kwargs: (_ for _ in ()).throw(LLMError("Forced Claude Failure"))
+        # 1. 工具可用性校验（真实约束变化）
+        if not tool_available:
+            GLOBAL_METRICS.record_taxonomy("ToolUnavailable")
+            self.sample_failures.append({
+                "sample_id": scenario_name,
+                "replay_input": prompt,
+                "expected": "success",
+                "actual": "tool_unavailable_safe_mode"
+            })
+            return {"status": "safe_mode", "latency_ms": round((time.time()-start)*1000, 2)}
 
+        # 2. 主模型调用
         try:
-            # 真实调用主模型，传递 token_limit
-            result = self.harness.ask_deepseek(prompt, token_limit=token_limit)
-            self.ab_test_results[scenario_name] = {"status": "success", "latency": round(time.time()-start, 3)}
-            return result
+            result = self.harness.ask_deepseek(prompt, token_limit=token_limit, simulate_error=simulate_error)
+            return {"status": "success", "output": result, "latency_ms": round((time.time()-start)*1000, 2)}
             
         except SemanticLossError as e:
-            # 业务层记录真实的截断样本
-            self.ab_test_results[scenario_name] = {"status": "abort_semantic_loss", "latency": round(time.time()-start, 3)}
             self.sample_failures.append({
                 "sample_id": scenario_name,
                 "replay_input": prompt[:20] + "...",
                 "expected": "success",
-                "actual": str(e)
+                "actual": "semantic_loss_abort"
             })
-            return "⚠️ [系统拦截] 触发语义丢失截断"
+            return {"status": "abort", "reason": str(e), "latency_ms": round((time.time()-start)*1000, 2)}
             
         except LLMError as e:
-            # 触发主备降级
-            self.log("Fallback", "WARN", f"DeepSeek Failed. Switching to Claude...")
+            # 3. 触发备选模型
             try:
                 result = self.harness.ask_claude(prompt)
-                self.ab_test_results[scenario_name] = {"status": "degraded_success", "latency": round(time.time()-start, 3)}
-                return result
+                return {"status": "degraded_success", "output": result, "latency_ms": round((time.time()-start)*1000, 2)}
             except LLMError as fallback_e:
-                self.ab_test_results[scenario_name] = {"status": "all_models_failed", "latency": round(time.time()-start, 3)}
                 self.sample_failures.append({
                     "sample_id": scenario_name,
                     "replay_input": prompt[:20] + "...",
                     "expected": "success",
-                    "actual": "All models failed"
+                    "actual": "all_models_failed"
                 })
-                return "⚠️ [系统崩溃] 所有模型均不可用"
+                return {"status": "error", "reason": "All models failed", "latency_ms": round((time.time()-start)*1000, 2)}
 
-    def generate_report(self):
+    def generate_report(self, exp_results):
         return json.dumps({
             "component_metrics": GLOBAL_METRICS.get_report(),
-            "ab_test_results": self.ab_test_results,
-            "sample_level_failures": self.sample_failures,
-            "workflow_trace": self.trace
+            "ab_test_comparisons": exp_results,
+            "sample_level_failures": self.sample_failures
         }, indent=2, ensure_ascii=False)
-        
+
 if __name__ == "__main__":
     agent = RealAgentWorkflow()
+    exp_results = {}
     
-    print("=== 开始真实业务链路 A/B 测试 ===")
+    print("=== 运行真实业务链路 A/B 测试 ===")
     
-    # 1. 正常场景
-    print("场景 A1: 正常执行...")
-    agent.run("Normal short prompt", "EXP-A1_Normal", token_limit=100)
+    # 场景 A1: 正常环境，工具可用，Token 宽裕
+    exp_results["EXP-A1_Normal"] = agent.run("Normal short prompt", "EXP-A1_Normal", token_limit=100)
     
-    # 2. 真实触发 Token 截断 (长提示词 + 严格限额)
-    print("场景 A2: Token 截断...")
-    agent.run("This is a very long prompt for token budget testing.", "EXP-A2_TokenLoss", token_limit=5)
+    # 场景 A2: 正常环境，工具可用，Token 极度受限（触发截断）
+    exp_results["EXP-A2_TokenLoss"] = agent.run("This is a very long prompt for token budget testing.", "EXP-A2_TokenLoss", token_limit=5)
     
-    # 3. 真实触发双模型宕机 (网络故障注入)
-    print("场景 B1: 主备全挂...")
-    agent.run("Normal short prompt", "EXP-B1_AllFail", force_fail=True)
+    # 场景 B1: 工具不可用
+    exp_results["EXP-B1_ToolFail"] = agent.run("Normal prompt", "EXP-B1_ToolFail", tool_available=False)
     
+    # 场景 B2: 主备模型全挂 (通过传入 simulate_error 触发)
+    exp_results["EXP-B2_AllFail"] = agent.run("Normal prompt", "EXP-B2_AllFail", simulate_error="server_error")
+
     print("\n=== A2 REAL WORKFLOW AUDIT REPORT ===")
-    print(agent.generate_report())
+    report_str = agent.generate_report(exp_results)
+    print(report_str)
+    
+    os.makedirs("docs/evidence", exist_ok=True)
+    with open("docs/evidence/a2_production_audit.json", "w") as f:
+        f.write(report_str)

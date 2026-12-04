@@ -37,11 +37,9 @@ class AIHarness:
         system_prompt = self._get_system_prompt(system_prompt, prompt)
         estimated_tokens = len(prompt) // 4
 
-        # 真实 Token 拦截
         if token_limit and estimated_tokens > token_limit:
             raise SemanticLossError(f"Token limit exceeded: {estimated_tokens} > {token_limit}")
 
-        # 故障注入
         if simulate_error == "rate_limit":
             raise RateLimitError("Simulated 429")
         elif simulate_error == "server_error":
@@ -79,7 +77,6 @@ class AIHarness:
                     raise LLMError(f"Claude failed: {e}")
                 time.sleep(0.5)
 
-    # ================= 流式调用保持原样 =================
     def stream_deepseek(self, prompt, system_prompt="You are a helpful AI assistant."):
         system_prompt = self._get_system_prompt(system_prompt, prompt)
         response = self.deepseek.chat.completions.create(

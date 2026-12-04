@@ -70,7 +70,8 @@ JSON 结构必须包含以下四个字段：
 
         print(f"🔍 [Harness] 正在调用 DeepSeek 审查节点 {node_id} 的证据...")
         # 这里使用 ask_deepseek，你可以换成 ask_claude
-        raw_response = self.harness.ask_deepseek(user_prompt, system_prompt)
+        # 审查长代码时，需要放宽 Token 限制
+        raw_response = self.harness.ask_deepseek(user_prompt, system_prompt, token_limit=8192)
         
         # 清理可能的大模型废话，提取 JSON
         try:

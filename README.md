@@ -4,10 +4,11 @@
 
 ## 🎬 产品演示 (Demo)
 
-![Web Console Demo](docs/assets/web_console_demo.png)
+[![Web Console Demo](https://raw.githubusercontent.com/pulj26pulj26/ai-career-graph/main/docs/assets/web_console_demo.png)](https://github.com/pulj26pulj26/ai-career-graph/blob/main/docs/assets/web_console_demo.png)
+
+[点击查看 Web Console Demo 原图](https://github.com/pulj26pulj26/ai-career-graph/blob/main/docs/assets/web_console_demo.png)
 
 项目不仅包含底层的图谱本体与审查引擎，还内置了基于 Streamlit 的可视化架构控制台。
-
 - **双模型驱动**：支持动态切换 DeepSeek 与 Claude。
 - **状态感知**：通过动态上下文装配（Dynamic Context Assembly），让大模型实时掌握图谱通关进度与项目全貌。
 - **一键审查**：在网页端即可提交代码，实时查看 AI 审查与规则门禁的裁决过程。
@@ -78,7 +79,6 @@ classDiagram
     RuleConstraint ..> SkillNode : 门禁约束
     RuleConstraint ..> Evidence : 状态判定
 ```
-
 - **概念层 (Conceptual)**：定义岗位（Role）、技能节点（SkillNode）及其能力信号。
 - **关系层 (Relational)**：定义节点间的强/弱依赖（Strong/Moderate）及证据迁移通道。
 - **规则层 (Axiomatic)**：定义全局约束（如 `parallel_limit=2`，`evidence_gate=verified`）。
@@ -104,7 +104,6 @@ flowchart TD
 ```
 
 **核心实现文件：**
-
 - `graph/rules.yaml`：Ontology 运行时约束（并行限制、门禁标准）。
 - `scripts/rule_engine.py`：轻量级本体规则引擎。
 - `scripts/evidence_checker.py`：基于 LLM 的结构化代码审查器。
@@ -117,18 +116,20 @@ flowchart TD
 本项目不仅定义了图谱，还通过真实的 Dify 工作流跑通了业务闭环。以下应用导出了完整的 DSL 与架构决策文档：
 
 - **[AutoDS-ParamMiner](apps/autods-paramminer/)**：汽车音响芯片 Datasheet 参数抽取流水线。
-- *能力映射*：`A1 任务编排` / `S1 RAG评估` / `Harness 层可靠性设计`
-- *核心亮点*：双层代码节点解耦（正则清洗 + JSON 强校验防崩溃），Markdown 可视化渲染。
+  - *能力映射*：`A1 任务编排` / `S1 RAG评估` / `Harness 层可靠性设计`
+  - *核心亮点*：双层代码节点解耦（正则清洗 + JSON 强校验防崩溃），Markdown 可视化渲染。
 - **[AI 职业图谱教练](apps/ai-career-coach/)**：
-- *能力映射*：`A3 多 Agent 协作与协议设计`
-- *核心亮点*：将本仓库的图谱概念具象化为可交互的教练 Agent。
+  - *能力映射*：`A3 多 Agent 协作与协议设计`
+  - *核心亮点*：将本仓库的图谱概念具象化为可交互的教练 Agent。
 
 ## S1 · RAG 召回调优（核心证据）
 
-![retrieval comparison](docs/assets/retrieval-comparison.png)
+[![Retrieval Comparison](https://raw.githubusercontent.com/pulj26pulj26/ai-career-graph/main/docs/assets/retrieval-comparison.png)](https://github.com/pulj26pulj26/ai-career-graph/blob/main/docs/assets/retrieval-comparison.png)
+
+[点击查看 Retrieval Comparison 原图](https://github.com/pulj26pulj26/ai-career-graph/blob/main/docs/assets/retrieval-comparison.png)
 
 | 测试 | 配置 | M1 | M2 | M4 | M1−M2 区分度 |
-| --- | --- | --- | --- | --- | --- |
+|---|---|---|---|---|---|
 | 1 | 纯向量，Top K=3 | 0.58 | 0.57 | 0.57 | 0.01 |
 | 2 | 混合检索（0.7/0.3），Top K=3 | 0.49 | 0.43 | 0.42 | **0.06** |
 
@@ -138,10 +139,10 @@ flowchart TD
 
 *（注：详细结构化数据见 [graph/nodes.yaml](graph/nodes.yaml) 和 [graph/edges.yaml](graph/edges.yaml)）*
 
-- [☑] **A1 · Agent 任务编排与工具调用** ✅ [证据：AutoDS-ParamMiner](apps/autods-paramminer/)
-- [☑] **S1 · RAG 与 LLM 应用评估** ✅ [证据：RAG 召回调优记录](#s1--rag-召回调优核心证据) + [AutoDS-ParamMiner](apps/autods-paramminer/)
-- [☑] **A3 · 多 Agent 协作与协议设计** ✅ [证据：AI 职业图谱教练](apps/ai-career-coach/)
-- [☑] **A2 · Agent 可靠性设计与评估** ✅ [证据：生产级 SRE 指标与结构化 Failure Taxonomy 矩阵](docs/evidence/a2_final_report.json)
+- [x] **A1 · Agent 任务编排与工具调用** ✅ [证据：AutoDS-ParamMiner](apps/autods-paramminer/)
+- [x] **S1 · RAG 与 LLM 应用评估** ✅ [证据：RAG 召回调优记录](#s1--rag-召回调优核心证据) + [AutoDS-ParamMiner](apps/autods-paramminer/)
+- [x] **A3 · 多 Agent 协作与协议设计** ✅ [证据：AI 职业图谱教练](apps/ai-career-coach/)
+- [x] **A2 · Agent 可靠性设计与评估** ✅ [证据：生产级 SRE 指标与结构化 Failure Taxonomy 矩阵](docs/evidence/a2_final_report.json)
 - [ ] **S2 · 实验设计与因果推断**
 - [ ] **S3 · 面向业务决策的建模与沟通**
 
@@ -176,11 +177,11 @@ flowchart TB
 
 ## 决策记录（ADR）
 
-- [ADR-001](docs/decisions/2026-11-18-dify-cloud-autodl-ollama-architecture.md) 控制面/数据面分离架构
-- [ADR-002](docs/decisions/2026-11-18-model-quantization-q4km-vs-q2k.md) 模型量化 Q4_K_M vs Q2_K
-- [ADR-003](docs/decisions/2026-11-18-dify-migrate-to-tencent-lighthouse.md) Dify 迁移至腾讯云 Lighthouse
-- [ADR-004](docs/decisions/2026-11-18-ollama-server-rebuild-and-model-path.md) Ollama 服务器重建与模型路径修正
-- [ADR-005](docs/decisions/ADR-005-sre-metrics-and-taxonomy.md) 生产级异常体系与 SRE 指标埋点重构
+- [ADR-001](docs/decisions/) 控制面/数据面分离架构
+- [ADR-002](docs/decisions/) 模型量化 Q4_K_M vs Q2_K
+- [ADR-003](docs/decisions/) Dify 迁移至腾讯云 Lighthouse
+- [ADR-004](docs/decisions/) Ollama 服务器重建与模型路径修正
+- [ADR-005](docs/decisions/) 生产级异常体系（RateLimit/ServerError）与 SRE 指标埋点重构
 
 ## 证据入口
 

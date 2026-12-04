@@ -186,16 +186,27 @@ with tab2:
     with col2:
         code_input = st.text_area("1. 粘贴核心代码", value=st.session_state.get("code_input", ""), height=250)
         trace_input = st.text_area("2. 粘贴运行日志/Trace", value=st.session_state.get("trace_input", ""), height=150)
+        commit_msg = st.text_area(
+            "3. 本次提交的 commit message（写清'为什么选 X 而不是 Y'）",
+            value=st.session_state.get("commit_msg", ""),
+            height=100,
+            placeholder="例如: feat: 选用 fallback 降级而非重试 —— 主模型超时成本高于切换成本",
+        )
 
     if st.button("🚀 提交审查 (Run Pipeline)", type="primary"):
         if not code_input:
             st.warning("请先粘贴代码！")
         else:
+            if not commit_msg.strip():
+                st.info("💡 建议补上 commit message，否则审查器会因缺'决策记录'判 warn。")
             st.divider()
             st.subheader("⏳ 审查流程")
-            
-            submission = f"### 1. 核心代码\n```python\n{code_input}\n```\n\n### 2. 运行轨迹日志\n```text\n{trace_input}\n```"
-            
+
+            submission = (
+                f"### 1. 核心代码\n```python\n{code_input}\n```\n\n"
+                f"### 2. 运行轨迹日志\n```text\n{trace_input}\n```\n\n"
+                f"### 3. Commit Message\n```text\n{commit_msg or '(未提供)'}\n```"
+            )            
             with st.status("正在调用 AI 审查器 (DeepSeek)...", expanded=True) as status:
                 review_result = checker.review_evidence(node_id, submission)
                 ai_status = review_result.get("status")

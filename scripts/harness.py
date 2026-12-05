@@ -41,9 +41,9 @@ class AIHarness:
             raise SemanticLossError(f"Token limit exceeded: {estimated_tokens} > {token_limit}")
 
         if simulate_error == "rate_limit":
-            raise RateLimitError("Simulated 429")
+            raise RateLimitError("Simulated 429 Rate Limit")
         elif simulate_error == "server_error":
-            raise ServerError("Simulated 500")
+            raise ServerError("Simulated 500 Server Error")
 
         for attempt in range(max_retries):
             try:
@@ -54,7 +54,13 @@ class AIHarness:
                 return response.choices[0].message.content, estimated_tokens
             except Exception as e:
                 if attempt == max_retries - 1:
-                    raise LLMError(f"DeepSeek failed: {e}")
+                    # 精确抛出异常，供上层分类
+                    if "429" in str(e):
+                        raise RateLimitError(f"DeepSeek RateLimit: {e}")
+                    elif "500" in str(e) or "503" in str(e):
+                        raise ServerError(f"DeepSeek ServerError: {e}")
+                    else:
+                        raise LLMError(f"DeepSeek Unknown Error: {e}")
                 time.sleep(0.5)
 
     def ask_claude(self, prompt, system_prompt="...", max_retries=2, simulate_error=None):
@@ -74,7 +80,12 @@ class AIHarness:
                 return response.choices[0].message.content, estimated_tokens
             except Exception as e:
                 if attempt == max_retries - 1:
-                    raise LLMError(f"Claude failed: {e}")
+                    if "429" in str(e):
+                        raise RateLimitError(f"Claude RateLimit: {e}")
+                    elif "500" in str(e) or "503" in str(e):
+                        raise ServerError(f"Claude ServerError: {e}")
+                    else:
+                        raise LLMError(f"Claude Unknown Error: {e}")
                 time.sleep(0.5)
 
     def stream_deepseek(self, prompt, system_prompt="You are a helpful AI assistant."):

@@ -1,0 +1,112 @@
+{
+  "ab_tests": {
+    "EXP-A1_TokenLoose": {
+      "scenario_name": "EXP-A1_TokenLoose",
+      "primary_calls": 1,
+      "fallback_calls": 0,
+      "retries": 0,
+      "total_tokens": 7,
+      "latency_ms": 1435.36,
+      "status": "success",
+      "output_quality": 37,
+      "taxonomy": []
+    },
+    "EXP-A2_TokenStrict": {
+      "scenario_name": "EXP-A2_TokenStrict",
+      "primary_calls": 1,
+      "fallback_calls": 0,
+      "retries": 0,
+      "total_tokens": 0,
+      "latency_ms": 0.06,
+      "status": "abort",
+      "output_quality": null,
+      "taxonomy": [
+        {
+          "error_type": "SemanticLossError",
+          "replay_input": "This is a very long prompt designed to exceed the tight budget.",
+          "expected": "Normal generation",
+          "actual": "Token limit exceeded: 15 > 5"
+        }
+      ]
+    },
+    "EXP-B1_ToolOK": {
+      "scenario_name": "EXP-B1_ToolOK",
+      "primary_calls": 1,
+      "fallback_calls": 0,
+      "retries": 0,
+      "total_tokens": 3,
+      "latency_ms": 1154.04,
+      "status": "success",
+      "output_quality": 615,
+      "taxonomy": []
+    },
+    "EXP-B2_ToolFail": {
+      "scenario_name": "EXP-B2_ToolFail",
+      "primary_calls": 0,
+      "fallback_calls": 0,
+      "retries": 0,
+      "total_tokens": 0,
+      "latency_ms": 0.02,
+      "status": "safe_mode",
+      "output_quality": null,
+      "taxonomy": [
+        {
+          "error_type": "ToolUnavailable",
+          "replay_input": "Normal prompt",
+          "expected": "Tool execute success",
+          "actual": "Connection error"
+        }
+      ]
+    },
+    "EXP-C1_ModelFallback": {
+      "scenario_name": "EXP-C1_ModelFallback",
+      "primary_calls": 1,
+      "fallback_calls": 1,
+      "retries": 1,
+      "total_tokens": 0,
+      "latency_ms": 0.07,
+      "status": "error",
+      "output_quality": null,
+      "taxonomy": [
+        {
+          "error_type": "ServerError",
+          "replay_input": "Normal prompt",
+          "expected": "Primary success",
+          "actual": "Simulated 500 Server Error"
+        },
+        {
+          "error_type": "AllModelsFailed",
+          "replay_input": "Normal prompt",
+          "expected": "Degraded success",
+          "actual": "Simulated Claude 500"
+        }
+      ]
+    }
+  },
+  "global_taxonomy": [
+    {
+      "error_type": "SemanticLossError",
+      "replay_input": "This is a very long prompt designed to exceed the tight budget.",
+      "expected": "Normal generation",
+      "actual": "Token limit exceeded: 15 > 5"
+    },
+    {
+      "error_type": "ToolUnavailable",
+      "replay_input": "Normal prompt",
+      "expected": "Tool execute success",
+      "actual": "Connection error"
+    },
+    {
+      "error_type": "ServerError",
+      "replay_input": "Normal prompt",
+      "expected": "Primary success",
+      "actual": "Simulated 500 Server Error"
+    },
+    {
+      "error_type": "AllModelsFailed",
+      "replay_input": "Normal prompt",
+      "expected": "Degraded success",
+      "actual": "Simulated Claude 500"
+    }
+  ]
+}

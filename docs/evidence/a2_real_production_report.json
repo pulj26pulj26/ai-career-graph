@@ -1,0 +1,38 @@
+{
+  "component_metrics": {
+    "primary_calls": 4,
+    "primary_failures": 2,
+    "fallback_calls": 2,
+    "fallback_successes": 1,
+    "failure_taxonomy": {
+      "ServerError": 2,
+      "ClaudeError": 1
+    }
+  },
+  "ab_test_results": {
+    "EXP-1_Normal": {
+      "status": "success",
+      "latency": 2.3
+    },
+    "EXP-2_Token_Abort": {
+      "status": "success",
+      "latency": 0.45
+    },
+    "EXP-3_Degraded_Success": {
+      "status": "degraded_success",
+      "latency": 9.99
+    },
+    "EXP-4_All_Failed": {
+      "status": "all_models_failed",
+      "latency": 2.0
+    }
+  },
+  "sample_level_failures": [
+    {
+      "sample_id": "EXP-4_All_Failed",
+      "replay_input": "这句活会触发全链路崩溃。...",
+      "expected": "success",
+      "actual": "All models failed"
+    }
+  ]
+}

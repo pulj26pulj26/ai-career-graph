@@ -170,8 +170,9 @@ with tab2:
     col1, col2 = st.columns([1, 2])
     
     with col1:
-        node_id = st.selectbox("选择要挑战的节点", ["A2", "A1", "S1", "A3"])
-        st.info("A2 节点要求：设计组件级评估，识别失败模式，记录约束变化。")
+        all_node_ids = [n["id"] for n in engine.nodes]
+        node_id = st.selectbox("选择要挑战的节点", all_node_ids)
+        st.info(f"当前挑战节点：{node_id}。请在下方提交真实的代码与可复现的运行日志（需包含统计学/工程学证据）。")
         
         if st.button("📥 一键加载示例证据 (A1)"):
             try:

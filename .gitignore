@@ -1,19 +1,8 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
 .venv/
-.pytest_cache/
-
-# 环境变量 (防止 API Key 泄露)
-.env
-
-# 云穿透工具二进制
+__pycache__/
+*.pyc
+data/
 cloudflared
 ngrok
-
-# 其他
-.DS_Store
 *.log
-data/
-**/.ipynb_checkpoints/
+.env

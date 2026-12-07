@@ -1,0 +1,21 @@
+# 5 维经验矢量，每个维度 0-5 分
+dimensions:
+  complexity:       # 系统复杂度：单文件 → 多组件 → 分布式
+    scale: [single_unit, multi_component, distributed_system]
+  scale:            # 规模：数据量/用户量/代码量
+    scale: [toy, personal, production]
+  uncertainty:      # 不确定性：确定性逻辑 → 概率系统 → 对抗环境
+    scale: [deterministic, stochastic, adversarial]
+  autonomy:         # 自主性：人驱动 → Agent 半自主 → 全自主
+    scale: [human_driven, agent_assisted, agent_autonomous]
+  evidence_strength:  # 证据强度：口径 → 单点跑通 → 可复现+统计显著
+    scale: [claim, demo, reproducible_with_stats]
+
+# 每个节点声明它的"目标矢量"
+node_requirements:
+  A1: {complexity: 2, scale: 1, uncertainty: 2, autonomy: 1, evidence_strength: 2}
+  A2: {complexity: 2, scale: 1, uncertainty: 3, autonomy: 2, evidence_strength: 3}
+  A3: {complexity: 3, scale: 1, uncertainty: 2, autonomy: 2, evidence_strength: 2}
+  S1: {complexity: 2, scale: 1, uncertainty: 3, autonomy: 2, evidence_strength: 3}
+  S2: {complexity: 3, scale: 2, uncertainty: 4, autonomy: 2, evidence_strength: 4}
+  S3: {complexity: 4, scale: 3, uncertainty: 3, autonomy: 2, evidence_strength: 3}

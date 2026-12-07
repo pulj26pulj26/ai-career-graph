@@ -1,0 +1,82 @@
+{
+  "metrics_definition": "计算目标岗位的高频技能词，并与现有图谱进行覆盖率对比",
+  "results": {
+    "nvidia_fde.txt": {
+      "extracted_skills": [
+        "Palantir Foundry/AIP 生产级应用开发（Pipeline Builder / Ontology 设计 / Workshop）",
+        "Agent 工作流的自动化测试、验证与评估体系构建",
+        "Agent 自治边界、人工介入与故障恢复机制设计",
+        "供应链领域业务规则到可版本化、可测试软件的工程化转化",
+        "Python 与 SQL 企业级数据管道开发"
+      ],
+      "match_rate": 45,
+      "gap": "缺失的核心能力是 Palantir Foundry/AIP 平台的生产交付经验与 Ontology 建模（Object/Link/Action Types），以及将供应链业务约束转化为可测试企业级软件架构的系统工程能力；现有图谱虽覆盖 Agent 编排、可靠性评估和多 Agent 协议，但缺乏对专有企业平台（Foundry/AIP）的实操证据和供应链领域建模深度。"
+    },
+    "huawei_agent.txt": {
+      "extracted_skills": [
+        "Agent记忆与规划模块",
+        "多Agent协作框架",
+        "Harness工程与Benchmark评测",
+        "大规模微服务与性能优化",
+        "大模型训练推理与提示工程"
+      ],
+      "match_rate": 65,
+      "gap": "Harness工程体系与Benchmark评测基准的完整落地经验，以及大规模微服务系统优化与容器化部署能力"
+    },
+    "siemens_scientist.txt": {
+      "extracted_skills": [
+        "Agentic Workflows 与 LLM 微调",
+        "评估流水线与在线实验",
+        "时序控制与预测建模",
+        "生产环境鲁棒性与可扩展性工程",
+        "端到端 AI 系统落地与研究问题转化"
+      ],
+      "match_rate": 60,
+      "gap": "工业级时序控制与预测能力、大模型微调实操经验、生产环境全链路监控与成本/延迟/吞吐优化、将模糊业务需求转化为可量化研究假设的能力"
+    },
+    "transsion_fde.txt": {
+      "extracted_skills": [
+        "Ontology业务本体建模",
+        "Multi-Agent方案设计与落地",
+        "RAG应用与评估",
+        "AI业务度量体系与复盘",
+        "需求翻译与可行性研判"
+      ],
+      "match_rate": 75,
+      "gap": "企业级Ontology业务本体建模与业务知识资产沉淀能力；面向HR/财务域的业务执行闭环（Agent对接业务系统、RPA集成）经验；AI业务度量体系设计与复盘迭代方法论。"
+    },
+    "nvidia_code_agent.txt": {
+      "extracted_skills": [
+        "Code Agent 架构与失败模式分析",
+        "分布式任务调度与隔离执行",
+        "Agent 评估基准设计与回归闭环",
+        "生产级 LLM 系统的多目标优化",
+        "Harness 工程体系与 SKILLS 能力集"
+      ],
+      "match_rate": 62,
+      "gap": "缺乏 Code Agent 生产级研发平台建设经验，特别是分布式任务调度、隔离执行、日志监控与高可用设计；以及面向代码生成场景的 Benchmark 评测基准与线上反馈闭环的系统化落地能力。"
+    },
+    "sany_agent.txt": {
+      "extracted_skills": [
+        "业务需求到AI方案转化与验收",
+        "单/多Agent工作流设计与可复用Skills封装",
+        "MCP/API企业系统集成与工具调用",
+        "Agent配置驯养（角色规范、记忆管理、反馈迭代）",
+        "提示词工程、上下文管理、RAG与评测集反馈机制"
+      ],
+      "match_rate": 78,
+      "gap": "Agent记忆管理与持续驯养机制（角色/行为规范迭代、记忆生命周期管理）以及基于MCP的企业系统集成封装能力"
+    },
+    "insta360_expert.txt": {
+      "extracted_skills": [
+        "全球化业务战略与市场拓展",
+        "高阶组织架构设计与领导力",
+        "智能硬件产品全生命周期管理",
+        "跨文化团队管理与沟通",
+        "P&L 与商业运营决策"
+      ],
+      "match_rate": 15,
+      "gap": "该岗位属于非研发高层管理/专家岗，核心能力在全球化商业战略、组织与团队领导、硬件产品商业化及损益管理，而现有图谱集中在 AI Agent 工程与 LLM 应用评估等技术执行层，缺乏高阶业务管理、全球化市场运营和智能硬件行业经验的能力节点。"
+    }
+  }
+}

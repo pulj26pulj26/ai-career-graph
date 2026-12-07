@@ -143,7 +143,7 @@ flowchart TD
 - [x] **S1 · RAG 与 LLM 应用评估** ✅ [证据：RAG 召回调优记录](#s1--rag-召回调优核心证据) + [AutoDS-ParamMiner](apps/autods-paramminer/)
 - [x] **A3 · 多 Agent 协作与协议设计** ✅ [证据：AI 职业图谱教练](apps/ai-career-coach/)
 - [x] **A2 · Agent 可靠性设计与评估** ✅ [证据：生产级 SRE 指标与结构化 Failure Taxonomy 矩阵](docs/evidence/a2_final_report.json)
-- [ ] **S2 · 实验设计与因果推断**
+- [x] **S2 · 实验设计与因果推断**
 - [ ] **S3 · 面向业务决策的建模与沟通**
 
 ```mermaid

@@ -6,3 +6,5 @@ cloudflared
 ngrok
 *.log
 .env
+.ipynb_checkpoints/
+*.ipynb_checkpoints/

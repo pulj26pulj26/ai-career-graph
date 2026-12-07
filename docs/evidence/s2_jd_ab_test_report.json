@@ -1,0 +1,53 @@
+{
+  "experiment_design": "A/B 对照组测试 Prompt 策略对 LLM 评分的影响",
+  "traffic_split": "7 个 JD 作为配对样本，分别接受 A/B 两种 Prompt 处理",
+  "metrics_definition": "主指标: match_rate (0-100)，用于衡量模型对能力的提取覆盖率",
+  "raw_data": [
+    {
+      "jd": "nvidia_fde.txt",
+      "score_a": 62,
+      "score_b": 42
+    },
+    {
+      "jd": "huawei_agent.txt",
+      "score_a": 72,
+      "score_b": 78
+    },
+    {
+      "jd": "siemens_scientist.txt",
+      "score_a": 78,
+      "score_b": 72
+    },
+    {
+      "jd": "transsion_fde.txt",
+      "score_a": 72,
+      "score_b": 78
+    },
+    {
+      "jd": "nvidia_code_agent.txt",
+      "score_a": 72,
+      "score_b": 62
+    },
+    {
+      "jd": "sany_agent.txt",
+      "score_a": 78,
+      "score_b": 85
+    },
+    {
+      "jd": "insta360_expert.txt",
+      "score_a": 40,
+      "score_b": 25
+    }
+  ],
+  "statistical_test": {
+    "method": "Paired T-test",
+    "mean_diff_B_minus_A": -4.57,
+    "t_statistic": -1.0922,
+    "p_value": 0.3166,
+    "ci_95": [
+      -14.81,
+      5.67
+    ],
+    "is_significant": false
+  }
+}

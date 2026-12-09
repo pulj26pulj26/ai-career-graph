@@ -285,12 +285,27 @@ with tab2:
                 # 在 Streamlit 中渲染图表
                 st.plotly_chart(fig, use_container_width=True)
                 
-                # 计算并展示缺口
-                gap = [max(0, t - c) for t, c in zip(target_scores, current_scores)]
-                if sum(gap) > 0:
-                    st.warning(f"⚠️ **能力缺口**: " + " | ".join([f"{cat.split(' ')[0]}: -{g}" for cat, g in zip(categories, gap) if g > 0]))
+                # 计算并展示缺口与溢出 (对齐 Methodogy §2.2)
+                raw_gaps = [t - c for t, c in zip(target_scores, current_scores)]
+                display_str = []
+                has_gap = False
+                has_overflow = False
+                
+                for cat, g in zip(categories, raw_gaps):
+                    name = cat.split(' ')[0]
+                    if g > 0:
+                        display_str.append(f"{name}: 缺 {g:.2f}")
+                        has_gap = True
+                    elif g < 0:
+                        display_str.append(f"{name}: 溢出 {-g:.2f}")
+                        has_overflow = True
+                
+                if has_gap:
+                    st.warning(f"⚠️ **能力未达标**: " + " | ".join(display_str))
+                elif has_overflow:
+                    st.success(f"🌟 **能力溢出 (配额外)**: " + " | ".join(display_str))
                 else:
-                    st.success("✅ 完美匹配！无能力缺口。")
+                    st.success("✅ **完美匹配**: 各维度符合目标要求。")
 
                 status.update(label="AI 审查完成", state="complete", expanded=False)
             

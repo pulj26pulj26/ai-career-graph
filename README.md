@@ -138,13 +138,14 @@ flowchart TD
 ## 图谱定义与通关证据
 
 *（注：详细结构化数据见 [graph/nodes.yaml](graph/nodes.yaml) 和 [graph/edges.yaml](graph/edges.yaml)）*
+本项目已完成 6/6 节点全线通关验证，经验矢量雷达图全面溢出。所有节点均通过真实的 API 调用、Git 校验与统计学检验。
 
 - [x] **A1 · Agent 任务编排与工具调用** ✅ [证据：AutoDS-ParamMiner](apps/autods-paramminer/)
 - [x] **S1 · RAG 与 LLM 应用评估** ✅ [证据：RAG 召回调优记录](#s1--rag-召回调优核心证据) + [AutoDS-ParamMiner](apps/autods-paramminer/)
 - [x] **A3 · 多 Agent 协作与协议设计** ✅ [证据：AI 职业图谱教练](apps/ai-career-coach/)
 - [x] **A2 · Agent 可靠性设计与评估** ✅ [证据：生产级 SRE 指标与结构化 Failure Taxonomy 矩阵](docs/evidence/a2_final_report.json)
 - [x] **S2 · 实验设计与因果推断**
-- [ ] **S3 · 面向业务决策的建模与沟通**
+- [x] **S3 · 面向业务决策的建模与沟通**
 
 ```mermaid
 flowchart TB
@@ -177,11 +178,14 @@ flowchart TB
 
 ## 决策记录（ADR）
 
-- [ADR-001](docs/decisions/) 控制面/数据面分离架构
-- [ADR-002](docs/decisions/) 模型量化 Q4_K_M vs Q2_K
-- [ADR-003](docs/decisions/) Dify 迁移至腾讯云 Lighthouse
-- [ADR-004](docs/decisions/) Ollama 服务器重建与模型路径修正
-- [ADR-005](docs/decisions/) 生产级异常体系（RateLimit/ServerError）与 SRE 指标埋点重构
+## 决策记录（ADR）
+
+- [ADR-001](docs/decisions/ADR-001-dify-cloud-autodl-ollama-architecture.md) 控制面/数据面分离架构
+- [ADR-002](docs/decisions/ADR-002-dify-migrate-to-tencent-lighthouse.md) Dify 迁移至腾讯云 Lighthouse
+- [ADR-003](docs/decisions/ADR-003-model-quantization-q4km-vs-q2k.md) 模型量化 Q4_K_M vs Q2_K
+- [ADR-004](docs/decisions/ADR-004-ollama-server-rebuild-and-model-path.md) Ollama 服务器重建与模型路径修正
+- [ADR-005](docs/decisions/ADR-005-sre-metrics-and-taxonomy.md) 生产级异常体系（RateLimit/ServerError）与 SRE 指标埋点重构
+- [ADR-006](docs/decisions/ADR-006-migrate-to-serverless-apis.md) 脱离本地 GPU 依赖，全面转向 Serverless 云端模型 API
 
 ## 证据入口
 

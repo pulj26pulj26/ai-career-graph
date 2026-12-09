@@ -1,0 +1,79 @@
+[
+  {
+    "node": "A1",
+    "status": "warn",
+    "evidence_anchors": [
+      "# 步骤 1: 工具调用",
+      "except (RateLimitError, ServerError) as e:",
+      "# 步骤 3: 备用模型降级",
+      "scenario_metrics[\"status\"] = \"degraded_success\"",
+      "[WARN] Fallback Triggered: 工具调用失败，无法读取源文件。",
+      "[WARN] Step 3: Fallback to Claude: 主模型失败，尝试备用模型...",
+      "[FATAL] Step 3: Fallback: Claude 也挂了: 模拟网络彻底断开: API 无法连接",
+      "log_failure(\"AllModelsFailed\", \"Degraded success\", str(fallback_e), prompt)"
+    ],
+    "reason": "代码中体现了一个顺序式多步骤 Agent 流程（工具调用→主模型→降级到备用模型），并在失败分支留下了结构化的失败分类与降级记录，日志也展示了受控失败与降级触发。但目标节点的证据要求未被完整满足：缺少 README 显式的编排策略说明（顺序/路由/并行及其选择理由），缺少 commit message 中“为什么选 X 而不是 Y”的编排决策记录，且日志与提交代码的行为不完全一致（日志显示 Primary Attempt 2 重试，而代码对失败仅做一次降级、retries 仅自增一次），编排策略的显式论证证据不足，故判为部分满足。"
+  },
+  {
+    "node": "A2",
+    "status": "verified",
+    "evidence_anchors": [
+      "scenario_metrics[\"output_quality\"] = len(response_text)",
+      "log_failure(\"ToolUnavailable\", \"Tool execute success\", \"Connection error\", prompt)",
+      "res_strict = agent.run_scenario(\"This is a very long prompt designed to exceed the tight budget.\", \"EXP-A2_TokenStrict\", token_limit=5)",
+      "\"actual\": \"Token limit exceeded: 15 > 5\"",
+      "\"status\": \"safe_mode\"",
+      "\"status\": \"degraded_success\"",
+      "\"error_type\": \"AllModelsFailed\""
+    ],
+    "reason": "提交物满足 A2 全部三项证据要求：组件级指标（primary_calls/fallback_calls/retries/total_tokens/latency_ms/output_quality/status）独立于最终答案对错；global_taxonomy 提供了可复现的失败样本分类表（含 replay_input/expected/actual）；A/B 实验明确记录了 token budget 收紧（100→5）与工具不可用两种约束变化下的行为对比（success→abort、success→safe_mode），并含主备降级链路验证。瑕疵：output_quality 仅为 len(response_text)，缺乏语义质量维度；A2 的 token strict 场景实际是输入超限而非生成预算耗尽，约束语义偏窄。综合判为通过但非满分。"
+  },
+  {
+    "node": "S1",
+    "status": "warn",
+    "evidence_anchors": [
+      "目标：验证「指标选择理由」和「失败样本标注」两项能力信号。",
+      "结果：M1=0.58，M2=0.57，M4=0.57",
+      "根因：`M1`/`M2`/`M4` 是硬标识符",
+      "变化：M1 对 M2 的领先从 0.01 扩大到 0.06。",
+      "为什么关键词权重设 0.3 而不是 0.5",
+      "当前知识库规模小（数个文档），Top K=3 已是强约束",
+      "反向验证：用不含 `M1` 字符串的自然语言查询，确认 M1 仍被召回",
+      "三重校验 → 失败原因驱动的差异化重试",
+      "null_count >= 12: status = \"warn\""
+    ],
+    "reason": "提交物覆盖了检索侧的召回调优并给出了指标选择理由与失败样本标注，但声称的'可复现评估流水线'仅有两次检索测试记录：缺少生成侧指标（抽取准确率/字段级F1/JSON合法率等），缺少评估数据集与脚本层面的可复现构件，且'混合检索优于纯向量'的结论仅基于单个查询的分数差，缺乏统计支撑。"
+  },
+  {
+    "node": "A3",
+    "status": "insufficient",
+    "evidence_anchors": [
+      "app:\n  description: '基于 ai-career-graph 六节点技能图谱（A1-A3 架构师线 / S1-S3 数据科学家线）的 AI 职业成长教练。",
+      "model:\n    completion_params: {}\n    mode: chat\n    name: null\n    provider: null",
+      "# A1 节点通关图解：Agent 是如何“干活”与“自我审查”的？",
+      "顺序编排：Agent 知道必须先“读文件”，才能“写总结”。"
+    ],
+    "reason": "提交内容全部是 A1 节点（单 Agent 任务编排与容错）的说明文档和一个尚未填写 prompt/model 的 Dify 应用 YAML 配置，完全没有涉及 A3 要求的双 Agent 通信契约（消息 schema、职责边界、冲突消解）以及双 Agent 协作运行记录。代码本身只是空的 app 配置模板，运行日志是 A1 节点的 Markdown 图解，均无法作为 A3 能力的证据。"
+  },
+  {
+    "node": "S2",
+    "status": "verified",
+    "evidence_anchors": [
+      "随机化交叉设计 (Randomized Crossover Design)。由于 JD 样本仅有 7 个，采用传统的随机分桶（Split）会导致两组样本特征不均",
+      "我们对每一个 JD 在 A 组和 B 组分别进行 3 次 Monte Carlo 重复采样，取其平均 match_rate 作为最终得分",
+      "主指标：match_rate (匹配度 0-100)。选择理由：这是一项直接衡量“求职者现有图谱”与“目标岗位要求”对齐程度的连续变量，比单纯看“缺失技能个数（gap 数量）”更能反映真实的简历过筛率",
+      "ci = stats.t.interval(0.95, len(diffs)-1, loc=mean_diff, scale=stats.sem(diffs))",
+      "effect_size = abs(mean_diff) / sd_diff if sd_diff != 0 else 0",
+      "样本量极低 (n=7)：统计功效（Power）严重不足",
+      "非随机抽样：7 份 JD 是主观挑选的高优目标，存在选择偏差（Selection Bias）",
+      "替代解释：若 P 值不显著，可能是因为“架构师角色设定”无法突破 DeepSeek 自身的指令遵循基线"
+    ],
+    "reason": "实验设计文档完整覆盖了流量分割（随机化交叉设计+顺序随机化）与指标选择理由（match_rate优于gap数量的量化论证），统计检验代码使用配对T检验并计算了95%置信区间与Cohen's d效应量，局限性段落明确讨论了n=7样本量不足、选择偏差、LLM噪声及替代解释。三份要求证据均闭环。"
+  },
+  {
+    "node": "S3",
+    "status": "error",
+    "evidence_anchors": [],
+    "reason": "JSON解析失败: Invalid control character at: line 14 column 8 (char 664)"
+  }
+]

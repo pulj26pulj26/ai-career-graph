@@ -4,6 +4,17 @@ import time
 import json
 from harness import AIHarness, SemanticLossError, LLMError, ServerError, RateLimitError
 
+class ToolRegistry:
+    def __init__(self):
+        self.tools = {}
+    def register(self, name, func):
+        self.tools[name] = func
+    def execute(self, name, *args, **kwargs):
+        if name not in self.tools:
+            raise ValueError(f"Tool {name} not found")
+        return self.tools[name](*args, **kwargs)
+
+
 class RealTool:
     """模拟真实的外部工具调用 (如查询数据库)"""
     def __init__(self, available=True):
@@ -14,9 +25,18 @@ class RealTool:
             raise ConnectionError("Database connection timed out")
         return f"Tool result for: {query}"
 
+
+
+
+        
 class RealAgentWorkflow:
     def __init__(self):
         self.harness = AIHarness()
+        self.registry = ToolRegistry()
+        self.registry.register("query_db", self._mock_db_query) # 注册工具
+
+    def _mock_db_query(self, query):
+        raise ConnectionError("Database connection timed out")
         
     def _fallback(self, reason):
         """降级策略：返回安全文本，供下游兜底"""
@@ -48,7 +68,7 @@ class RealAgentWorkflow:
         # 步骤 1: 工具调用
         tool = RealTool(available=tool_available)
         try:
-            tool_output = tool.execute(query=prompt)
+            tool_output = self.registry.execute("query_db", prompt)
         except Exception as e:
             log_failure("ToolUnavailable", "Tool execute success", "Connection error", prompt)
             scenario_metrics["status"] = "safe_mode"
@@ -73,16 +93,16 @@ class RealAgentWorkflow:
             log_failure(error_type, "Primary success", str(e), prompt)
             scenario_metrics["retries"] += 1
             
-            # 步骤 3: 备用模型降级
-            scenario_metrics["fallback_calls"] += 1
-            try:
-                response_text, tokens = self.harness.ask_claude(prompt, simulate_error=simulate_error)
-                scenario_metrics["total_tokens"] += tokens
-                scenario_metrics["status"] = "degraded_success"
-                scenario_metrics["output_quality"] = len(response_text)
-            except LLMError as fallback_e:
-                log_failure("AllModelsFailed", "Degraded success", str(fallback_e), prompt)
-                scenario_metrics["status"] = "error"
+        # 步骤 3: 备用模型降级
+        scenario_metrics["fallback_calls"] += 1
+        try:
+            response_text, tokens = self.harness.ask_claude(prompt, simulate_error=simulate_error)
+            scenario_metrics["total_tokens"] += tokens
+            scenario_metrics["status"] = "degraded_success"
+            scenario_metrics["output_quality"] = len(response_text)
+        except LLMError as fallback_e:
+            log_failure("AllModelsFailed", "Degraded success", str(fallback_e), prompt)
+            scenario_metrics["status"] = "error"
 
         scenario_metrics["latency_ms"] = round((time.time() - start) * 1000, 2)
         return scenario_metrics

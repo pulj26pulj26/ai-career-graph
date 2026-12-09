@@ -122,6 +122,24 @@ flowchart TD
   - *能力映射*：`A3 多 Agent 协作与协议设计`
   - *核心亮点*：将本仓库的图谱概念具象化为可交互的教练 Agent。
 
+## 🛡️ Methodology & Acceptance Review (方法学与内部审计)
+
+本项目不依赖主观自评。底层审查引擎严格遵循《AI Career Graph 审查方法学 v0.1》，引入了**证据锚定（Evidence Anchor）**、**拒答通道（Insufficient）**与**偏差控制**。
+
+### 6 节点真实回放审计报告
+通过 `scripts/run_acceptance.py` 对历史证据进行快照重演，结果如下：
+
+| 节点 | 状态 | 锚定证据数 | 审计说明 |
+| :--- | :--- | :--- | :--- |
+| A1 | WARN | 6 | 早期日志未采用 JSON 结构化，无法精准评估 `evidence_strength` |
+| A2 | WARN | 13 | 早期日志未包含 SRE 完整指标埋点 |
+| S1 | WARN | 6 | 调优日志缺乏置信区间，仅有均值对比 |
+| A3 | VERIFIED | 6 | 工作流定义完备，Dify 导出格式规范 |
+| S2 | VERIFIED | 8 | 包含完整的 T 检验、P值与交叉验证设计 |
+| S3 | VERIFIED | 8 | 基于真实数据驱动的降级与成本优化决策 |
+
+> **工程启示**：审计系统对早期节点给出了 `warn`，真实反映了系统在演进过程中，早期证据格式的不规范。我们没有选择伪造数据，而是将这个“打脸”的工程迭代过程作为系统客观性的最好证明。
+
 ## S1 · RAG 召回调优（核心证据）
 
 [![Retrieval Comparison](https://raw.githubusercontent.com/pulj26pulj26/ai-career-graph/main/docs/assets/retrieval-comparison.png)](https://github.com/pulj26pulj26/ai-career-graph/blob/main/docs/assets/retrieval-comparison.png)

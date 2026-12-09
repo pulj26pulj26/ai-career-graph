@@ -69,7 +69,7 @@ JSON 结构必须包含以下五个字段：
 
         print(f"🔍 [Harness] 正在调用 DeepSeek 审查节点 {node_id} 的证据...")
         try:
-            # 【核心修复点】：解包元组，提取文本内容
+            # 【修复点】：解包元组，提取文本内容
             response_tuple = self.harness.ask_deepseek(user_prompt, system_prompt)
             raw_response = response_tuple[0] if isinstance(response_tuple, tuple) else response_tuple
             
@@ -77,8 +77,12 @@ JSON 结构必须包含以下五个字段：
             start_idx = raw_response.find('{')
             end_idx = raw_response.rfind('}') + 1
             json_str = raw_response[start_idx:end_idx]
-            # 【修复点】：使用 strict=False 允许字符串中包含控制字符（如未转义的换行）
-            result = json.loads(json_str, strict=False)
+            
+            # 【新增】：正则清洗 LLM 常见的 JSON 格式错误（如尾随逗号）
+            import re
+            json_str = re.sub(r',\s*([}\]])', r'\1', json_str)
+            
+            result = json.loads(json_str)
             return result
         except Exception as e:
             return {"status": "error", "reason": f"JSON解析失败: {e}", "raw": str(response_tuple) if 'response_tuple' in locals() else ""}

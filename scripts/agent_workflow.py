@@ -17,6 +17,10 @@ class RealTool:
 class RealAgentWorkflow:
     def __init__(self):
         self.harness = AIHarness()
+        
+    def _fallback(self, reason):
+        """降级策略：返回安全文本，供下游兜底"""
+        return f"⚠️ [Safe Mode 降级输出] {reason}。系统已介入兜底，请联系人工核查。"
 
     def run_scenario(self, prompt, scenario_name, token_limit=100, tool_available=True, simulate_error=None):
         start = time.time()
@@ -33,13 +37,13 @@ class RealAgentWorkflow:
             "taxonomy": []
         }
 
-        def log_failure(error_type, expected, actual, replay_input):
-            scenario_metrics["taxonomy"].append({
-                "error_type": error_type,
-                "replay_input": replay_input,
-                "expected": expected,
-                "actual": actual
-            })
+    def log_failure(error_type, expected, actual, replay_input):
+        scenario_metrics["taxonomy"].append({
+            "error_type": error_type,
+            "replay_input": replay_input,
+            "expected": expected,
+            "actual": actual
+        })
 
         # 步骤 1: 工具调用
         tool = RealTool(available=tool_available)
@@ -48,6 +52,7 @@ class RealAgentWorkflow:
         except Exception as e:
             log_failure("ToolUnavailable", "Tool execute success", "Connection error", prompt)
             scenario_metrics["status"] = "safe_mode"
+            scenario_metrics["output_quality"] = self._fallback("数据库连接超时")
             scenario_metrics["latency_ms"] = round((time.time() - start) * 1000, 2)
             return scenario_metrics
 

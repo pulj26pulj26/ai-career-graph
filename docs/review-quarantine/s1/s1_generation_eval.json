@@ -1,0 +1,85 @@
+{
+  "average_faithfulness": 4.303,
+  "details": [
+    {
+      "sample_id": "Q0",
+      "faithfulness": 4.26
+    },
+    {
+      "sample_id": "Q1",
+      "faithfulness": 4.09
+    },
+    {
+      "sample_id": "Q2",
+      "faithfulness": 4.6
+    },
+    {
+      "sample_id": "Q3",
+      "faithfulness": 4.66
+    },
+    {
+      "sample_id": "Q4",
+      "faithfulness": 3.08
+    },
+    {
+      "sample_id": "Q5",
+      "faithfulness": 3.97
+    },
+    {
+      "sample_id": "Q6",
+      "faithfulness": 4.17
+    },
+    {
+      "sample_id": "Q7",
+      "faithfulness": 3.01
+    },
+    {
+      "sample_id": "Q8",
+      "faithfulness": 4.45
+    },
+    {
+      "sample_id": "Q9",
+      "faithfulness": 4.61
+    },
+    {
+      "sample_id": "Q10",
+      "faithfulness": 4.28
+    },
+    {
+      "sample_id": "Q11",
+      "faithfulness": 4.28
+    },
+    {
+      "sample_id": "Q12",
+      "faithfulness": 4.8
+    },
+    {
+      "sample_id": "Q13",
+      "faithfulness": 4.93
+    },
+    {
+      "sample_id": "Q14",
+      "faithfulness": 3.63
+    },
+    {
+      "sample_id": "Q15",
+      "faithfulness": 4.91
+    },
+    {
+      "sample_id": "Q16",
+      "faithfulness": 4.98
+    },
+    {
+      "sample_id": "Q17",
+      "faithfulness": 4.32
+    },
+    {
+      "sample_id": "Q18",
+      "faithfulness": 4.48
+    },
+    {
+      "sample_id": "Q19",
+      "faithfulness": 4.55
+    }
+  ]
+}

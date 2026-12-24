@@ -1,0 +1,20 @@
+{
+  "metrics": {
+    "Recall@3": 0.75,
+    "MRR": 0.4583333333333333
+  },
+  "failures": [
+    {
+      "query": "M2功耗",
+      "expected": "doc4",
+      "actual_top3": [
+        "doc1",
+        "doc2",
+        "doc3"
+      ],
+      "error": "未能在 Top3 召回目标文档"
+    }
+  ],
+  "evaluation_method": "Batch Recall@3 and MRR",
+  "limitations": "当前数据量小，仅用于验证评测管道的连通性"
+}

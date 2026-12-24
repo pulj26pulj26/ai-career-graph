@@ -1,0 +1,38 @@
+=== 运行生产级 Agent 编排 ===
+{
+  "status": "abort",
+  "trace": [
+    "[SUCCESS] 工具读取: README.md",
+    "[ABORT] Token 截断: Token limit exceeded: 127 > 100"
+  ],
+  "metrics": {
+    "component_level_metrics": {
+      "primary": {
+        "calls": 1,
+        "successes": 0,
+        "failures": 1,
+        "retries": 0
+      },
+      "fallback": {
+        "calls": 0,
+        "successes": 0,
+        "failures": 0
+      },
+      "tool": {
+        "calls": 1,
+        "successes": 1,
+        "failures": 0
+      }
+    },
+    "degradation_rate": 0.0,
+    "primary_failure_rate": 1.0,
+    "failure_taxonomy": [
+      {
+        "error_type": "SemanticLossError",
+        "expected": "success",
+        "actual": "Token limit exceeded: 127 > 100",
+        "replay_input": "请总结以下内容:\n# AI Career Graph MVP\n\n一句话定位：以 GitHub 为原生证据载体的 AI 职业岗位图谱，用可追溯的工程决策（而非课程证书）作为能力通关判定。\n\n## 🎬 产品演示 (Demo)\n\n[![Web Console Demo](https://raw.githubusercontent.com/pulj26pulj26/ai-career-graph/main/docs/assets/web_console_demo.png)](https://github.com/pulj26pulj26/ai-career-graph/blob/main/docs/assets/web_console_demo.png)\n\n[点击查看 Web Console Demo 原图](https://github.com/pulj26pulj26/ai-career-graph/blob/main/docs/assets/web_console_demo.png)\n\n项目不仅包含底层的图谱本体与审查引擎，还内置了基于 Streamlit 的可视化架构控制台。\n- **双模型驱动**：支"
+      }
+    ]
+  }
+}

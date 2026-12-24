@@ -1,0 +1,87 @@
+{
+  "schema_version": "review-quarantine-v1",
+  "branch": "evidence-v0.1.1",
+  "policy": "哈希只证明隔离副本与原材料一致，不证明原材料真实、有效或可用于通关。",
+  "items": [
+    {
+      "original_path": "scripts/eval_generation.py",
+      "quarantine_path": "docs/review-quarantine/s1/eval_generation.py",
+      "sha256": "6278906e4c18afc5d18892d98014100f6b5f3050cdfd5043e547fd9fbf7ad555",
+      "reason": "使用 random.uniform 生成 Faithfulness，不是模型评估结果。",
+      "replacement_path": "scripts/s1_rag_pipeline.py",
+      "replacement_commit": "f8c85b8"
+    },
+    {
+      "original_path": "docs/evidence/s1_generation_eval.json",
+      "quarantine_path": "docs/review-quarantine/s1/s1_generation_eval.json",
+      "sha256": "e263bb09569250ab7235425322660600ad84d89ee4966e7d675f336d2fac4923",
+      "reason": "20 条评分由随机脚本产生，缺少真实答案、评审响应和 usage。",
+      "replacement_path": "docs/evidence/s1_generation_eval.json",
+      "replacement_commit": "f8c85b8"
+    },
+    {
+      "original_path": "docs/evidence/s1_eval_report.json",
+      "quarantine_path": "docs/review-quarantine/s1/s1_eval_report.json",
+      "sha256": "f56e4765eee2f30a8cf4d01a88cd7301c9803b6365ecd5c5ae1e11a51c3d96c9",
+      "reason": "旧检索结果缺少可复现数据集、模型提供方、来源提交和逐样本检索记录。",
+      "replacement_path": "docs/evidence/s1_eval_report.json",
+      "replacement_commit": "f8c85b8"
+    },
+    {
+      "original_path": "docs/s1-generation-metrics.md",
+      "quarantine_path": "docs/review-quarantine/s1/s1-generation-metrics.md",
+      "sha256": "ffdeb8ec08ff218f812c68ec60b11f4e611bfbc282a44197ec07be8bb5432207",
+      "reason": "声称存在 20 个真实问题和不存在的复现入口，与随机评分脚本相互矛盾。",
+      "replacement_path": "docs/s1-generation-metrics.md",
+      "replacement_commit": "f8c85b8"
+    },
+    {
+      "original_path": "docs/evidence/a2_production_audit.json",
+      "quarantine_path": "docs/review-quarantine/a2/a2_production_audit.json",
+      "sha256": "d56b9d1535f8a347c2bfc4a499b1dd4798da483e0f68e6448d76a7eff0c80a25",
+      "reason": "文件带有非 JSON 前缀，内容与 A1 单次 abort 日志重复，不是六场景可靠性审计。",
+      "replacement_path": "docs/evidence/a2_fault_injection_audit.json",
+      "replacement_commit": "e26fb77"
+    },
+    {
+      "original_path": "docs/evidence/a3_collab_fail_log.txt",
+      "quarantine_path": "docs/review-quarantine/a3/a3_collab_fail_log.txt",
+      "sha256": "d22174d0ed9fbb388f7ceea35aaf88777243a484e13d9254bae1cd2e8c338d69",
+      "reason": "固定 conflict-001 文本由伪测试直接写入，没有真实消息链或行为断言。",
+      "replacement_path": "docs/evidence/a3_collab_fail_log.txt",
+      "replacement_commit": "beb95bc"
+    },
+    {
+      "original_path": "docs/evidence/a3_collab_log.txt",
+      "quarantine_path": "docs/review-quarantine/a3/a3_collab_log.unreproduced.txt",
+      "sha256": "d35c6913b3e20d4d11654b2e0f7ccfe442742219e1acef53b7666d86dd6ebc20",
+      "reason": "手写时间和高精度重解析叙述无法由旧代码复现，没有协议消息记录。",
+      "replacement_path": "docs/evidence/a3_collab_log.txt",
+      "replacement_commit": "beb95bc"
+    },
+    {
+      "original_path": "tests/test_a3_conflict.py",
+      "quarantine_path": "docs/review-quarantine/a3/test_a3_conflict.py",
+      "sha256": "8237568508bba38323944a02d01852af91aed71b3a662424d1db42b43ee27a16",
+      "reason": "旧测试没有断言，并直接覆盖正式失败日志，不能证明冲突消解。",
+      "replacement_path": "tests/test_a3_conflict.py",
+      "replacement_commit": "beb95bc"
+    },
+    {
+      "original_path": "docs/a3-protocol.md",
+      "quarantine_path": "docs/review-quarantine/a3/a3-protocol.duplicate.md",
+      "sha256": "61c4111f7c0ecf4160db6a15e52d71adbd003ae07bf3f640cd5bff5074eecb97",
+      "reason": "重复协议缺少完整信封和时间字段，action 与当前实现不一致。",
+      "replacement_path": "docs/a3-multi-agent-protocol.md",
+      "replacement_commit": "beb95bc"
+    },
+    {
+      "original_path": "docs/acceptance/report.json",
+      "quarantine_path": "docs/review-quarantine/acceptance/report.json",
+      "sha256": "b750ea6541731c174f9a34d60a1b88f8209227e77f72489546dbae0158ae7c6a",
+      "reason": "旧验收错误挂载 A3 证据，并基于已隔离材料作出 S1/S2 verified 判定；不得继续作为当前验收结果。",
+      "replacement_path": null,
+      "replacement_commit": null
+    }
+  ]
+}

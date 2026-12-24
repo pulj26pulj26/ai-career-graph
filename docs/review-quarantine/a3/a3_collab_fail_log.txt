@@ -1,0 +1,3 @@
+Trace ID: conflict-001
+Error: InvalidSkillError
+Action: Router 捕获异常，降级至兜底逻辑，触发重试。

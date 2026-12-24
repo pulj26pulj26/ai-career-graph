@@ -1,0 +1,5 @@
+[2026-12-09 10:00:00] ParserAgent: 提取 JD 完毕，提取技能: ["Ontology", "SRE", "Agent"]，发送至 CriticAgent。
+[2026-12-09 10:00:01] CriticAgent: 校验完成。缺失关键技能 "Foundry"，发送 action: "retry"。
+[2026-12-09 10:00:02] ParserAgent: 收到重试请求，使用高精度模式重新提取。
+[2026-12-09 10:00:05] ParserAgent: 重新提取成功，新增 "Foundry"。再次发送。
+[2026-12-09 10:00:06] CriticAgent: 校验通过。生成最终报告。

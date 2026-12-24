@@ -1,0 +1,82 @@
+[
+  {
+    "node": "A1",
+    "status": "warn",
+    "evidence_anchors": [
+      "class ToolRegistry: \"\"\"生产级工具注册器 (解决 A1 工具封装问题)\"\"\"",
+      "self.registry.register(\"read_file\", self._tool_read_file)",
+      "max_retries = 2\n        for attempt in range(max_retries):",
+      "except (RateLimitError, ServerError) as e:\n                self.metrics.metrics[\"primary\"][\"retries\"] += 1",
+      "# Step 3: 降级\n        self.metrics.degradations += 1\n        try:\n            res, tokens = self.harness.ask_claude(prompt)",
+      "\"[SUCCESS] 工具读取: README.md\",",
+      "\"[ABORT] Token 截断: Token limit exceeded: 127 > 100\"",
+      "\"fallback\": {\"calls\": 0, \"successes\": 0, \"failures\": 0}"
+    ],
+    "reason": "代码实现了一个可运行的多步骤 Agent 编排（工具调用→主模型调用带重试→降级到备用模型），并包含工具注册器、失败分类与降级逻辑，满足 A1 的代码主体要求。但证据要求的三项中，仅有代码体现编排逻辑；README 中的编排策略说明（顺序/路由/并行）未提供，commit message 中的决策说明未提供，且日志中唯一一次受控失败是 SemanticLossError 触发的 abort（并非重试/降级路径触发），降级分支在本次运行中未被实际验证（fallback calls=0，degradation_rate=0.0）。因此编排策略选择与降级行为的可追溯记录不充分，判定为部分满足。"
+  },
+  {
+    "node": "A2",
+    "status": "warn",
+    "evidence_anchors": [
+      "\"component_level_metrics\": {\"primary\": {\"calls\": 1, \"successes\": 0, \"failures\": 1, \"retries\": 0}, \"fallback\": {...}, \"tool\": {...}}",
+      "def record_failure(self, error_type, expected, actual, replay_input): self.taxonomy.append({...})",
+      "\"[ABORT] Token 截断: Token limit exceeded: 127 > 100\"",
+      "\"primary_failure_rate\": 1.0",
+      "res, tokens = self.harness.ask_deepseek(prompt, token_limit=token_limit)",
+      "except SemanticLossError as e: ... return {\"status\": \"abort\", ...}  # 对比于 except (RateLimitError, ServerError) 的重试与降级路径"
+    ],
+    "reason": "组件级指标定义与失败样本分类表已具备，且在 token_limit=100 约束下留下了一条行为对比记录（触发 SemanticLossError 直接 abort 而非重试或降级），但约束变化下缺乏对照组（如不同 token_limit 或工具不可用场景的并行记录），无法真正体现“约束变化下的行为改变”对比；同时日志中仅有一个失败样本，分类表虽结构完整但实际仅覆盖单一类别，证据厚度偏薄。"
+  },
+  {
+    "node": "S1",
+    "status": "verified",
+    "evidence_anchors": [
+      "metric_rationale\": {\"retrieval_choice\": \"选择 Recall@K 和 MRR 而非 NDCG，因为当前业务对多级相关性的要求不高，只看能否召回 Top-K 即可，算力与解释成本更低。\"",
+      "generation_choice\": \"生成侧采用 Keyword Accuracy 而非 ROUGE，因为结构化的技术参数提取对字面匹配要求极高，ROUGE 容易掩盖事实错误。\"",
+      "limitations\": \"数据集较小，仅用于验证管道的连通性与双维度评估的可行性。\"",
+      "三条迁移边的分数几乎相同，M1 对 M2 的领先仅 0.01。",
+      "关键词通道正确命中了 `M1` 这个精确字符串，将其从\"三条几乎同分的边\"中拉出。",
+      "为什么关键词权重设 0.3 而不是 0.5：0.3 已足以让 M1 拉开 0.06 的差距；更高的关键词权重会牺牲自然语言查询的语义召回能力。"
+    ],
+    "reason": "提交材料同时包含可复现的评估脚本与一份详实的召回调优日志，覆盖了检索侧（Recall@K、MRR）与生成侧（Keyword Accuracy）双维度指标，明确标注了失败样本（测试1纯向量检索下M1/M2/M4几乎同分），并给出多段‘为什么选这个指标而不是另一个’的论证（Recall+MRR vs NDCG、Keyword Accuracy vs ROUGE、混合检索 vs 纯向量、关键词权重0.3 vs 0.5、阈值为何不启用），同时说明了数据集规模小等局限，能力闭环完整。"
+  },
+  {
+    "node": "A3",
+    "status": "rejected",
+    "evidence_anchors": [
+      "agent_mode:\n    enabled: false\n    prompt: null\n    strategy: null\n    tools: []",
+      "在 `A1 · Agent 任务编排与工具调用` 节点中，我们不仅实现了一个能自动跑代码的 AI Agent",
+      "Agent->>Harness: 请求总结这段文字"
+    ],
+    "reason": "提交内容为单Agent的A1节点说明文档及一个Dify应用YAML配置，未定义两个以上Agent的通信契约（消息schema、职责边界、冲突消解），也没有任何双Agent协作的成功或失败运行记录，核心能力信号完全缺失。"
+  },
+  {
+    "node": "S2",
+    "status": "verified",
+    "evidence_anchors": [
+      "随机化交叉设计 (Randomized Crossover Design)。由于 JD 样本仅有 7 个，采用传统的随机分桶（Split）会导致两组样本特征不均。因此，我们对每个 JD 在同一时间进行 A、B 两组测试，但使用 `random.random()` 随机打乱执行顺序",
+      "我们对每一个 JD 在 A 组和 B 组分别进行 **3 次 Monte Carlo 重复采样**，取其平均 `match_rate` 作为最终得分，有效降低单次评分的方差。",
+      "主指标：`match_rate` (匹配度 0-100)。选择理由：这是一项直接衡量“求职者现有图谱”与“目标岗位要求”对齐程度的连续变量，比单纯看“缺失技能个数（gap 数量）”更能反映真实的简历过筛率。",
+      "t_stat, p_value = stats.ttest_rel(group_b_scores, group_a_scores)",
+      "ci = stats.t.interval(0.95, len(diffs)-1, loc=mean_diff, scale=stats.sem(diffs))",
+      "effect_size = abs(mean_diff) / sd_diff if sd_diff != 0 else 0",
+      "样本量极低 (n=7)：统计功效（Power）严重不足。实验结论不能直接泛化到所有 AI 岗位",
+      "非随机抽样：7 份 JD 是主观挑选的高优目标，存在选择偏差（Selection Bias）。",
+      "替代解释：若 P 值不显著，可能是因为“架构师角色设定”无法突破 DeepSeek 自身的指令遵循基线；若显著，可能是长 Prompt 激活了更深层的注意力机制，而不单是角色作用。",
+      "\"p_value\": 0.1519,\n  \"ci_95\": [\n    -1.96,\n    9.96\n  ],\n  \"is_significant\": false"
+    ],
+    "reason": "提交材料完整覆盖了 S2 节点要求的三项能力：实验设计文档说明了随机化交叉设计与 Monte Carlo 重复采样降噪；指标选择给出了 match_rate 相对于 gap 数量的量化理由并讨论了效度；统计检验代码使用配对 T 检验并计算了 95% 置信区间与 Cohen's d 效应量，且如实报告了 p=0.1519 不显著的结果；局限性段落覆盖了样本量、选择偏差、LLM 噪声与替代解释。整体形成闭环，仅存在样本量极小等已在文档中自认的瑕疵。"
+  },
+  {
+    "node": "S3",
+    "status": "warn",
+    "evidence_anchors": [
+      "呈报对象：技术总监 / CTO 发起团队：AI Career Graph 项目组 结论先行：POC 验证通过，建议进入 P1。",
+      "业务翻译：花大力气写的“角色扮演式”长 Prompt，没有带来可观测的质量提升。",
+      "决策请求：批准进入 P1 阶段，投入小规模内测资源。",
+      "帮助求职者精准定位自己与目标岗位之间的技能缺口，把“我该学什么”从模糊的自我感觉，变成可量化、可执行的行动清单。",
+      "P0 · 原型验证 ✅（已完成，即当前 POC）打通“简历 + JD → 技能缺口”全链路。"
+    ],
+    "reason": "备忘录清晰定义了使用者（求职者/高管/CTO）、决策场景（是否进入 P1、是否全面采用短 Prompt）与决策请求，决策叙事完整，且引用了 S2 实验数据与成本测算。但证据要求中的『端到端建模仓库』未得到体现：提交物是一份决策备忘录和实验报告日志，没有展示从问题定义→数据/模型→产出→决策建议的可运行仓库结构、代码或 README 链接。决策叙事强，端到端仓库证据弱，故只能给 warn。"
+  }
+]

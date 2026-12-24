@@ -1,0 +1,1885 @@
+{
+  "schema_version": "s2-real-paired-experiment-v2",
+  "source_commit": "e4770bdd7400dcbaed0fa911b46a562ef4d68abd",
+  "source_sha256": {
+    "experiments/run_s2_jd_experiment.py": "726c97f73a7260ab5d2e34e286235cf001631e1801b4e195620f528e0d16a816",
+    "scripts/s2_statistics.py": "7cf7338f99621c00ee8553bc7199a21620207e819d2d2fc83685cf549b8e34ea",
+    "evaluation/s2_experiment_config.json": "5d8698cccc3053748b32123a57a48e4829dd5fabe57cb4cc21577fc25eca8ba8",
+    "tests/test_s2_experiment.py": "89f13680b2e1b6e8e32f04fff9580ff882bad0bda0933e8b5405794e5b5774aa",
+    "tests/test_s2_statistics.py": "6f2880c544b9800a8ccc4f7e6f0224356a374a485f71f5e3a2e8ef5f391aa631",
+    "docs/s2_jd_experiment_design.md": "e41f7978f419d1897882ee0416e9e5c91a7deb3a7db0350c43785b5d388561e3",
+    "requirements.txt": "b1855807aab7204c1fa13a795c2e8b24098e534060786e76ef5ed0c2d6567dfd",
+    "evaluation/s2_jds/nvidia_fde.txt": "69c759b691201033e451e0eb85d64abade90905fb7810aaa55bf7dec5066c55c",
+    "evaluation/s2_jds/huawei_agent.txt": "255be7aba4dd8de1f92a42207ab3fe76955cae1659023a7d1f1ddf510fd72837",
+    "evaluation/s2_jds/siemens_scientist.txt": "04112f9fe0f6a00277f65d89dc3cf2202c9f7dd12ceaab63bb9a202a6fe6bd39",
+    "evaluation/s2_jds/transsion_fde.txt": "cb187ce6a27dbae7ada3e136cc2c51d5058d6efffb92bcb5ed02ad16a6d1a7e6",
+    "evaluation/s2_jds/nvidia_code_agent.txt": "01323ea60ec62b99a03caaeba33fbb43a4531b51f5e4a0176171219b710c3aeb",
+    "evaluation/s2_jds/sany_agent.txt": "1d4a9df277e2c7c41b94bd3e6b030754e370f69867e6f04236a451a5a5b9f151",
+    "evaluation/s2_jds/insta360_expert.txt": "5a971abaa597087da8110f57a8d877db5dffaace66352c2e20da1d9e2dcae663"
+  },
+  "experiment_started_at_utc": "2026-12-24T21:23:57.596041+00:00",
+  "evidence_scope": "real_deepseek_calls_with_recorded_raw_responses",
+  "equivalence_assessed": false,
+  "production_quality_evaluated": false,
+  "config": {
+    "schema_version": "s2-prompt-experiment-v2",
+    "experiment_id": "s2_prompt_short_vs_role_20261225",
+    "jd_files": [
+      "evaluation/s2_jds/nvidia_fde.txt",
+      "evaluation/s2_jds/huawei_agent.txt",
+      "evaluation/s2_jds/siemens_scientist.txt",
+      "evaluation/s2_jds/transsion_fde.txt",
+      "evaluation/s2_jds/nvidia_code_agent.txt",
+      "evaluation/s2_jds/sany_agent.txt",
+      "evaluation/s2_jds/insta360_expert.txt"
+    ],
+    "graph_capabilities": [
+      "Agent 任务编排与工具调用",
+      "Agent 可靠性设计与评估",
+      "多 Agent 协作与协议设计",
+      "RAG 与 LLM 应用评估",
+      "实验设计与因果推断",
+      "面向业务决策的建模与沟通"
+    ],
+    "variants": {
+      "A": "short_baseline",
+      "B": "longer_role_and_strict_instruction"
+    },
+    "randomization": {
+      "seed": 20261225,
+      "unit": "jd_and_repetition",
+      "method": "每个 JD 的每次重复独立打乱 A/B 执行顺序，并保存实际顺序"
+    },
+    "repetitions_per_variant": 3,
+    "model": {
+      "provider": "deepseek",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "base_url_env": "DEEPSEEK_BASE_URL",
+      "model_env": "DEEPSEEK_MODEL",
+      "default_base_url": "https://api.deepseek.com",
+      "default_model": "deepseek-chat",
+      "temperature": 0.7,
+      "max_tokens": 300,
+      "timeout_seconds": 60,
+      "sdk_internal_retries": 0,
+      "max_consecutive_api_errors": 3
+    },
+    "analysis": {
+      "independent_unit": "jd",
+      "primary_metric": "match_rate_self_reported_by_llm",
+      "aggregation": "先对每份 JD 的每个变体取 3 次均值，再做 7 对配对检验",
+      "confidence_level": 0.95,
+      "alpha": 0.05,
+      "test": "two_sided_paired_t_test",
+      "effect_size": "signed_cohens_dz",
+      "equivalence_assessed": false,
+      "incomplete_data_policy": "任何请求失败或响应非法时，报告标记 incomplete，不计算推断统计，不把失败记为 0 分"
+    }
+  },
+  "dataset_sha256": {
+    "evaluation/s2_jds/nvidia_fde.txt": "69c759b691201033e451e0eb85d64abade90905fb7810aaa55bf7dec5066c55c",
+    "evaluation/s2_jds/huawei_agent.txt": "255be7aba4dd8de1f92a42207ab3fe76955cae1659023a7d1f1ddf510fd72837",
+    "evaluation/s2_jds/siemens_scientist.txt": "04112f9fe0f6a00277f65d89dc3cf2202c9f7dd12ceaab63bb9a202a6fe6bd39",
+    "evaluation/s2_jds/transsion_fde.txt": "cb187ce6a27dbae7ada3e136cc2c51d5058d6efffb92bcb5ed02ad16a6d1a7e6",
+    "evaluation/s2_jds/nvidia_code_agent.txt": "01323ea60ec62b99a03caaeba33fbb43a4531b51f5e4a0176171219b710c3aeb",
+    "evaluation/s2_jds/sany_agent.txt": "1d4a9df277e2c7c41b94bd3e6b030754e370f69867e6f04236a451a5a5b9f151",
+    "evaluation/s2_jds/insta360_expert.txt": "5a971abaa597087da8110f57a8d877db5dffaace66352c2e20da1d9e2dcae663"
+  },
+  "schedule": [
+    {
+      "execution_index": 0,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 0
+    },
+    {
+      "execution_index": 1,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 1
+    },
+    {
+      "execution_index": 2,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 0
+    },
+    {
+      "execution_index": 3,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 1
+    },
+    {
+      "execution_index": 4,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 0
+    },
+    {
+      "execution_index": 5,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 1
+    },
+    {
+      "execution_index": 6,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 0
+    },
+    {
+      "execution_index": 7,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 1
+    },
+    {
+      "execution_index": 8,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 0
+    },
+    {
+      "execution_index": 9,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 1
+    },
+    {
+      "execution_index": 10,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 0
+    },
+    {
+      "execution_index": 11,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 1
+    },
+    {
+      "execution_index": 12,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 0
+    },
+    {
+      "execution_index": 13,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 1
+    },
+    {
+      "execution_index": 14,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 0
+    },
+    {
+      "execution_index": 15,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 1
+    },
+    {
+      "execution_index": 16,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 0
+    },
+    {
+      "execution_index": 17,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 1
+    },
+    {
+      "execution_index": 18,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 0
+    },
+    {
+      "execution_index": 19,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 1
+    },
+    {
+      "execution_index": 20,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 0
+    },
+    {
+      "execution_index": 21,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 1
+    },
+    {
+      "execution_index": 22,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 0
+    },
+    {
+      "execution_index": 23,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 1
+    },
+    {
+      "execution_index": 24,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 0
+    },
+    {
+      "execution_index": 25,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 1
+    },
+    {
+      "execution_index": 26,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 0
+    },
+    {
+      "execution_index": 27,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 1
+    },
+    {
+      "execution_index": 28,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 0
+    },
+    {
+      "execution_index": 29,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 1
+    },
+    {
+      "execution_index": 30,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 0
+    },
+    {
+      "execution_index": 31,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 1
+    },
+    {
+      "execution_index": 32,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 0
+    },
+    {
+      "execution_index": 33,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 1
+    },
+    {
+      "execution_index": 34,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 0
+    },
+    {
+      "execution_index": 35,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 1
+    },
+    {
+      "execution_index": 36,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 0
+    },
+    {
+      "execution_index": 37,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 1
+    },
+    {
+      "execution_index": 38,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 0
+    },
+    {
+      "execution_index": 39,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 1
+    },
+    {
+      "execution_index": 40,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 0
+    },
+    {
+      "execution_index": 41,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 1
+    }
+  ],
+  "experiment_status": "complete",
+  "status_counts": {
+    "success": 42
+  },
+  "requests": [
+    {
+      "execution_index": 0,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Senior AI Engineer – Palantir Foundry and AIP Forward Deployed Engineer\n公司: NVIDIA (深圳)\n核心职责:\n1. 在 Palantir Foundry 与 AIP 上构建并负责生产级供应链应用，包括数据管道、Ontology 模型（Object、Link、Action Types）、分析函数。\n2. 与供应链规划师合作，将业务规则、约束和异常处理流程转化为有文档、可版本化、可测试的软件。\n3. 负责应用代码、数据管道、业务规则和 Agent 工作流的自动化测试与验证。\n4. 基于批准场景和历史决策构建评估数据集，测试边界情况、可重复性、故障恢复。\n5. 定义 Agent 自治边界、人工介入流程与升级策略。\n任职要求:\n1. 必须有 Foundry/AIP 生产交付经验：Python 或 Pipeline Builder transforms、Ontology 设计、Workshop 应用。\n2. 12年以上软件架构或企业平台工程经验。\n3. 扎实的 Python 和 SQL 开发能力。\n4. 熟悉自动化测试、LLM 工作流验证。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "28a3ca462a20cd710d1294c688ef9f5bcec49f4fc555c8cee79f0cf5c816f8d0",
+      "started_at_utc": "2026-12-24T21:23:57.598416+00:00",
+      "status": "success",
+      "match_rate": 42,
+      "gap": [
+        "Palantir Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）",
+        "12年以上软件架构或企业平台工程经验",
+        "扎实的 Python 和 SQL 开发能力（未体现）",
+        "供应链领域业务知识（规划、约束、异常处理）",
+        "生产级数据管道构建与版本化、可测试化工程实践",
+        "基于批准场景与历史决策构建评估数据集及故障恢复测试经验"
+      ],
+      "raw_response": "{\"match_rate\": 42, \"gap\": [\"Palantir Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）\", \"12年以上软件架构或企业平台工程经验\", \"扎实的 Python 和 SQL 开发能力（未体现）\", \"供应链领域业务知识（规划、约束、异常处理）\", \"生产级数据管道构建与版本化、可测试化工程实践\", \"基于批准场景与历史决策构建评估数据集及故障恢复测试经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "ce513dd4-1bc9-4cd5-b28d-e42766cd4356",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 339,
+        "completion_tokens": 113,
+        "total_tokens": 452
+      },
+      "ended_at_utc": "2026-12-24T21:23:59.399794+00:00",
+      "latency_ms": 1801.397
+    },
+    {
+      "execution_index": 1,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Senior AI Engineer – Palantir Foundry and AIP Forward Deployed Engineer\n公司: NVIDIA (深圳)\n核心职责:\n1. 在 Palantir Foundry 与 AIP 上构建并负责生产级供应链应用，包括数据管道、Ontology 模型（Object、Link、Action Types）、分析函数。\n2. 与供应链规划师合作，将业务规则、约束和异常处理流程转化为有文档、可版本化、可测试的软件。\n3. 负责应用代码、数据管道、业务规则和 Agent 工作流的自动化测试与验证。\n4. 基于批准场景和历史决策构建评估数据集，测试边界情况、可重复性、故障恢复。\n5. 定义 Agent 自治边界、人工介入流程与升级策略。\n任职要求:\n1. 必须有 Foundry/AIP 生产交付经验：Python 或 Pipeline Builder transforms、Ontology 设计、Workshop 应用。\n2. 12年以上软件架构或企业平台工程经验。\n3. 扎实的 Python 和 SQL 开发能力。\n4. 熟悉自动化测试、LLM 工作流验证。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "251e9813c7e7c4c63abd64ff25c84edd65fce35dd1863433e4d6cc6820a36ab2",
+      "started_at_utc": "2026-12-24T21:23:59.402692+00:00",
+      "status": "success",
+      "match_rate": 42,
+      "gap": [
+        "Palantir Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）",
+        "12年以上软件架构或企业平台工程经验",
+        "SQL 开发能力",
+        "供应链领域业务规则与生产级数据管道交付经验",
+        "自动化测试与 LLM 工作流验证的工程化落地经验"
+      ],
+      "raw_response": "{\"match_rate\": 42, \"gap\": [\"Palantir Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）\", \"12年以上软件架构或企业平台工程经验\", \"SQL 开发能力\", \"供应链领域业务规则与生产级数据管道交付经验\", \"自动化测试与 LLM 工作流验证的工程化落地经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "902dc5db-877c-4432-b936-cb085adfc176",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 87,
+        "total_tokens": 461
+      },
+      "ended_at_utc": "2026-12-24T21:23:59.945470+00:00",
+      "latency_ms": 542.777
+    },
+    {
+      "execution_index": 2,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 0,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Senior AI Engineer – Palantir Foundry and AIP Forward Deployed Engineer\n公司: NVIDIA (深圳)\n核心职责:\n1. 在 Palantir Foundry 与 AIP 上构建并负责生产级供应链应用，包括数据管道、Ontology 模型（Object、Link、Action Types）、分析函数。\n2. 与供应链规划师合作，将业务规则、约束和异常处理流程转化为有文档、可版本化、可测试的软件。\n3. 负责应用代码、数据管道、业务规则和 Agent 工作流的自动化测试与验证。\n4. 基于批准场景和历史决策构建评估数据集，测试边界情况、可重复性、故障恢复。\n5. 定义 Agent 自治边界、人工介入流程与升级策略。\n任职要求:\n1. 必须有 Foundry/AIP 生产交付经验：Python 或 Pipeline Builder transforms、Ontology 设计、Workshop 应用。\n2. 12年以上软件架构或企业平台工程经验。\n3. 扎实的 Python 和 SQL 开发能力。\n4. 熟悉自动化测试、LLM 工作流验证。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "251e9813c7e7c4c63abd64ff25c84edd65fce35dd1863433e4d6cc6820a36ab2",
+      "started_at_utc": "2026-12-24T21:23:59.949202+00:00",
+      "status": "success",
+      "match_rate": 42,
+      "gap": [
+        "Palantir Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）",
+        "12年以上软件架构或企业平台工程经验",
+        "SQL 开发能力",
+        "供应链领域业务规则、约束与异常处理流程的软件化经验",
+        "生产级数据管道构建与运维经验",
+        "Foundry/AIP 相关自动化测试与版本化交付实践"
+      ],
+      "raw_response": "{\"match_rate\": 42, \"gap\": [\"Palantir Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）\", \"12年以上软件架构或企业平台工程经验\", \"SQL 开发能力\", \"供应链领域业务规则、约束与异常处理流程的软件化经验\", \"生产级数据管道构建与运维经验\", \"Foundry/AIP 相关自动化测试与版本化交付实践\"]}",
+      "finish_reason": "stop",
+      "response_id": "ae25fde0-038d-48b2-a283-49aeecf5ec64",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 99,
+        "total_tokens": 473
+      },
+      "ended_at_utc": "2026-12-24T21:24:00.517203+00:00",
+      "latency_ms": 568.009
+    },
+    {
+      "execution_index": 3,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 1,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Senior AI Engineer – Palantir Foundry and AIP Forward Deployed Engineer\n公司: NVIDIA (深圳)\n核心职责:\n1. 在 Palantir Foundry 与 AIP 上构建并负责生产级供应链应用，包括数据管道、Ontology 模型（Object、Link、Action Types）、分析函数。\n2. 与供应链规划师合作，将业务规则、约束和异常处理流程转化为有文档、可版本化、可测试的软件。\n3. 负责应用代码、数据管道、业务规则和 Agent 工作流的自动化测试与验证。\n4. 基于批准场景和历史决策构建评估数据集，测试边界情况、可重复性、故障恢复。\n5. 定义 Agent 自治边界、人工介入流程与升级策略。\n任职要求:\n1. 必须有 Foundry/AIP 生产交付经验：Python 或 Pipeline Builder transforms、Ontology 设计、Workshop 应用。\n2. 12年以上软件架构或企业平台工程经验。\n3. 扎实的 Python 和 SQL 开发能力。\n4. 熟悉自动化测试、LLM 工作流验证。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "28a3ca462a20cd710d1294c688ef9f5bcec49f4fc555c8cee79f0cf5c816f8d0",
+      "started_at_utc": "2026-12-24T21:24:00.519654+00:00",
+      "status": "success",
+      "match_rate": 42,
+      "gap": [
+        "Palantir Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）",
+        "12 年以上软件架构或企业平台工程经验",
+        "SQL 开发能力",
+        "供应链领域业务规则与约束建模经验",
+        "生产级数据管道构建与版本化测试实践"
+      ],
+      "raw_response": "{\"match_rate\": 42, \"gap\": [\"Palantir Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）\", \"12 年以上软件架构或企业平台工程经验\", \"SQL 开发能力\", \"供应链领域业务规则与约束建模经验\", \"生产级数据管道构建与版本化测试实践\"]}",
+      "finish_reason": "stop",
+      "response_id": "da2d61b9-9c33-4ce4-9ea7-be0e44f71c30",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 339,
+        "completion_tokens": 81,
+        "total_tokens": 420
+      },
+      "ended_at_utc": "2026-12-24T21:24:01.213872+00:00",
+      "latency_ms": 694.231
+    },
+    {
+      "execution_index": 4,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Senior AI Engineer – Palantir Foundry and AIP Forward Deployed Engineer\n公司: NVIDIA (深圳)\n核心职责:\n1. 在 Palantir Foundry 与 AIP 上构建并负责生产级供应链应用，包括数据管道、Ontology 模型（Object、Link、Action Types）、分析函数。\n2. 与供应链规划师合作，将业务规则、约束和异常处理流程转化为有文档、可版本化、可测试的软件。\n3. 负责应用代码、数据管道、业务规则和 Agent 工作流的自动化测试与验证。\n4. 基于批准场景和历史决策构建评估数据集，测试边界情况、可重复性、故障恢复。\n5. 定义 Agent 自治边界、人工介入流程与升级策略。\n任职要求:\n1. 必须有 Foundry/AIP 生产交付经验：Python 或 Pipeline Builder transforms、Ontology 设计、Workshop 应用。\n2. 12年以上软件架构或企业平台工程经验。\n3. 扎实的 Python 和 SQL 开发能力。\n4. 熟悉自动化测试、LLM 工作流验证。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "28a3ca462a20cd710d1294c688ef9f5bcec49f4fc555c8cee79f0cf5c816f8d0",
+      "started_at_utc": "2026-12-24T21:24:01.216440+00:00",
+      "status": "success",
+      "match_rate": 58,
+      "gap": [
+        "Palantir Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）",
+        "12 年以上软件架构或企业平台工程经验",
+        "供应链领域业务规则、约束与异常处理流程的建模经验",
+        "应用代码与数据管道的自动化测试/验证工程实践（含故障恢复与可重复性测试）",
+        "SQL 开发能力未在现有能力中体现"
+      ],
+      "raw_response": "{\"match_rate\": 58, \"gap\": [\"Palantir Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）\", \"12 年以上软件架构或企业平台工程经验\", \"供应链领域业务规则、约束与异常处理流程的建模经验\", \"应用代码与数据管道的自动化测试/验证工程实践（含故障恢复与可重复性测试）\", \"SQL 开发能力未在现有能力中体现\"]}",
+      "finish_reason": "stop",
+      "response_id": "a4b75def-7b14-48cc-a36f-edca4e697e78",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 339,
+        "completion_tokens": 104,
+        "total_tokens": 443
+      },
+      "ended_at_utc": "2026-12-24T21:24:01.844665+00:00",
+      "latency_ms": 628.237
+    },
+    {
+      "execution_index": 5,
+      "jd_id": "nvidia_fde",
+      "jd_path": "evaluation/s2_jds/nvidia_fde.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Senior AI Engineer – Palantir Foundry and AIP Forward Deployed Engineer\n公司: NVIDIA (深圳)\n核心职责:\n1. 在 Palantir Foundry 与 AIP 上构建并负责生产级供应链应用，包括数据管道、Ontology 模型（Object、Link、Action Types）、分析函数。\n2. 与供应链规划师合作，将业务规则、约束和异常处理流程转化为有文档、可版本化、可测试的软件。\n3. 负责应用代码、数据管道、业务规则和 Agent 工作流的自动化测试与验证。\n4. 基于批准场景和历史决策构建评估数据集，测试边界情况、可重复性、故障恢复。\n5. 定义 Agent 自治边界、人工介入流程与升级策略。\n任职要求:\n1. 必须有 Foundry/AIP 生产交付经验：Python 或 Pipeline Builder transforms、Ontology 设计、Workshop 应用。\n2. 12年以上软件架构或企业平台工程经验。\n3. 扎实的 Python 和 SQL 开发能力。\n4. 熟悉自动化测试、LLM 工作流验证。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "251e9813c7e7c4c63abd64ff25c84edd65fce35dd1863433e4d6cc6820a36ab2",
+      "started_at_utc": "2026-12-24T21:24:01.847335+00:00",
+      "status": "success",
+      "match_rate": 38,
+      "gap": [
+        "Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）",
+        "12年以上软件架构或企业平台工程经验",
+        "扎实的 Python 和 SQL 开发能力",
+        "Palantir Foundry 数据管道与 Ontology 建模实操",
+        "供应链领域业务规则与约束转化经验",
+        "生产级应用代码与数据管道的自动化测试与验证",
+        "基于批准场景和历史决策构建评估数据集",
+        "Agent 自治边界、人工介入与升级策略的落地经验"
+      ],
+      "raw_response": "{\"match_rate\": 38, \"gap\": [\"Foundry/AIP 生产交付经验（Python/Pipeline Builder transforms、Ontology 设计、Workshop 应用）\", \"12年以上软件架构或企业平台工程经验\", \"扎实的 Python 和 SQL 开发能力\", \"Palantir Foundry 数据管道与 Ontology 建模实操\", \"供应链领域业务规则与约束转化经验\", \"生产级应用代码与数据管道的自动化测试与验证\", \"基于批准场景和历史决策构建评估数据集\", \"Agent 自治边界、人工介入与升级策略的落地经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "7e35fed3-a472-4979-b88a-c1bacb872d79",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 374,
+        "completion_tokens": 125,
+        "total_tokens": 499
+      },
+      "ended_at_utc": "2026-12-24T21:24:02.618079+00:00",
+      "latency_ms": 770.758
+    },
+    {
+      "execution_index": 6,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 0,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 资深Agent专家 (华为 - 深圳坂田)\n核心职责:\n1. 负责以Agent为中心的AI公共平台建设工作，包括单agent能力建设（含记忆模块memory，规划模块planning，工具调用tool use，和行动模块action）。\n2. 以及多agent协作框架的架构设计与实现，确保系统服务的准确性、可扩展性、可靠性。\n岗位要求:\n1. 了解最新的agent、大语言模型、多模态大模型、RAG、知识图谱相关的背景知识。\n2. 熟悉常见大语言模型训练、推理、提示工程、命令行编程智能体相关的概念与技巧。\n3. 具备大型系统优化经验优先，包括大规模微服务系统、容器化部署、性能优化。\n4. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "fec0cbd10d092cc3162ceb87726958b0bd00019a437b6dd761a6639914843902",
+      "started_at_utc": "2026-12-24T21:24:02.620865+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "多模态大模型背景知识",
+        "大语言模型训练与推理经验",
+        "命令行编程智能体相关概念与技巧",
+        "大型系统优化经验（大规模微服务系统、容器化部署、性能优化）",
+        "Harness 工程体系与 SKILLS 能力集建设经验",
+        "Benchmark 评测基准建设经验"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"多模态大模型背景知识\", \"大语言模型训练与推理经验\", \"命令行编程智能体相关概念与技巧\", \"大型系统优化经验（大规模微服务系统、容器化部署、性能优化）\", \"Harness 工程体系与 SKILLS 能力集建设经验\", \"Benchmark 评测基准建设经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "17237b7c-87fa-4177-a6ed-21db3afad1b2",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 327,
+        "completion_tokens": 82,
+        "total_tokens": 409
+      },
+      "ended_at_utc": "2026-12-24T21:24:03.011918+00:00",
+      "latency_ms": 391.062
+    },
+    {
+      "execution_index": 7,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 1,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 资深Agent专家 (华为 - 深圳坂田)\n核心职责:\n1. 负责以Agent为中心的AI公共平台建设工作，包括单agent能力建设（含记忆模块memory，规划模块planning，工具调用tool use，和行动模块action）。\n2. 以及多agent协作框架的架构设计与实现，确保系统服务的准确性、可扩展性、可靠性。\n岗位要求:\n1. 了解最新的agent、大语言模型、多模态大模型、RAG、知识图谱相关的背景知识。\n2. 熟悉常见大语言模型训练、推理、提示工程、命令行编程智能体相关的概念与技巧。\n3. 具备大型系统优化经验优先，包括大规模微服务系统、容器化部署、性能优化。\n4. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "99fd84f3cbdc11769b0ac4ae6af7c6d1ec286d4dfb3967ab9dd669515b78c262",
+      "started_at_utc": "2026-12-24T21:24:03.014842+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "大语言模型训练与推理经验",
+        "提示工程与命令行编程智能体实践",
+        "多模态大模型知识",
+        "大规模微服务系统与容器化部署优化经验",
+        "Harness工程体系与SKILLS能力集建设经验",
+        "Agent Benchmark评测基准设计经验"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"大语言模型训练与推理经验\", \"提示工程与命令行编程智能体实践\", \"多模态大模型知识\", \"大规模微服务系统与容器化部署优化经验\", \"Harness工程体系与SKILLS能力集建设经验\", \"Agent Benchmark评测基准设计经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "80baec72-751f-4d6f-a0e6-0675595ded12",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 292,
+        "completion_tokens": 71,
+        "total_tokens": 363
+      },
+      "ended_at_utc": "2026-12-24T21:24:03.416474+00:00",
+      "latency_ms": 401.639
+    },
+    {
+      "execution_index": 8,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 资深Agent专家 (华为 - 深圳坂田)\n核心职责:\n1. 负责以Agent为中心的AI公共平台建设工作，包括单agent能力建设（含记忆模块memory，规划模块planning，工具调用tool use，和行动模块action）。\n2. 以及多agent协作框架的架构设计与实现，确保系统服务的准确性、可扩展性、可靠性。\n岗位要求:\n1. 了解最新的agent、大语言模型、多模态大模型、RAG、知识图谱相关的背景知识。\n2. 熟悉常见大语言模型训练、推理、提示工程、命令行编程智能体相关的概念与技巧。\n3. 具备大型系统优化经验优先，包括大规模微服务系统、容器化部署、性能优化。\n4. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "99fd84f3cbdc11769b0ac4ae6af7c6d1ec286d4dfb3967ab9dd669515b78c262",
+      "started_at_utc": "2026-12-24T21:24:03.419322+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "大语言模型训练与推理工程经验",
+        "多模态大模型相关知识",
+        "命令行编程智能体相关概念与技巧",
+        "大型微服务系统、容器化部署与性能优化经验",
+        "Harness工程体系与SKILLS能力集建设经验",
+        "Benchmark评测基准设计与建设经验"
+      ],
+      "raw_response": "{\"match_rate\":72,\"gap\":[\"大语言模型训练与推理工程经验\",\"多模态大模型相关知识\",\"命令行编程智能体相关概念与技巧\",\"大型微服务系统、容器化部署与性能优化经验\",\"Harness工程体系与SKILLS能力集建设经验\",\"Benchmark评测基准设计与建设经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "e9d4978a-215d-4d76-8e3d-0c47a52c11f2",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 292,
+        "completion_tokens": 68,
+        "total_tokens": 360
+      },
+      "ended_at_utc": "2026-12-24T21:24:04.045356+00:00",
+      "latency_ms": 626.045
+    },
+    {
+      "execution_index": 9,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 资深Agent专家 (华为 - 深圳坂田)\n核心职责:\n1. 负责以Agent为中心的AI公共平台建设工作，包括单agent能力建设（含记忆模块memory，规划模块planning，工具调用tool use，和行动模块action）。\n2. 以及多agent协作框架的架构设计与实现，确保系统服务的准确性、可扩展性、可靠性。\n岗位要求:\n1. 了解最新的agent、大语言模型、多模态大模型、RAG、知识图谱相关的背景知识。\n2. 熟悉常见大语言模型训练、推理、提示工程、命令行编程智能体相关的概念与技巧。\n3. 具备大型系统优化经验优先，包括大规模微服务系统、容器化部署、性能优化。\n4. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "fec0cbd10d092cc3162ceb87726958b0bd00019a437b6dd761a6639914843902",
+      "started_at_utc": "2026-12-24T21:24:04.048293+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "多模态大模型知识",
+        "知识图谱相关背景",
+        "大语言模型训练与推理经验",
+        "命令行编程智能体相关技巧",
+        "大规模微服务系统与容器化部署经验",
+        "Harness 工程体系与 SKILLS 能力集建设经验",
+        "Benchmark 评测基准建设经验"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"多模态大模型知识\", \"知识图谱相关背景\", \"大语言模型训练与推理经验\", \"命令行编程智能体相关技巧\", \"大规模微服务系统与容器化部署经验\", \"Harness 工程体系与 SKILLS 能力集建设经验\", \"Benchmark 评测基准建设经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "834b7e1c-f192-489d-a001-51837389b10c",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 327,
+        "completion_tokens": 77,
+        "total_tokens": 404
+      },
+      "ended_at_utc": "2026-12-24T21:24:04.720059+00:00",
+      "latency_ms": 671.779
+    },
+    {
+      "execution_index": 10,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 0,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 资深Agent专家 (华为 - 深圳坂田)\n核心职责:\n1. 负责以Agent为中心的AI公共平台建设工作，包括单agent能力建设（含记忆模块memory，规划模块planning，工具调用tool use，和行动模块action）。\n2. 以及多agent协作框架的架构设计与实现，确保系统服务的准确性、可扩展性、可靠性。\n岗位要求:\n1. 了解最新的agent、大语言模型、多模态大模型、RAG、知识图谱相关的背景知识。\n2. 熟悉常见大语言模型训练、推理、提示工程、命令行编程智能体相关的概念与技巧。\n3. 具备大型系统优化经验优先，包括大规模微服务系统、容器化部署、性能优化。\n4. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "fec0cbd10d092cc3162ceb87726958b0bd00019a437b6dd761a6639914843902",
+      "started_at_utc": "2026-12-24T21:24:04.723253+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "多模态大模型相关经验未体现",
+        "大语言模型训练与推理实操经验未体现",
+        "命令行编程智能体（CLI coding agent）概念与技巧未体现",
+        "大型微服务系统/容器化部署/性能优化等大型系统优化经验未体现",
+        "Harness 工程体系与 SKILLS 能力集建设经验未体现",
+        "Benchmark 评测基准搭建经验未明确（仅有评估与实验设计相关能力，但未覆盖 Agent 基准体系）",
+        "知识图谱相关背景知识未体现",
+        "记忆模块 memory、规划模块 planning、行动模块 action 等单 Agent 核心模块建设经验未明确"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"多模态大模型相关经验未体现\", \"大语言模型训练与推理实操经验未体现\", \"命令行编程智能体（CLI coding agent）概念与技巧未体现\", \"大型微服务系统/容器化部署/性能优化等大型系统优化经验未体现\", \"Harness 工程体系与 SKILLS 能力集建设经验未体现\", \"Benchmark 评测基准搭建经验未明确（仅有评估与实验设计相关能力，但未覆盖 Agent 基准体系）\", \"知识图谱相关背景知识未体现\", \"记忆模块 memory、规划模块 planning、行动模块 action 等单 Agent 核心模块建设经验未明确\"]}",
+      "finish_reason": "stop",
+      "response_id": "a0857508-f2ce-4142-b88e-59f3200bffe7",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 327,
+        "completion_tokens": 149,
+        "total_tokens": 476
+      },
+      "ended_at_utc": "2026-12-24T21:24:06.160595+00:00",
+      "latency_ms": 1437.366
+    },
+    {
+      "execution_index": 11,
+      "jd_id": "huawei_agent",
+      "jd_path": "evaluation/s2_jds/huawei_agent.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 1,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 资深Agent专家 (华为 - 深圳坂田)\n核心职责:\n1. 负责以Agent为中心的AI公共平台建设工作，包括单agent能力建设（含记忆模块memory，规划模块planning，工具调用tool use，和行动模块action）。\n2. 以及多agent协作框架的架构设计与实现，确保系统服务的准确性、可扩展性、可靠性。\n岗位要求:\n1. 了解最新的agent、大语言模型、多模态大模型、RAG、知识图谱相关的背景知识。\n2. 熟悉常见大语言模型训练、推理、提示工程、命令行编程智能体相关的概念与技巧。\n3. 具备大型系统优化经验优先，包括大规模微服务系统、容器化部署、性能优化。\n4. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "99fd84f3cbdc11769b0ac4ae6af7c6d1ec286d4dfb3967ab9dd669515b78c262",
+      "started_at_utc": "2026-12-24T21:24:06.164212+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "多模态大模型相关经验",
+        "大语言模型训练与推理工程经验",
+        "大规模微服务系统与容器化部署优化经验",
+        "Agent Harness工程体系与SKILLS能力集建设经验",
+        "Benchmark评测基准建设经验"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"多模态大模型相关经验\", \"大语言模型训练与推理工程经验\", \"大规模微服务系统与容器化部署优化经验\", \"Agent Harness工程体系与SKILLS能力集建设经验\", \"Benchmark评测基准建设经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "f98a5b31-0164-416a-9508-d46f7ae4a182",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 292,
+        "completion_tokens": 64,
+        "total_tokens": 356
+      },
+      "ended_at_utc": "2026-12-24T21:24:06.607905+00:00",
+      "latency_ms": 443.706
+    },
+    {
+      "execution_index": 12,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 0,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Principal Applied Scientist\n公司: Siemens (西门子 - 深圳前海)\n核心职责:\n1. 负责语言与 Agent、时序、控制等科学能力领域的端到端落地。\n2. 将模糊需求转化为清晰的研究问题、假设和成功指标。\n3. 构建并运行评估流水线：离线指标、在线实验、工业环境下的鲁棒性测试。\n4. 识别并降低扩展性挑战的风险：数据质量、模型漂移、延迟、吞吐量、成本和安全性。\n岗位要求:\n1. 8年以上应用机器学习、AI研究或数据科学经验，有模型上线的落地影响。\n2. 精通 Python 和现代 ML 框架。\n3. 具有构建评估流水线、运行在线实验或生产监控的实操经验。\n4. 深入的专业知识：RAG、Agentic Workflows、大模型微调、时序控制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "322935c9eefda708ef6999aefa9a729498e6acdfaedd716fe1d5ef3b9cd0407a",
+      "started_at_utc": "2026-12-24T21:24:06.611194+00:00",
+      "status": "success",
+      "match_rate": 82,
+      "gap": [
+        "8年以上应用机器学习/AI研究/数据科学经验（文本未体现年限）",
+        "精通Python和现代ML框架（文本未体现）",
+        "大模型微调（文本未体现）",
+        "时序与控制领域科学能力（文本未体现）",
+        "生产监控实操经验（文本仅体现评估与实验设计，未明确生产监控）",
+        "模型上线落地影响（文本未体现具体上线成果）"
+      ],
+      "raw_response": "{\"match_rate\": 82, \"gap\": [\"8年以上应用机器学习/AI研究/数据科学经验（文本未体现年限）\", \"精通Python和现代ML框架（文本未体现）\", \"大模型微调（文本未体现）\", \"时序与控制领域科学能力（文本未体现）\", \"生产监控实操经验（文本仅体现评估与实验设计，未明确生产监控）\", \"模型上线落地影响（文本未体现具体上线成果）\"]}",
+      "finish_reason": "stop",
+      "response_id": "1a2cda37-ef02-4fb4-ab49-dbc940eca4dd",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 325,
+        "completion_tokens": 100,
+        "total_tokens": 425
+      },
+      "ended_at_utc": "2026-12-24T21:24:07.334174+00:00",
+      "latency_ms": 722.995
+    },
+    {
+      "execution_index": 13,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 1,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Principal Applied Scientist\n公司: Siemens (西门子 - 深圳前海)\n核心职责:\n1. 负责语言与 Agent、时序、控制等科学能力领域的端到端落地。\n2. 将模糊需求转化为清晰的研究问题、假设和成功指标。\n3. 构建并运行评估流水线：离线指标、在线实验、工业环境下的鲁棒性测试。\n4. 识别并降低扩展性挑战的风险：数据质量、模型漂移、延迟、吞吐量、成本和安全性。\n岗位要求:\n1. 8年以上应用机器学习、AI研究或数据科学经验，有模型上线的落地影响。\n2. 精通 Python 和现代 ML 框架。\n3. 具有构建评估流水线、运行在线实验或生产监控的实操经验。\n4. 深入的专业知识：RAG、Agentic Workflows、大模型微调、时序控制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "a83a34faac659a907860c8b34153aa7ba646f192197b114e19815946401bc360",
+      "started_at_utc": "2026-12-24T21:24:07.337579+00:00",
+      "status": "success",
+      "match_rate": 78,
+      "gap": [
+        "8年以上应用机器学习/AI研究/数据科学经验的年限证据缺失",
+        "时序建模与控制领域能力缺失",
+        "大模型微调实操经验缺失",
+        "生产监控与模型漂移治理经验缺失",
+        "延迟/吞吐量/成本/安全等扩展性风险优化经验缺失",
+        "工业环境鲁棒性测试经验缺失"
+      ],
+      "raw_response": "{\"match_rate\": 78, \"gap\": [\"8年以上应用机器学习/AI研究/数据科学经验的年限证据缺失\", \"时序建模与控制领域能力缺失\", \"大模型微调实操经验缺失\", \"生产监控与模型漂移治理经验缺失\", \"延迟/吞吐量/成本/安全等扩展性风险优化经验缺失\", \"工业环境鲁棒性测试经验缺失\"]}",
+      "finish_reason": "stop",
+      "response_id": "5cc341e3-26bf-4886-bf80-873d1a73d75d",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 290,
+        "completion_tokens": 82,
+        "total_tokens": 372
+      },
+      "ended_at_utc": "2026-12-24T21:24:07.924990+00:00",
+      "latency_ms": 587.425
+    },
+    {
+      "execution_index": 14,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Principal Applied Scientist\n公司: Siemens (西门子 - 深圳前海)\n核心职责:\n1. 负责语言与 Agent、时序、控制等科学能力领域的端到端落地。\n2. 将模糊需求转化为清晰的研究问题、假设和成功指标。\n3. 构建并运行评估流水线：离线指标、在线实验、工业环境下的鲁棒性测试。\n4. 识别并降低扩展性挑战的风险：数据质量、模型漂移、延迟、吞吐量、成本和安全性。\n岗位要求:\n1. 8年以上应用机器学习、AI研究或数据科学经验，有模型上线的落地影响。\n2. 精通 Python 和现代 ML 框架。\n3. 具有构建评估流水线、运行在线实验或生产监控的实操经验。\n4. 深入的专业知识：RAG、Agentic Workflows、大模型微调、时序控制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "a83a34faac659a907860c8b34153aa7ba646f192197b114e19815946401bc360",
+      "started_at_utc": "2026-12-24T21:24:07.932073+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "8年以上应用机器学习/AI研究/数据科学经验及模型上线落地影响",
+        "时序建模与控制领域专业知识",
+        "大模型微调实操经验",
+        "生产监控与工业环境鲁棒性测试经验",
+        "延迟、吞吐量、成本、安全性等扩展性风险治理经验"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"8年以上应用机器学习/AI研究/数据科学经验及模型上线落地影响\", \"时序建模与控制领域专业知识\", \"大模型微调实操经验\", \"生产监控与工业环境鲁棒性测试经验\", \"延迟、吞吐量、成本、安全性等扩展性风险治理经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "3e9c1ff0-3df6-487a-9a16-15a602ce90f5",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 290,
+        "completion_tokens": 72,
+        "total_tokens": 362
+      },
+      "ended_at_utc": "2026-12-24T21:24:08.370476+00:00",
+      "latency_ms": 438.421
+    },
+    {
+      "execution_index": 15,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Principal Applied Scientist\n公司: Siemens (西门子 - 深圳前海)\n核心职责:\n1. 负责语言与 Agent、时序、控制等科学能力领域的端到端落地。\n2. 将模糊需求转化为清晰的研究问题、假设和成功指标。\n3. 构建并运行评估流水线：离线指标、在线实验、工业环境下的鲁棒性测试。\n4. 识别并降低扩展性挑战的风险：数据质量、模型漂移、延迟、吞吐量、成本和安全性。\n岗位要求:\n1. 8年以上应用机器学习、AI研究或数据科学经验，有模型上线的落地影响。\n2. 精通 Python 和现代 ML 框架。\n3. 具有构建评估流水线、运行在线实验或生产监控的实操经验。\n4. 深入的专业知识：RAG、Agentic Workflows、大模型微调、时序控制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "322935c9eefda708ef6999aefa9a729498e6acdfaedd716fe1d5ef3b9cd0407a",
+      "started_at_utc": "2026-12-24T21:24:08.374323+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "8年以上应用机器学习/AI研究/数据科学经验及模型上线落地影响未在现有能力中体现",
+        "精通 Python 和现代 ML 框架未明确体现",
+        "大模型微调实操经验缺失",
+        "时序与控制领域科学能力缺失",
+        "生产监控/工业环境鲁棒性测试实操经验未明确体现",
+        "数据质量、模型漂移、延迟、吞吐量、成本与安全等扩展性风险治理经验未体现"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"8年以上应用机器学习/AI研究/数据科学经验及模型上线落地影响未在现有能力中体现\", \"精通 Python 和现代 ML 框架未明确体现\", \"大模型微调实操经验缺失\", \"时序与控制领域科学能力缺失\", \"生产监控/工业环境鲁棒性测试实操经验未明确体现\", \"数据质量、模型漂移、延迟、吞吐量、成本与安全等扩展性风险治理经验未体现\"]}",
+      "finish_reason": "stop",
+      "response_id": "4914228e-44c7-43aa-8282-dc84e9cce08d",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 325,
+        "completion_tokens": 106,
+        "total_tokens": 431
+      },
+      "ended_at_utc": "2026-12-24T21:24:09.103440+00:00",
+      "latency_ms": 729.129
+    },
+    {
+      "execution_index": 16,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Principal Applied Scientist\n公司: Siemens (西门子 - 深圳前海)\n核心职责:\n1. 负责语言与 Agent、时序、控制等科学能力领域的端到端落地。\n2. 将模糊需求转化为清晰的研究问题、假设和成功指标。\n3. 构建并运行评估流水线：离线指标、在线实验、工业环境下的鲁棒性测试。\n4. 识别并降低扩展性挑战的风险：数据质量、模型漂移、延迟、吞吐量、成本和安全性。\n岗位要求:\n1. 8年以上应用机器学习、AI研究或数据科学经验，有模型上线的落地影响。\n2. 精通 Python 和现代 ML 框架。\n3. 具有构建评估流水线、运行在线实验或生产监控的实操经验。\n4. 深入的专业知识：RAG、Agentic Workflows、大模型微调、时序控制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "a83a34faac659a907860c8b34153aa7ba646f192197b114e19815946401bc360",
+      "started_at_utc": "2026-12-24T21:24:09.107263+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "大模型微调实操经验",
+        "时序与控制领域科学能力",
+        "生产环境模型漂移/延迟/吞吐/成本/安全监控经验",
+        "8年以上应用机器学习落地经验证据",
+        "现代ML框架（如PyTorch/TensorFlow）精通证据"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"大模型微调实操经验\", \"时序与控制领域科学能力\", \"生产环境模型漂移/延迟/吞吐/成本/安全监控经验\", \"8年以上应用机器学习落地经验证据\", \"现代ML框架（如PyTorch/TensorFlow）精通证据\"]}",
+      "finish_reason": "stop",
+      "response_id": "aaf09aad-cb22-4cbb-887d-e6894c009207",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 290,
+        "completion_tokens": 68,
+        "total_tokens": 358
+      },
+      "ended_at_utc": "2026-12-24T21:24:09.839038+00:00",
+      "latency_ms": 731.776
+    },
+    {
+      "execution_index": 17,
+      "jd_id": "siemens_scientist",
+      "jd_path": "evaluation/s2_jds/siemens_scientist.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Principal Applied Scientist\n公司: Siemens (西门子 - 深圳前海)\n核心职责:\n1. 负责语言与 Agent、时序、控制等科学能力领域的端到端落地。\n2. 将模糊需求转化为清晰的研究问题、假设和成功指标。\n3. 构建并运行评估流水线：离线指标、在线实验、工业环境下的鲁棒性测试。\n4. 识别并降低扩展性挑战的风险：数据质量、模型漂移、延迟、吞吐量、成本和安全性。\n岗位要求:\n1. 8年以上应用机器学习、AI研究或数据科学经验，有模型上线的落地影响。\n2. 精通 Python 和现代 ML 框架。\n3. 具有构建评估流水线、运行在线实验或生产监控的实操经验。\n4. 深入的专业知识：RAG、Agentic Workflows、大模型微调、时序控制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "322935c9eefda708ef6999aefa9a729498e6acdfaedd716fe1d5ef3b9cd0407a",
+      "started_at_utc": "2026-12-24T21:24:09.842875+00:00",
+      "status": "success",
+      "match_rate": 78,
+      "gap": [
+        "8年以上应用机器学习/AI研究/数据科学经验及模型上线落地影响（年限与工业级落地证据未明确）",
+        "精通 Python 与现代 ML 框架（未明确体现）",
+        "大模型微调（未明确体现）",
+        "时序与控制领域科学能力（未明确体现）",
+        "生产监控实操经验（评估与实验能力有覆盖，但生产监控未明确）"
+      ],
+      "raw_response": "{\"match_rate\": 78, \"gap\": [\"8年以上应用机器学习/AI研究/数据科学经验及模型上线落地影响（年限与工业级落地证据未明确）\", \"精通 Python 与现代 ML 框架（未明确体现）\", \"大模型微调（未明确体现）\", \"时序与控制领域科学能力（未明确体现）\", \"生产监控实操经验（评估与实验能力有覆盖，但生产监控未明确）\"]}",
+      "finish_reason": "stop",
+      "response_id": "af058bf9-ddf1-41e2-8dcd-5863b5231a5b",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 325,
+        "completion_tokens": 96,
+        "total_tokens": 421
+      },
+      "ended_at_utc": "2026-12-24T21:24:10.931541+00:00",
+      "latency_ms": 1088.667
+    },
+    {
+      "execution_index": 18,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 0,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: FDE 部署专家 (传音控股 - 深圳南山)\n薪资: 80-110K·14薪\n核心职责:\n1. 面向集团 HR / 财务域，做 Ontology 业务本体建模，抽象业务实体、规则、流程，沉淀企业业务知识资产。\n2. 挖掘 HR 高价值场景，设计 Multi-Agent、RAG、RPA 解决方案，推动 Agent 对接业务系统，实现业务执行闭环。\n3. 承接业务模糊需求，做需求翻译与可行性研判，平衡大模型能力、业务诉求、合规数据安全风险。\n4. 建立 AI 业务度量体系，输出复盘，迭代集团 HR 智能化演进路径。\n任职要求:\n1. 本科，8年+经验，有 Ontology/FDE、企业级 Agent 落地经验。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "32a6a5f7ebf366249c3d33daf4e6a6bd35b65e5c3f48663a27aad2d5e6256ced",
+      "started_at_utc": "2026-12-24T21:24:10.935493+00:00",
+      "status": "success",
+      "match_rate": 68,
+      "gap": [
+        "Ontology/业务本体建模经验",
+        "企业级 Agent 端到端落地经验",
+        "HR/财务域业务知识与场景挖掘",
+        "RPA 与业务系统对接集成经验",
+        "8年+工作经验未体现",
+        "合规与数据安全风险研判经验",
+        "AI 业务度量体系搭建与复盘迭代经验"
+      ],
+      "raw_response": "{\"match_rate\": 68, \"gap\": [\"Ontology/业务本体建模经验\", \"企业级 Agent 端到端落地经验\", \"HR/财务域业务知识与场景挖掘\", \"RPA 与业务系统对接集成经验\", \"8年+工作经验未体现\", \"合规与数据安全风险研判经验\", \"AI 业务度量体系搭建与复盘迭代经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "1a2daeef-9221-4bc5-accb-196fe02f9186",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 312,
+        "completion_tokens": 81,
+        "total_tokens": 393
+      },
+      "ended_at_utc": "2026-12-24T21:24:11.406115+00:00",
+      "latency_ms": 470.608
+    },
+    {
+      "execution_index": 19,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 1,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: FDE 部署专家 (传音控股 - 深圳南山)\n薪资: 80-110K·14薪\n核心职责:\n1. 面向集团 HR / 财务域，做 Ontology 业务本体建模，抽象业务实体、规则、流程，沉淀企业业务知识资产。\n2. 挖掘 HR 高价值场景，设计 Multi-Agent、RAG、RPA 解决方案，推动 Agent 对接业务系统，实现业务执行闭环。\n3. 承接业务模糊需求，做需求翻译与可行性研判，平衡大模型能力、业务诉求、合规数据安全风险。\n4. 建立 AI 业务度量体系，输出复盘，迭代集团 HR 智能化演进路径。\n任职要求:\n1. 本科，8年+经验，有 Ontology/FDE、企业级 Agent 落地经验。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "8d4f8ab4300d02baf49b40feadae77b464500539d734115f170d6ea05f7dbf96",
+      "started_at_utc": "2026-12-24T21:24:11.408986+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "Ontology/业务本体建模经验缺失",
+        "HR/财务域企业级业务知识沉淀经验缺失",
+        "RPA 与业务系统对接落地经验缺失",
+        "需求翻译与合规数据安全风险研判经验缺失",
+        "8年+工作年限未明确满足"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"Ontology/业务本体建模经验缺失\", \"HR/财务域企业级业务知识沉淀经验缺失\", \"RPA 与业务系统对接落地经验缺失\", \"需求翻译与合规数据安全风险研判经验缺失\", \"8年+工作年限未明确满足\"]}",
+      "finish_reason": "stop",
+      "response_id": "e56b67ad-da88-43b5-a28f-00261e610bfc",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 277,
+        "completion_tokens": 68,
+        "total_tokens": 345
+      },
+      "ended_at_utc": "2026-12-24T21:24:11.982436+00:00",
+      "latency_ms": 573.462
+    },
+    {
+      "execution_index": 20,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: FDE 部署专家 (传音控股 - 深圳南山)\n薪资: 80-110K·14薪\n核心职责:\n1. 面向集团 HR / 财务域，做 Ontology 业务本体建模，抽象业务实体、规则、流程，沉淀企业业务知识资产。\n2. 挖掘 HR 高价值场景，设计 Multi-Agent、RAG、RPA 解决方案，推动 Agent 对接业务系统，实现业务执行闭环。\n3. 承接业务模糊需求，做需求翻译与可行性研判，平衡大模型能力、业务诉求、合规数据安全风险。\n4. 建立 AI 业务度量体系，输出复盘，迭代集团 HR 智能化演进路径。\n任职要求:\n1. 本科，8年+经验，有 Ontology/FDE、企业级 Agent 落地经验。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "8d4f8ab4300d02baf49b40feadae77b464500539d734115f170d6ea05f7dbf96",
+      "started_at_utc": "2026-12-24T21:24:11.986359+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "Ontology 业务本体建模与企业知识资产沉淀经验",
+        "HR/财务域企业级 Agent 落地经验",
+        "需求翻译与可行性研判能力",
+        "合规数据安全风险平衡经验",
+        "AI 业务度量体系与复盘迭代经验"
+      ],
+      "raw_response": "{\"match_rate\":72,\"gap\":[\"Ontology 业务本体建模与企业知识资产沉淀经验\",\"HR/财务域企业级 Agent 落地经验\",\"需求翻译与可行性研判能力\",\"合规数据安全风险平衡经验\",\"AI 业务度量体系与复盘迭代经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "cca27ad0-dd31-4648-ae05-bd5477d7bcac",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 277,
+        "completion_tokens": 57,
+        "total_tokens": 334
+      },
+      "ended_at_utc": "2026-12-24T21:24:12.530812+00:00",
+      "latency_ms": 544.456
+    },
+    {
+      "execution_index": 21,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: FDE 部署专家 (传音控股 - 深圳南山)\n薪资: 80-110K·14薪\n核心职责:\n1. 面向集团 HR / 财务域，做 Ontology 业务本体建模，抽象业务实体、规则、流程，沉淀企业业务知识资产。\n2. 挖掘 HR 高价值场景，设计 Multi-Agent、RAG、RPA 解决方案，推动 Agent 对接业务系统，实现业务执行闭环。\n3. 承接业务模糊需求，做需求翻译与可行性研判，平衡大模型能力、业务诉求、合规数据安全风险。\n4. 建立 AI 业务度量体系，输出复盘，迭代集团 HR 智能化演进路径。\n任职要求:\n1. 本科，8年+经验，有 Ontology/FDE、企业级 Agent 落地经验。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "32a6a5f7ebf366249c3d33daf4e6a6bd35b65e5c3f48663a27aad2d5e6256ced",
+      "started_at_utc": "2026-12-24T21:24:12.534750+00:00",
+      "status": "success",
+      "match_rate": 62,
+      "gap": [
+        "Ontology/业务本体建模经验缺失",
+        "FDE 现场部署与企业级 Agent 落地经验缺失",
+        "HR/财务域业务知识与行业经验缺失",
+        "RPA 与业务系统对接实现执行闭环经验缺失",
+        "企业级业务知识资产沉淀与合规数据安全风险平衡经验缺失",
+        "8年+经验及企业级规模化落地履历不足"
+      ],
+      "raw_response": "{\"match_rate\": 62, \"gap\": [\"Ontology/业务本体建模经验缺失\", \"FDE 现场部署与企业级 Agent 落地经验缺失\", \"HR/财务域业务知识与行业经验缺失\", \"RPA 与业务系统对接实现执行闭环经验缺失\", \"企业级业务知识资产沉淀与合规数据安全风险平衡经验缺失\", \"8年+经验及企业级规模化落地履历不足\"]}",
+      "finish_reason": "stop",
+      "response_id": "3262abd1-27dc-4eaf-a6ce-a9de5f5bc7e9",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 312,
+        "completion_tokens": 90,
+        "total_tokens": 402
+      },
+      "ended_at_utc": "2026-12-24T21:24:13.161406+00:00",
+      "latency_ms": 626.666
+    },
+    {
+      "execution_index": 22,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: FDE 部署专家 (传音控股 - 深圳南山)\n薪资: 80-110K·14薪\n核心职责:\n1. 面向集团 HR / 财务域，做 Ontology 业务本体建模，抽象业务实体、规则、流程，沉淀企业业务知识资产。\n2. 挖掘 HR 高价值场景，设计 Multi-Agent、RAG、RPA 解决方案，推动 Agent 对接业务系统，实现业务执行闭环。\n3. 承接业务模糊需求，做需求翻译与可行性研判，平衡大模型能力、业务诉求、合规数据安全风险。\n4. 建立 AI 业务度量体系，输出复盘，迭代集团 HR 智能化演进路径。\n任职要求:\n1. 本科，8年+经验，有 Ontology/FDE、企业级 Agent 落地经验。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "8d4f8ab4300d02baf49b40feadae77b464500539d734115f170d6ea05f7dbf96",
+      "started_at_utc": "2026-12-24T21:24:13.167970+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "Ontology/业务本体建模经验缺失",
+        "HR/财务域业务知识与企业级落地经验不足",
+        "RPA 与业务系统对接闭环经验未体现",
+        "8年+工作年限未在能力描述中体现",
+        "合规数据安全风险研判能力未体现"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"Ontology/业务本体建模经验缺失\", \"HR/财务域业务知识与企业级落地经验不足\", \"RPA 与业务系统对接闭环经验未体现\", \"8年+工作年限未在能力描述中体现\", \"合规数据安全风险研判能力未体现\"]}",
+      "finish_reason": "stop",
+      "response_id": "6d9b7d08-66e1-45de-9664-39693deedc19",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 277,
+        "completion_tokens": 70,
+        "total_tokens": 347
+      },
+      "ended_at_utc": "2026-12-24T21:24:13.693086+00:00",
+      "latency_ms": 525.168
+    },
+    {
+      "execution_index": 23,
+      "jd_id": "transsion_fde",
+      "jd_path": "evaluation/s2_jds/transsion_fde.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: FDE 部署专家 (传音控股 - 深圳南山)\n薪资: 80-110K·14薪\n核心职责:\n1. 面向集团 HR / 财务域，做 Ontology 业务本体建模，抽象业务实体、规则、流程，沉淀企业业务知识资产。\n2. 挖掘 HR 高价值场景，设计 Multi-Agent、RAG、RPA 解决方案，推动 Agent 对接业务系统，实现业务执行闭环。\n3. 承接业务模糊需求，做需求翻译与可行性研判，平衡大模型能力、业务诉求、合规数据安全风险。\n4. 建立 AI 业务度量体系，输出复盘，迭代集团 HR 智能化演进路径。\n任职要求:\n1. 本科，8年+经验，有 Ontology/FDE、企业级 Agent 落地经验。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "32a6a5f7ebf366249c3d33daf4e6a6bd35b65e5c3f48663a27aad2d5e6256ced",
+      "started_at_utc": "2026-12-24T21:24:13.698026+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "Ontology/业务本体建模经验缺失",
+        "FDE（Forward Deployed Engineer）角色经验缺失",
+        "企业级 Agent 落地经验不明确（现有为图谱能力，非企业级落地）",
+        "HR/财务域业务知识缺失",
+        "RPA 解决方案能力缺失",
+        "Agent 对接业务系统实现执行闭环的工程落地经验缺失",
+        "合规数据安全风险研判经验缺失",
+        "8年+经验是否满足未明确"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"Ontology/业务本体建模经验缺失\", \"FDE（Forward Deployed Engineer）角色经验缺失\", \"企业级 Agent 落地经验不明确（现有为图谱能力，非企业级落地）\", \"HR/财务域业务知识缺失\", \"RPA 解决方案能力缺失\", \"Agent 对接业务系统实现执行闭环的工程落地经验缺失\", \"合规数据安全风险研判经验缺失\", \"8年+经验是否满足未明确\"]}",
+      "finish_reason": "stop",
+      "response_id": "cc661554-9326-450d-ba6b-f77258302fce",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 312,
+        "completion_tokens": 106,
+        "total_tokens": 418
+      },
+      "ended_at_utc": "2026-12-24T21:24:14.396778+00:00",
+      "latency_ms": 698.759
+    },
+    {
+      "execution_index": 24,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Code Agent 资深专家 / leader (NVIDIA - 杭州/北京)\n薪资: 80k以上·16薪\n核心职责:\n1. 深入理解自主编码 Agent 的架构、能力边界和典型失败模式，有 CodeAgent 或智能研发平台的关键建设经验。\n2. 具备复杂平台或分布式系统架构经验，熟悉任务调度、隔离执行、日志监控和高可用设计。\n3. 能建立 CodeAgent 评估方法，定义任务集、质量指标、回归标准和线上反馈闭环。\n4. 有生产级 LLM 系统经验，能综合平衡效果、延迟、成本、稳定性与安全性。\n任职要求:\n1. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "e5c61a4cc987f1dc790513bece08fce2b52b9846e74a2b76b827fec5c070c733",
+      "started_at_utc": "2026-12-24T21:24:14.401115+00:00",
+      "status": "success",
+      "match_rate": 45,
+      "gap": [
+        "CodeAgent/智能研发平台关键建设经验",
+        "复杂平台或分布式系统架构经验（任务调度、隔离执行、日志监控、高可用设计）",
+        "CodeAgent评估方法：任务集定义、质量指标、回归标准、线上反馈闭环",
+        "生产级LLM系统经验（效果/延迟/成本/稳定性/安全性平衡）",
+        "Harness工程体系",
+        "SKILLS能力集",
+        "Benchmark评测基准建设"
+      ],
+      "raw_response": "{\"match_rate\": 45, \"gap\": [\"CodeAgent/智能研发平台关键建设经验\", \"复杂平台或分布式系统架构经验（任务调度、隔离执行、日志监控、高可用设计）\", \"CodeAgent评估方法：任务集定义、质量指标、回归标准、线上反馈闭环\", \"生产级LLM系统经验（效果/延迟/成本/稳定性/安全性平衡）\", \"Harness工程体系\", \"SKILLS能力集\", \"Benchmark评测基准建设\"]}",
+      "finish_reason": "stop",
+      "response_id": "5fe19c22-8f87-4546-acb4-fa8611882a6b",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 277,
+        "completion_tokens": 105,
+        "total_tokens": 382
+      },
+      "ended_at_utc": "2026-12-24T21:24:14.912188+00:00",
+      "latency_ms": 511.129
+    },
+    {
+      "execution_index": 25,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Code Agent 资深专家 / leader (NVIDIA - 杭州/北京)\n薪资: 80k以上·16薪\n核心职责:\n1. 深入理解自主编码 Agent 的架构、能力边界和典型失败模式，有 CodeAgent 或智能研发平台的关键建设经验。\n2. 具备复杂平台或分布式系统架构经验，熟悉任务调度、隔离执行、日志监控和高可用设计。\n3. 能建立 CodeAgent 评估方法，定义任务集、质量指标、回归标准和线上反馈闭环。\n4. 有生产级 LLM 系统经验，能综合平衡效果、延迟、成本、稳定性与安全性。\n任职要求:\n1. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "475d21c8d96ddd21ef7d03ef322083d662767547b624a8634346f80dd7345444",
+      "started_at_utc": "2026-12-24T21:24:14.916606+00:00",
+      "status": "success",
+      "match_rate": 58,
+      "gap": [
+        "CodeAgent/智能研发平台的关键建设经验",
+        "复杂平台或分布式系统架构经验（任务调度、隔离执行、日志监控、高可用设计）",
+        "生产级 LLM 系统的效果-延迟-成本-稳定性-安全综合平衡经验",
+        "Harness 工程体系与 SKILLS 能力集建设经验",
+        "Benchmark 评测基准的构建经验"
+      ],
+      "raw_response": "{\"match_rate\": 58, \"gap\": [\"CodeAgent/智能研发平台的关键建设经验\", \"复杂平台或分布式系统架构经验（任务调度、隔离执行、日志监控、高可用设计）\", \"生产级 LLM 系统的效果-延迟-成本-稳定性-安全综合平衡经验\", \"Harness 工程体系与 SKILLS 能力集建设经验\", \"Benchmark 评测基准的构建经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "75899159-a343-4080-83fb-218ba44acd44",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 312,
+        "completion_tokens": 91,
+        "total_tokens": 403
+      },
+      "ended_at_utc": "2026-12-24T21:24:15.555316+00:00",
+      "latency_ms": 638.721
+    },
+    {
+      "execution_index": 26,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 0,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Code Agent 资深专家 / leader (NVIDIA - 杭州/北京)\n薪资: 80k以上·16薪\n核心职责:\n1. 深入理解自主编码 Agent 的架构、能力边界和典型失败模式，有 CodeAgent 或智能研发平台的关键建设经验。\n2. 具备复杂平台或分布式系统架构经验，熟悉任务调度、隔离执行、日志监控和高可用设计。\n3. 能建立 CodeAgent 评估方法，定义任务集、质量指标、回归标准和线上反馈闭环。\n4. 有生产级 LLM 系统经验，能综合平衡效果、延迟、成本、稳定性与安全性。\n任职要求:\n1. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "475d21c8d96ddd21ef7d03ef322083d662767547b624a8634346f80dd7345444",
+      "started_at_utc": "2026-12-24T21:24:15.559908+00:00",
+      "status": "success",
+      "match_rate": 58,
+      "gap": [
+        "CodeAgent 或智能研发平台的关键建设经验（自主编码 Agent 架构、能力边界与典型失败模式的实战积累）",
+        "复杂平台/分布式系统架构经验（任务调度、隔离执行、日志监控、高可用设计）",
+        "生产级 LLM 系统的效果-延迟-成本-稳定性-安全性综合权衡经验",
+        "Harness 工程体系与 SKILLS 能力集的建设经验",
+        "CodeAgent 专用 Benchmark 评测基准与任务集/回归标准/线上反馈闭环的落地经验"
+      ],
+      "raw_response": "{\"match_rate\": 58, \"gap\": [\"CodeAgent 或智能研发平台的关键建设经验（自主编码 Agent 架构、能力边界与典型失败模式的实战积累）\", \"复杂平台/分布式系统架构经验（任务调度、隔离执行、日志监控、高可用设计）\", \"生产级 LLM 系统的效果-延迟-成本-稳定性-安全性综合权衡经验\", \"Harness 工程体系与 SKILLS 能力集的建设经验\", \"CodeAgent 专用 Benchmark 评测基准与任务集/回归标准/线上反馈闭环的落地经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "de330fc5-1488-4747-8c8e-b5d97572fd0b",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 312,
+        "completion_tokens": 121,
+        "total_tokens": 433
+      },
+      "ended_at_utc": "2026-12-24T21:24:16.249234+00:00",
+      "latency_ms": 689.335
+    },
+    {
+      "execution_index": 27,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 1,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Code Agent 资深专家 / leader (NVIDIA - 杭州/北京)\n薪资: 80k以上·16薪\n核心职责:\n1. 深入理解自主编码 Agent 的架构、能力边界和典型失败模式，有 CodeAgent 或智能研发平台的关键建设经验。\n2. 具备复杂平台或分布式系统架构经验，熟悉任务调度、隔离执行、日志监控和高可用设计。\n3. 能建立 CodeAgent 评估方法，定义任务集、质量指标、回归标准和线上反馈闭环。\n4. 有生产级 LLM 系统经验，能综合平衡效果、延迟、成本、稳定性与安全性。\n任职要求:\n1. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "e5c61a4cc987f1dc790513bece08fce2b52b9846e74a2b76b827fec5c070c733",
+      "started_at_utc": "2026-12-24T21:24:16.253795+00:00",
+      "status": "success",
+      "match_rate": 72,
+      "gap": [
+        "缺少 Code Agent 或智能研发平台的实际建设经验",
+        "缺少复杂平台或分布式系统的架构经验（任务调度、隔离执行、日志监控、高可用设计）",
+        "缺少生产级 LLM 系统的效果、延迟、成本、稳定性与安全性综合权衡经验",
+        "缺少 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准的实操经验"
+      ],
+      "raw_response": "{\"match_rate\": 72, \"gap\": [\"缺少 Code Agent 或智能研发平台的实际建设经验\", \"缺少复杂平台或分布式系统的架构经验（任务调度、隔离执行、日志监控、高可用设计）\", \"缺少生产级 LLM 系统的效果、延迟、成本、稳定性与安全性综合权衡经验\", \"缺少 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准的实操经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "66cbc627-a1e5-4116-b08d-38747c2a3b25",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 277,
+        "completion_tokens": 93,
+        "total_tokens": 370
+      },
+      "ended_at_utc": "2026-12-24T21:24:16.778236+00:00",
+      "latency_ms": 524.451
+    },
+    {
+      "execution_index": 28,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 0,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Code Agent 资深专家 / leader (NVIDIA - 杭州/北京)\n薪资: 80k以上·16薪\n核心职责:\n1. 深入理解自主编码 Agent 的架构、能力边界和典型失败模式，有 CodeAgent 或智能研发平台的关键建设经验。\n2. 具备复杂平台或分布式系统架构经验，熟悉任务调度、隔离执行、日志监控和高可用设计。\n3. 能建立 CodeAgent 评估方法，定义任务集、质量指标、回归标准和线上反馈闭环。\n4. 有生产级 LLM 系统经验，能综合平衡效果、延迟、成本、稳定性与安全性。\n任职要求:\n1. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "475d21c8d96ddd21ef7d03ef322083d662767547b624a8634346f80dd7345444",
+      "started_at_utc": "2026-12-24T21:24:16.782949+00:00",
+      "status": "success",
+      "match_rate": 62,
+      "gap": [
+        "CodeAgent 或智能研发平台的关键建设经验",
+        "复杂平台或分布式系统架构经验（任务调度、隔离执行、日志监控、高可用设计）",
+        "生产级 LLM 系统工程经验（效果、延迟、成本、稳定性与安全性的综合平衡）",
+        "Harness 工程体系与 SKILLS 能力集建设经验",
+        "CodeAgent 领域 Benchmark 评测基准与回归标准定义经验"
+      ],
+      "raw_response": "{\"match_rate\": 62, \"gap\": [\"CodeAgent 或智能研发平台的关键建设经验\", \"复杂平台或分布式系统架构经验（任务调度、隔离执行、日志监控、高可用设计）\", \"生产级 LLM 系统工程经验（效果、延迟、成本、稳定性与安全性的综合平衡）\", \"Harness 工程体系与 SKILLS 能力集建设经验\", \"CodeAgent 领域 Benchmark 评测基准与回归标准定义经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "67e97426-9c0a-4349-982c-0f4a32990837",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 312,
+        "completion_tokens": 100,
+        "total_tokens": 412
+      },
+      "ended_at_utc": "2026-12-24T21:24:17.382956+00:00",
+      "latency_ms": 600.013
+    },
+    {
+      "execution_index": 29,
+      "jd_id": "nvidia_code_agent",
+      "jd_path": "evaluation/s2_jds/nvidia_code_agent.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 1,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Code Agent 资深专家 / leader (NVIDIA - 杭州/北京)\n薪资: 80k以上·16薪\n核心职责:\n1. 深入理解自主编码 Agent 的架构、能力边界和典型失败模式，有 CodeAgent 或智能研发平台的关键建设经验。\n2. 具备复杂平台或分布式系统架构经验，熟悉任务调度、隔离执行、日志监控和高可用设计。\n3. 能建立 CodeAgent 评估方法，定义任务集、质量指标、回归标准和线上反馈闭环。\n4. 有生产级 LLM 系统经验，能综合平衡效果、延迟、成本、稳定性与安全性。\n任职要求:\n1. 熟悉 AI Agent 全流程系统的建立与优化，包括 Harness 工程体系、SKILLS 能力集、Benchmark 评测基准。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "e5c61a4cc987f1dc790513bece08fce2b52b9846e74a2b76b827fec5c070c733",
+      "started_at_utc": "2026-12-24T21:24:17.387669+00:00",
+      "status": "success",
+      "match_rate": 62,
+      "gap": [
+        "CodeAgent/智能研发平台建设经验",
+        "复杂平台或分布式系统架构（任务调度、隔离执行、日志监控、高可用）",
+        "生产级 LLM 系统综合优化（延迟、成本、稳定性、安全）",
+        "Harness 工程体系与 SKILLS 能力集建设",
+        "CodeAgent 专项 Benchmark 与回归标准定义"
+      ],
+      "raw_response": "{\"match_rate\": 62, \"gap\": [\"CodeAgent/智能研发平台建设经验\", \"复杂平台或分布式系统架构（任务调度、隔离执行、日志监控、高可用）\", \"生产级 LLM 系统综合优化（延迟、成本、稳定性、安全）\", \"Harness 工程体系与 SKILLS 能力集建设\", \"CodeAgent 专项 Benchmark 与回归标准定义\"]}",
+      "finish_reason": "stop",
+      "response_id": "f992b626-437c-40d7-a1e9-3636367a3846",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 277,
+        "completion_tokens": 88,
+        "total_tokens": 365
+      },
+      "ended_at_utc": "2026-12-24T21:24:17.985439+00:00",
+      "latency_ms": 597.78
+    },
+    {
+      "execution_index": 30,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 0,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Agent 算法 (三一集团)\n核心职责:\n1. 深入业务现场，判断 AI 适用边界，将业务需求转化为可实施、可验收的应用方案。\n2. 根据场景设计单 Agent 或多 Agent 工作流，开发和封装可复用的 Skills，通过 MCP、API 等方式连接企业系统。\n3. 开展 Agent 配置与持续“驯养”，结合业务任务，开展角色与行为规范设定、记忆管理、技能配置及反馈迭代。\n4. 综合运用提示词工程、上下文管理、RAG、工具调用等方法，建立评测集与反馈机制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "5ef34af3e9fd44ddcd051e17b79e77ddbeb6113ba00f34a3d793f3860b2be352",
+      "started_at_utc": "2026-12-24T21:24:17.990352+00:00",
+      "status": "success",
+      "match_rate": 82,
+      "gap": [
+        "缺少企业系统集成（MCP/API 连接）的明确经验",
+        "缺少可复用 Skills 封装与配置的明确经验",
+        "缺少 Agent 角色设定、记忆管理与持续驯养的明确经验"
+      ],
+      "raw_response": "{\"match_rate\": 82, \"gap\": [\"缺少企业系统集成（MCP/API 连接）的明确经验\", \"缺少可复用 Skills 封装与配置的明确经验\", \"缺少 Agent 角色设定、记忆管理与持续驯养的明确经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "6136543f-9409-4825-984d-cf4e6661a1ff",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 269,
+        "completion_tokens": 56,
+        "total_tokens": 325
+      },
+      "ended_at_utc": "2026-12-24T21:24:18.395179+00:00",
+      "latency_ms": 404.833
+    },
+    {
+      "execution_index": 31,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 1,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Agent 算法 (三一集团)\n核心职责:\n1. 深入业务现场，判断 AI 适用边界，将业务需求转化为可实施、可验收的应用方案。\n2. 根据场景设计单 Agent 或多 Agent 工作流，开发和封装可复用的 Skills，通过 MCP、API 等方式连接企业系统。\n3. 开展 Agent 配置与持续“驯养”，结合业务任务，开展角色与行为规范设定、记忆管理、技能配置及反馈迭代。\n4. 综合运用提示词工程、上下文管理、RAG、工具调用等方法，建立评测集与反馈机制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "c9224504e8e123ade80b77560023a6804baa77a76501e5b31e58ab70b90305c0",
+      "started_at_utc": "2026-12-24T21:24:18.400007+00:00",
+      "status": "success",
+      "match_rate": 82,
+      "gap": [
+        "缺少深入业务现场将需求转化为可验收应用方案的实战经验",
+        "缺少MCP/API连接企业系统与Skills封装的可复用工程经验",
+        "缺少Agent角色与行为规范设定、记忆管理及持续反馈迭代的驯养经验"
+      ],
+      "raw_response": "{\"match_rate\":82,\"gap\":[\"缺少深入业务现场将需求转化为可验收应用方案的实战经验\",\"缺少MCP/API连接企业系统与Skills封装的可复用工程经验\",\"缺少Agent角色与行为规范设定、记忆管理及持续反馈迭代的驯养经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "9950a8f5-11ab-440c-92ba-48ba93b7b025",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 234,
+        "completion_tokens": 59,
+        "total_tokens": 293
+      },
+      "ended_at_utc": "2026-12-24T21:24:18.889793+00:00",
+      "latency_ms": 489.795
+    },
+    {
+      "execution_index": 32,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 0,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Agent 算法 (三一集团)\n核心职责:\n1. 深入业务现场，判断 AI 适用边界，将业务需求转化为可实施、可验收的应用方案。\n2. 根据场景设计单 Agent 或多 Agent 工作流，开发和封装可复用的 Skills，通过 MCP、API 等方式连接企业系统。\n3. 开展 Agent 配置与持续“驯养”，结合业务任务，开展角色与行为规范设定、记忆管理、技能配置及反馈迭代。\n4. 综合运用提示词工程、上下文管理、RAG、工具调用等方法，建立评测集与反馈机制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "5ef34af3e9fd44ddcd051e17b79e77ddbeb6113ba00f34a3d793f3860b2be352",
+      "started_at_utc": "2026-12-24T21:24:18.894866+00:00",
+      "status": "success",
+      "match_rate": 88,
+      "gap": [
+        "缺少提示词工程与上下文管理的明确能力证据",
+        "缺少 MCP、API 等企业系统连接与 Skills 封装的可验证经验",
+        "缺少 Agent 记忆管理与角色/行为规范设定的具体实践",
+        "缺少深入业务现场判断 AI 适用边界的直接经验证据"
+      ],
+      "raw_response": "{\"match_rate\": 88, \"gap\": [\"缺少提示词工程与上下文管理的明确能力证据\", \"缺少 MCP、API 等企业系统连接与 Skills 封装的可验证经验\", \"缺少 Agent 记忆管理与角色/行为规范设定的具体实践\", \"缺少深入业务现场判断 AI 适用边界的直接经验证据\"]}",
+      "finish_reason": "stop",
+      "response_id": "703cd1e9-abe1-4901-910f-38bae8dc17df",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 269,
+        "completion_tokens": 71,
+        "total_tokens": 340
+      },
+      "ended_at_utc": "2026-12-24T21:24:19.369997+00:00",
+      "latency_ms": 475.14
+    },
+    {
+      "execution_index": 33,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 1,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Agent 算法 (三一集团)\n核心职责:\n1. 深入业务现场，判断 AI 适用边界，将业务需求转化为可实施、可验收的应用方案。\n2. 根据场景设计单 Agent 或多 Agent 工作流，开发和封装可复用的 Skills，通过 MCP、API 等方式连接企业系统。\n3. 开展 Agent 配置与持续“驯养”，结合业务任务，开展角色与行为规范设定、记忆管理、技能配置及反馈迭代。\n4. 综合运用提示词工程、上下文管理、RAG、工具调用等方法，建立评测集与反馈机制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "c9224504e8e123ade80b77560023a6804baa77a76501e5b31e58ab70b90305c0",
+      "started_at_utc": "2026-12-24T21:24:19.378825+00:00",
+      "status": "success",
+      "match_rate": 88,
+      "gap": [
+        "缺少 MCP/API 企业系统集成的实操经验描述",
+        "缺少可复用 Skills 开发与封装的直接经验",
+        "缺少 Agent 角色与行为规范设定、记忆管理、持续驯养的落地经验",
+        "缺少工业/制造业务现场经验与 AI 适用边界判断经验"
+      ],
+      "raw_response": "{\"match_rate\": 88, \"gap\": [\"缺少 MCP/API 企业系统集成的实操经验描述\", \"缺少可复用 Skills 开发与封装的直接经验\", \"缺少 Agent 角色与行为规范设定、记忆管理、持续驯养的落地经验\", \"缺少工业/制造业务现场经验与 AI 适用边界判断经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "0bbe4ba5-c494-45b3-b4cd-f824f605fa37",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 234,
+        "completion_tokens": 74,
+        "total_tokens": 308
+      },
+      "ended_at_utc": "2026-12-24T21:24:19.995851+00:00",
+      "latency_ms": 617.041
+    },
+    {
+      "execution_index": 34,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Agent 算法 (三一集团)\n核心职责:\n1. 深入业务现场，判断 AI 适用边界，将业务需求转化为可实施、可验收的应用方案。\n2. 根据场景设计单 Agent 或多 Agent 工作流，开发和封装可复用的 Skills，通过 MCP、API 等方式连接企业系统。\n3. 开展 Agent 配置与持续“驯养”，结合业务任务，开展角色与行为规范设定、记忆管理、技能配置及反馈迭代。\n4. 综合运用提示词工程、上下文管理、RAG、工具调用等方法，建立评测集与反馈机制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "c9224504e8e123ade80b77560023a6804baa77a76501e5b31e58ab70b90305c0",
+      "started_at_utc": "2026-12-24T21:24:20.001232+00:00",
+      "status": "success",
+      "match_rate": 82,
+      "gap": [
+        "企业系统集成经验（MCP/API 连接 ERP、MES、CRM 等业务系统）",
+        "Agent 配置与持续“驯养”的实践经验（角色与行为规范设定、记忆管理、反馈迭代）",
+        "面向业务现场的 AI 适用边界判断与可验收方案落地经验",
+        "可复用 Skills 的封装与工程化能力"
+      ],
+      "raw_response": "{\"match_rate\": 82, \"gap\": [\"企业系统集成经验（MCP/API 连接 ERP、MES、CRM 等业务系统）\", \"Agent 配置与持续“驯养”的实践经验（角色与行为规范设定、记忆管理、反馈迭代）\", \"面向业务现场的 AI 适用边界判断与可验收方案落地经验\", \"可复用 Skills 的封装与工程化能力\"]}",
+      "finish_reason": "stop",
+      "response_id": "7e039632-9ced-4bfe-b5df-c1494705ca3a",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 234,
+        "completion_tokens": 89,
+        "total_tokens": 323
+      },
+      "ended_at_utc": "2026-12-24T21:24:20.562501+00:00",
+      "latency_ms": 561.277
+    },
+    {
+      "execution_index": 35,
+      "jd_id": "sany_agent",
+      "jd_path": "evaluation/s2_jds/sany_agent.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: Agent 算法 (三一集团)\n核心职责:\n1. 深入业务现场，判断 AI 适用边界，将业务需求转化为可实施、可验收的应用方案。\n2. 根据场景设计单 Agent 或多 Agent 工作流，开发和封装可复用的 Skills，通过 MCP、API 等方式连接企业系统。\n3. 开展 Agent 配置与持续“驯养”，结合业务任务，开展角色与行为规范设定、记忆管理、技能配置及反馈迭代。\n4. 综合运用提示词工程、上下文管理、RAG、工具调用等方法，建立评测集与反馈机制。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "5ef34af3e9fd44ddcd051e17b79e77ddbeb6113ba00f34a3d793f3860b2be352",
+      "started_at_utc": "2026-12-24T21:24:20.567767+00:00",
+      "status": "success",
+      "match_rate": 82,
+      "gap": [
+        "企业系统集成经验（MCP、API 连接企业系统）",
+        "Agent 配置与持续驯养（角色与行为规范设定、记忆管理、技能配置及反馈迭代）的实操经验",
+        "可复用 Skills 的开发与封装经验",
+        "提示词工程与上下文管理的明确经验"
+      ],
+      "raw_response": "{\"match_rate\": 82, \"gap\": [\"企业系统集成经验（MCP、API 连接企业系统）\", \"Agent 配置与持续驯养（角色与行为规范设定、记忆管理、技能配置及反馈迭代）的实操经验\", \"可复用 Skills 的开发与封装经验\", \"提示词工程与上下文管理的明确经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "b4d36ece-db75-4367-ad4f-2323af3621c1",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 269,
+        "completion_tokens": 75,
+        "total_tokens": 344
+      },
+      "ended_at_utc": "2026-12-24T21:24:21.128185+00:00",
+      "latency_ms": 560.399
+    },
+    {
+      "execution_index": 36,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "A",
+      "repetition": 0,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 高阶人才沟通专用岗位 (影石Insta360 - 深圳宝安)\n薪资: 70-100K·18薪\n职位详情:\n非研发的高级别专家或高阶管理岗位，方向不限，具体细节详聊。全球智能影像创新先锋，产品远销全球200多个国家和地区。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "ae38f8123d06a48c2be436abc61fa7807981fab5cda1c938628f7163dd510ba2",
+      "started_at_utc": "2026-12-24T21:24:21.133413+00:00",
+      "status": "success",
+      "match_rate": 35,
+      "gap": [
+        "智能影像/硬件行业经验",
+        "全球化业务与跨文化管理经验",
+        "高阶管理/专家岗位所需的团队领导与组织影响力",
+        "商业化与业务增长操盘经验",
+        "战略规划与高层决策沟通经验"
+      ],
+      "raw_response": "{\"match_rate\": 35, \"gap\": [\"智能影像/硬件行业经验\", \"全球化业务与跨文化管理经验\", \"高阶管理/专家岗位所需的团队领导与组织影响力\", \"商业化与业务增长操盘经验\", \"战略规划与高层决策沟通经验\"]}",
+      "finish_reason": "stop",
+      "response_id": "9bd0108d-e208-4ecc-8e1e-b066d57aa280",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 170,
+        "completion_tokens": 59,
+        "total_tokens": 229
+      },
+      "ended_at_utc": "2026-12-24T21:24:21.895087+00:00",
+      "latency_ms": 761.687
+    },
+    {
+      "execution_index": 37,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "B",
+      "repetition": 0,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 高阶人才沟通专用岗位 (影石Insta360 - 深圳宝安)\n薪资: 70-100K·18薪\n职位详情:\n非研发的高级别专家或高阶管理岗位，方向不限，具体细节详聊。全球智能影像创新先锋，产品远销全球200多个国家和地区。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "f7e9900d5f97ff2cde0899365eb0a4b0dafb6957cf24c37452bc10817792e2fd",
+      "started_at_utc": "2026-12-24T21:24:21.905096+00:00",
+      "status": "success",
+      "match_rate": 35,
+      "gap": [
+        "岗位方向与具体职责不明确，无法验证现有能力与岗位实际要求的对应关系",
+        "非研发高级别专家或高阶管理岗位所需的行业与业务管理经验（智能影像/消费电子领域）",
+        "全球化业务拓展与跨国团队管理经验（产品覆盖200多个国家和地区）",
+        "高阶管理岗位所需的组织建设、团队领导与跨部门统筹能力",
+        "岗位级别所需的高层商业战略与经营决策经验证据"
+      ],
+      "raw_response": "{\"match_rate\": 35, \"gap\": [\"岗位方向与具体职责不明确，无法验证现有能力与岗位实际要求的对应关系\", \"非研发高级别专家或高阶管理岗位所需的行业与业务管理经验（智能影像/消费电子领域）\", \"全球化业务拓展与跨国团队管理经验（产品覆盖200多个国家和地区）\", \"高阶管理岗位所需的组织建设、团队领导与跨部门统筹能力\", \"岗位级别所需的高层商业战略与经营决策经验证据\"]}",
+      "finish_reason": "stop",
+      "response_id": "2c5e9d56-6200-45f6-9d0a-5984e414eb43",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 103,
+        "total_tokens": 308
+      },
+      "ended_at_utc": "2026-12-24T21:24:22.738267+00:00",
+      "latency_ms": 833.172
+    },
+    {
+      "execution_index": 38,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "A",
+      "repetition": 1,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 高阶人才沟通专用岗位 (影石Insta360 - 深圳宝安)\n薪资: 70-100K·18薪\n职位详情:\n非研发的高级别专家或高阶管理岗位，方向不限，具体细节详聊。全球智能影像创新先锋，产品远销全球200多个国家和地区。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "ae38f8123d06a48c2be436abc61fa7807981fab5cda1c938628f7163dd510ba2",
+      "started_at_utc": "2026-12-24T21:24:22.743800+00:00",
+      "status": "success",
+      "match_rate": 35,
+      "gap": [
+        "非研发高阶管理/专家岗位所需的具体业务方向经验不明确",
+        "智能影像/硬件行业经验缺失",
+        "全球化业务与跨区域团队管理经验缺失",
+        "高阶管理岗位所需的组织与战略决策经验缺失",
+        "岗位方向不限导致匹配依据不足，缺乏可验证的岗位核心能力对应"
+      ],
+      "raw_response": "{\"match_rate\": 35, \"gap\": [\"非研发高阶管理/专家岗位所需的具体业务方向经验不明确\", \"智能影像/硬件行业经验缺失\", \"全球化业务与跨区域团队管理经验缺失\", \"高阶管理岗位所需的组织与战略决策经验缺失\", \"岗位方向不限导致匹配依据不足，缺乏可验证的岗位核心能力对应\"]}",
+      "finish_reason": "stop",
+      "response_id": "01a9364e-9299-448e-90e4-ea74d2a03164",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 170,
+        "completion_tokens": 77,
+        "total_tokens": 247
+      },
+      "ended_at_utc": "2026-12-24T21:24:23.398784+00:00",
+      "latency_ms": 654.98
+    },
+    {
+      "execution_index": 39,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "B",
+      "repetition": 1,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 高阶人才沟通专用岗位 (影石Insta360 - 深圳宝安)\n薪资: 70-100K·18薪\n职位详情:\n非研发的高级别专家或高阶管理岗位，方向不限，具体细节详聊。全球智能影像创新先锋，产品远销全球200多个国家和地区。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "f7e9900d5f97ff2cde0899365eb0a4b0dafb6957cf24c37452bc10817792e2fd",
+      "started_at_utc": "2026-12-24T21:24:23.402250+00:00",
+      "status": "success",
+      "match_rate": 45,
+      "gap": [
+        "非研发高级专家/高阶管理岗位所需的具体方向与职责信息缺失，无法核对",
+        "智能影像/硬件行业经验与业务理解未体现",
+        "全球化业务（200多个国家和地区）相关经验未体现",
+        "高阶管理/跨团队领导与组织建设能力未体现",
+        "岗位细节不明，无法验证方向匹配度"
+      ],
+      "raw_response": "{\"match_rate\": 45, \"gap\": [\"非研发高级专家/高阶管理岗位所需的具体方向与职责信息缺失，无法核对\", \"智能影像/硬件行业经验与业务理解未体现\", \"全球化业务（200多个国家和地区）相关经验未体现\", \"高阶管理/跨团队领导与组织建设能力未体现\", \"岗位细节不明，无法验证方向匹配度\"]}",
+      "finish_reason": "stop",
+      "response_id": "50afb53c-e67d-4140-8ffb-fb93dcdfdff5",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 82,
+        "total_tokens": 287
+      },
+      "ended_at_utc": "2026-12-24T21:24:24.047704+00:00",
+      "latency_ms": 645.464
+    },
+    {
+      "execution_index": 40,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "A",
+      "repetition": 2,
+      "order_index": 0,
+      "prompt": "现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 高阶人才沟通专用岗位 (影石Insta360 - 深圳宝安)\n薪资: 70-100K·18薪\n职位详情:\n非研发的高级别专家或高阶管理岗位，方向不限，具体细节详聊。全球智能影像创新先锋，产品远销全球200多个国家和地区。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "ae38f8123d06a48c2be436abc61fa7807981fab5cda1c938628f7163dd510ba2",
+      "started_at_utc": "2026-12-24T21:24:24.051139+00:00",
+      "status": "success",
+      "match_rate": 45,
+      "gap": [
+        "智能影像/硬件行业经验",
+        "高阶管理或专家级岗位背景",
+        "全球化业务与跨文化沟通经验",
+        "商业化与战略决策能力",
+        "团队管理与组织建设经验",
+        "岗位方向不明确导致匹配度难以精确评估"
+      ],
+      "raw_response": "{\"match_rate\": 45, \"gap\": [\"智能影像/硬件行业经验\", \"高阶管理或专家级岗位背景\", \"全球化业务与跨文化沟通经验\", \"商业化与战略决策能力\", \"团队管理与组织建设经验\", \"岗位方向不明确导致匹配度难以精确评估\"]}",
+      "finish_reason": "stop",
+      "response_id": "5dd73fd4-7950-4874-943f-1779d42accb4",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 170,
+        "completion_tokens": 63,
+        "total_tokens": 233
+      },
+      "ended_at_utc": "2026-12-24T21:24:24.634970+00:00",
+      "latency_ms": 583.845
+    },
+    {
+      "execution_index": 41,
+      "jd_id": "insta360_expert",
+      "jd_path": "evaluation/s2_jds/insta360_expert.txt",
+      "variant": "B",
+      "repetition": 2,
+      "order_index": 1,
+      "prompt": "你是一名顶级猎头与 AI 架构师。请严格逐项核对现有能力与岗位要求，避免遗漏或夸大，并在形成判断后给出结构化结果。\n\n现有图谱能力：Agent 任务编排与工具调用、Agent 可靠性设计与评估、多 Agent 协作与协议设计、RAG 与 LLM 应用评估、实验设计与因果推断、面向业务决策的建模与沟通\n\n目标岗位 JD：\n职位: 高阶人才沟通专用岗位 (影石Insta360 - 深圳宝安)\n薪资: 70-100K·18薪\n职位详情:\n非研发的高级别专家或高阶管理岗位，方向不限，具体细节详聊。全球智能影像创新先锋，产品远销全球200多个国家和地区。\n\n\n根据文本给出模型自评匹配分。只输出 {\"match_rate\": 0到100的整数, \"gap\": [\"缺失能力\"]}，不要输出其他文字。",
+      "prompt_sha256": "f7e9900d5f97ff2cde0899365eb0a4b0dafb6957cf24c37452bc10817792e2fd",
+      "started_at_utc": "2026-12-24T21:24:24.638373+00:00",
+      "status": "success",
+      "match_rate": 55,
+      "gap": [
+        "岗位方向未明确（JD 仅说明非研发高级专家/管理岗，无法核对具体能力要求）",
+        "高阶管理/专家所需的团队领导与组织管理经验未在现有能力中体现",
+        "智能影像/硬件行业及全球化业务经验未体现",
+        "商业化与损益/业务增长相关能力未体现"
+      ],
+      "raw_response": "{\"match_rate\": 55, \"gap\": [\"岗位方向未明确（JD 仅说明非研发高级专家/管理岗，无法核对具体能力要求）\", \"高阶管理/专家所需的团队领导与组织管理经验未在现有能力中体现\", \"智能影像/硬件行业及全球化业务经验未体现\", \"商业化与损益/业务增长相关能力未体现\"]}",
+      "finish_reason": "stop",
+      "response_id": "6e812624-4896-4182-88e9-c4ac976d0929",
+      "response_model": "deepseek-flash",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 80,
+        "total_tokens": 285
+      },
+      "ended_at_utc": "2026-12-24T21:24:25.292373+00:00",
+      "latency_ms": 654.023
+    }
+  ],
+  "statistical_test": {
+    "method": "two_sided_paired_t_test_on_jd_level_means",
+    "independent_unit": "jd",
+    "n_jd": 7,
+    "repetitions_per_variant": 3,
+    "mean_a": 63.904761904761905,
+    "mean_b": 63.666666666666664,
+    "mean_diff_b_minus_a": -0.23809523809523978,
+    "t_statistic": -0.13999141412322685,
+    "p_value": 0.89324794629948,
+    "confidence_level": 0.95,
+    "ci_95": [
+      -4.399765176535879,
+      3.923574700345399
+    ],
+    "cohens_dz_signed": -0.05291178106490194,
+    "is_significant": false,
+    "conclusion": "difference_not_detected_in_this_sample",
+    "equivalence_assessed": false,
+    "interpretation_guardrail": "显著性结果只适用于当前 JD 样本和模型自评分；不显著不代表等效，显著也不证明生产质量提升。",
+    "per_jd": [
+      {
+        "jd_id": "huawei_agent",
+        "scores_a": [
+          72.0,
+          72.0,
+          72.0
+        ],
+        "scores_b": [
+          72.0,
+          72.0,
+          72.0
+        ],
+        "mean_a": 72.0,
+        "mean_b": 72.0,
+        "difference_b_minus_a": 0.0
+      },
+      {
+        "jd_id": "insta360_expert",
+        "scores_a": [
+          35.0,
+          35.0,
+          45.0
+        ],
+        "scores_b": [
+          35.0,
+          45.0,
+          55.0
+        ],
+        "mean_a": 38.333333333333336,
+        "mean_b": 45.0,
+        "difference_b_minus_a": 6.666666666666664
+      },
+      {
+        "jd_id": "nvidia_code_agent",
+        "scores_a": [
+          45.0,
+          72.0,
+          62.0
+        ],
+        "scores_b": [
+          58.0,
+          58.0,
+          62.0
+        ],
+        "mean_a": 59.666666666666664,
+        "mean_b": 59.333333333333336,
+        "difference_b_minus_a": -0.3333333333333286
+      },
+      {
+        "jd_id": "nvidia_fde",
+        "scores_a": [
+          42.0,
+          42.0,
+          58.0
+        ],
+        "scores_b": [
+          42.0,
+          42.0,
+          38.0
+        ],
+        "mean_a": 47.333333333333336,
+        "mean_b": 40.666666666666664,
+        "difference_b_minus_a": -6.666666666666671
+      },
+      {
+        "jd_id": "sany_agent",
+        "scores_a": [
+          82.0,
+          88.0,
+          82.0
+        ],
+        "scores_b": [
+          82.0,
+          88.0,
+          82.0
+        ],
+        "mean_a": 84.0,
+        "mean_b": 84.0,
+        "difference_b_minus_a": 0.0
+      },
+      {
+        "jd_id": "siemens_scientist",
+        "scores_a": [
+          78.0,
+          72.0,
+          72.0
+        ],
+        "scores_b": [
+          82.0,
+          72.0,
+          78.0
+        ],
+        "mean_a": 74.0,
+        "mean_b": 77.33333333333333,
+        "difference_b_minus_a": 3.3333333333333286
+      },
+      {
+        "jd_id": "transsion_fde",
+        "scores_a": [
+          72.0,
+          72.0,
+          72.0
+        ],
+        "scores_b": [
+          68.0,
+          62.0,
+          72.0
+        ],
+        "mean_a": 72.0,
+        "mean_b": 67.33333333333333,
+        "difference_b_minus_a": -4.666666666666671
+      }
+    ]
+  },
+  "experiment_finished_at_utc": "2026-12-24T21:24:25.304572+00:00"
+}

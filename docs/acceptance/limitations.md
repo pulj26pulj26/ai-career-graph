@@ -7,8 +7,10 @@
 - 当前证据来自六个离线、确定性故障注入场景，验证工具失败、Token 约束、重试、备用模型接管和双模型失败等代码路径。
 - 场景中的 Token 数字是脚本化测试值，不是 API usage；不得用于成本、延迟或生产容量测算。
 - 当前没有据此证明真实模型质量、生产可用性、并发性能或云服务 SLA。
-- 旧 `AIHarness` 仍存在 `len(prompt) // 4` 估算和代理质量指标，但它们不得作为真实 Token 或输出质量证据；后续需单独整理 Harness 与依赖边界。
-- `TimeoutError` 等未进入受控场景的路径不得标为已验证。
+- 当前 `AIHarness` 已移除 dummy Key，客户端按需创建，缺少对应凭据时在请求前失败关闭；OpenAI SDK 内部重试固定为 0，跨次重试由 Workflow 外层控制。
+- `ask_deepseek`／`ask_claude` 只返回响应中的真实 `response.usage.total_tokens`；usage 缺失时失败关闭。`len(prompt) // 4` 仅用于调用前预算拦截，不得作为真实 Token、成本或输出质量证据。
+- 上述 Harness 修复不会把既有 A1／A2 脚本化 Token 追溯改写成真实 API usage，也不追溯改变既有日志。
+- `TimeoutError` 等未进入受控场景的路径不得标为已验证；连接／超时异常分类测试不等于真实网络故障恢复验证。
 
 ## A3：双 Agent 协议
 
@@ -45,4 +47,5 @@
 
 - A1／A2／A3 已有离线受控证据，S1 已有小样本真实评估，S2 已有完整真实配对实验，S3 已按新证据重写决策备忘录。
 - “证据已重建”不等于“六节点已通过”。旧 `docs/acceptance/report.json` 已隔离，不能作为当前结果。
-- 还需完成最终依赖／Harness 审查和 README 等总览文档一致性更新，之后才运行六节点 `run_acceptance.py` 并生成新的总验收报告。
+- 06 收尾已覆盖 Harness、命令行返回值、依赖声明和 README／PROJECT_CONTEXT／PROOF_OF_WORK 一致性；这些修改仍须先完成离线回归与 Git 提交。
+- 真实六节点 `run_acceptance.py` 尚未在本阶段执行。只有明确授权后才能运行；该操作会调用 DeepSeek 并覆盖 `docs/acceptance/report.json`，结果必须原样保存，再据此更新节点状态。

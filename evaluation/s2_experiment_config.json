@@ -1,0 +1,55 @@
+{
+  "schema_version": "s2-prompt-experiment-v2",
+  "experiment_id": "s2_prompt_short_vs_role_20261225",
+  "jd_files": [
+    "evaluation/s2_jds/nvidia_fde.txt",
+    "evaluation/s2_jds/huawei_agent.txt",
+    "evaluation/s2_jds/siemens_scientist.txt",
+    "evaluation/s2_jds/transsion_fde.txt",
+    "evaluation/s2_jds/nvidia_code_agent.txt",
+    "evaluation/s2_jds/sany_agent.txt",
+    "evaluation/s2_jds/insta360_expert.txt"
+  ],
+  "graph_capabilities": [
+    "Agent 任务编排与工具调用",
+    "Agent 可靠性设计与评估",
+    "多 Agent 协作与协议设计",
+    "RAG 与 LLM 应用评估",
+    "实验设计与因果推断",
+    "面向业务决策的建模与沟通"
+  ],
+  "variants": {
+    "A": "short_baseline",
+    "B": "longer_role_and_strict_instruction"
+  },
+  "randomization": {
+    "seed": 20261225,
+    "unit": "jd_and_repetition",
+    "method": "每个 JD 的每次重复独立打乱 A/B 执行顺序，并保存实际顺序"
+  },
+  "repetitions_per_variant": 3,
+  "model": {
+    "provider": "deepseek",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "base_url_env": "DEEPSEEK_BASE_URL",
+    "model_env": "DEEPSEEK_MODEL",
+    "default_base_url": "https://api.deepseek.com",
+    "default_model": "deepseek-chat",
+    "temperature": 0.7,
+    "max_tokens": 300,
+    "timeout_seconds": 60,
+    "sdk_internal_retries": 0,
+    "max_consecutive_api_errors": 3
+  },
+  "analysis": {
+    "independent_unit": "jd",
+    "primary_metric": "match_rate_self_reported_by_llm",
+    "aggregation": "先对每份 JD 的每个变体取 3 次均值，再做 7 对配对检验",
+    "confidence_level": 0.95,
+    "alpha": 0.05,
+    "test": "two_sided_paired_t_test",
+    "effect_size": "signed_cohens_dz",
+    "equivalence_assessed": false,
+    "incomplete_data_policy": "任何请求失败或响应非法时，报告标记 incomplete，不计算推断统计，不把失败记为 0 分"
+  }
+}

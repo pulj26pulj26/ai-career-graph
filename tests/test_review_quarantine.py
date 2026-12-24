@@ -20,14 +20,14 @@ def relative_path(value):
     return path
 
 
-def test_manifest_covers_ten_unique_quarantined_files():
+def test_manifest_covers_twelve_unique_quarantined_files():
     manifest = load_manifest()
     items = manifest["items"]
 
     assert manifest["schema_version"] == "review-quarantine-v1"
-    assert len(items) == 10
-    assert len({item["quarantine_path"] for item in items}) == 10
-    assert len({item["original_path"] for item in items}) == 10
+    assert len(items) == 12
+    assert len({item["quarantine_path"] for item in items}) == 12
+    assert len({item["original_path"] for item in items}) == 12
 
 
 def test_every_quarantine_copy_exists_and_matches_recorded_hash():
@@ -54,9 +54,18 @@ def test_manifest_paths_cannot_escape_or_point_into_quarantine_replacements():
             assert item["replacement_commit"] is None
 
 
-def test_old_acceptance_and_a2_paths_remain_deleted():
+def test_outdated_original_paths_are_absent_or_replaced_by_new_content():
     assert not (PROJECT_ROOT / "docs/acceptance/report.json").exists()
     assert not (PROJECT_ROOT / "docs/evidence/a2_production_audit.json").exists()
+
+    old_hashes = {
+        item["original_path"]: item["sha256"]
+        for item in load_manifest()["items"]
+    }
+    for relative_path in ("docs/evidence/s2_final_report.md", "docs/s3_business_memo.md"):
+        current = PROJECT_ROOT / relative_path
+        if current.exists():
+            assert hashlib.sha256(current.read_bytes()).hexdigest() != old_hashes[relative_path]
 
 
 def test_old_acceptance_report_is_the_six_node_record_with_known_misjudgements():
@@ -74,10 +83,13 @@ def test_old_acceptance_report_is_the_six_node_record_with_known_misjudgements()
     assert by_node["S2"]["status"] == "verified"
 
 
-def test_acceptance_configuration_forbids_quarantine_and_old_a3_mount():
+def test_acceptance_configuration_forbids_quarantine_and_old_evidence_mounts():
     source = (PROJECT_ROOT / "scripts/run_acceptance.py").read_text(encoding="utf-8")
 
     assert '"review-quarantine" in path.parts' in source
     assert "apps/ai-career-coach/workflow.yml" not in source
     assert "scripts/multi_agent_protocol.py" in source
     assert "scripts/run_a3_audit.py" in source
+    assert "experiments/run_s2_jd_experiment.py" in source
+    assert "docs/evidence/s2_experiment_raw.json" in source
+    assert '"tests/test_s2_jd_analysis.py"' not in source

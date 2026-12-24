@@ -82,6 +82,24 @@
       "reason": "旧验收错误挂载 A3 证据，并基于已隔离材料作出 S1/S2 verified 判定；不得继续作为当前验收结果。",
       "replacement_path": null,
       "replacement_commit": null
+    },
+    {
+      "original_path": "docs/evidence/s2_final_report.md",
+      "quarantine_path": "docs/review-quarantine/s2/s2_final_report.legacy.md",
+      "sha256": "ed4d7415874fec79097b06ccab903e54cd59636a14f34061ada0581e9617cb9f",
+      "reason": "旧报告可从记录分数复算统计，但缺少原始响应、执行顺序、模型配置、usage 和来源提交，不能重放模型评分。",
+      "replacement_path": null,
+      "replacement_commit": null,
+      "planned_replacement_path": "docs/evidence/s2_final_report.md"
+    },
+    {
+      "original_path": "docs/s3_business_memo.md",
+      "quarantine_path": "docs/review-quarantine/s3/s3_business_memo.overclaim.md",
+      "sha256": "0df3caa6c2738fb60f7960ce5ef874232c2084bbf507725ff35a6903eaf537f6",
+      "reason": "旧备忘录把不显著解释为效果相同，声称 POC 通过和全面上线，并把估算 Token 成本写成约 70% 节省。",
+      "replacement_path": null,
+      "replacement_commit": null,
+      "planned_replacement_path": "docs/s3_business_memo.md"
     }
   ]
 }

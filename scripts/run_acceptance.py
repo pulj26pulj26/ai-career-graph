@@ -66,16 +66,30 @@ ACCEPTANCE_SET = [
     {
         "node": "S2",
         "artifacts": [
-            "tests/test_s2_jd_analysis.py",
+            "experiments/run_s2_jd_experiment.py",
+            "scripts/s2_statistics.py",
+            "evaluation/s2_experiment_config.json",
+            "evaluation/s2_jds/nvidia_fde.txt",
+            "evaluation/s2_jds/huawei_agent.txt",
+            "evaluation/s2_jds/siemens_scientist.txt",
+            "evaluation/s2_jds/transsion_fde.txt",
+            "evaluation/s2_jds/nvidia_code_agent.txt",
+            "evaluation/s2_jds/sany_agent.txt",
+            "evaluation/s2_jds/insta360_expert.txt",
+            "tests/test_s2_experiment.py",
+            "tests/test_s2_statistics.py",
             "docs/s2_jd_experiment_design.md",
+            "docs/evidence/s2_experiment_raw.json",
             "docs/evidence/s2_final_report.md",
         ],
     },
     {
         "node": "S3",
         "artifacts": [
+            "experiments/run_s2_jd_experiment.py",
+            "scripts/s2_statistics.py",
             "docs/s3_business_memo.md",
-            "docs/evidence/s2_final_report.md",
+            "docs/evidence/s2_experiment_raw.json",
         ],
     },
 ]

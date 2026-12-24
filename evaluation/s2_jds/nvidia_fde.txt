@@ -1,0 +1,13 @@
+职位: Senior AI Engineer – Palantir Foundry and AIP Forward Deployed Engineer
+公司: NVIDIA (深圳)
+核心职责:
+1. 在 Palantir Foundry 与 AIP 上构建并负责生产级供应链应用，包括数据管道、Ontology 模型（Object、Link、Action Types）、分析函数。
+2. 与供应链规划师合作，将业务规则、约束和异常处理流程转化为有文档、可版本化、可测试的软件。
+3. 负责应用代码、数据管道、业务规则和 Agent 工作流的自动化测试与验证。
+4. 基于批准场景和历史决策构建评估数据集，测试边界情况、可重复性、故障恢复。
+5. 定义 Agent 自治边界、人工介入流程与升级策略。
+任职要求:
+1. 必须有 Foundry/AIP 生产交付经验：Python 或 Pipeline Builder transforms、Ontology 设计、Workshop 应用。
+2. 12年以上软件架构或企业平台工程经验。
+3. 扎实的 Python 和 SQL 开发能力。
+4. 熟悉自动化测试、LLM 工作流验证。

@@ -55,3 +55,5 @@ watchdog==7.1.1
 websockets==17.4
 
 matplotlib==3.10.9
+plotly==6.3.0
+scipy==1.16.2

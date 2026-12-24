@@ -4,7 +4,7 @@ import os
 import sys
 import json
 import datetime
-import re 
+import re
 import plotly.graph_objects as go
 
 # 确保能引用 scripts 目录下的模块
@@ -40,15 +40,19 @@ harness = AIHarness()
 checker = EvidenceChecker()
 engine = OntologyRuleEngine()
 
+# 激活状态只属于当前控制台会话，初始为空，不再伪造固定节点。
+if "active_nodes" not in st.session_state:
+    st.session_state.active_nodes = []
+
 # ================= 侧边栏 =================
 with st.sidebar:
     st.header("控制面板")
-    
+
     # --- 历史会话管理 ---
     st.subheader("📂 历史会话")
     sessions = get_sessions()
-    
-    if st.button("➕ 新建对话", use_container_width=True):
+
+    if st.button("➕ 新建对话", width="stretch"):
         # 初始叫“新对话_日期”
         new_id = f"新对话_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
         st.session_state.current_session_id = new_id
@@ -62,11 +66,11 @@ with st.sidebar:
             st.session_state.messages = load_session(sessions[0])
 
         selected_session = st.selectbox(
-            "选择历史记录", 
-            options=sessions, 
+            "选择历史记录",
+            options=sessions,
             index=sessions.index(st.session_state.current_session_id)
         )
-        
+
         if selected_session != st.session_state.current_session_id:
             st.session_state.current_session_id = selected_session
             st.session_state.messages = load_session(selected_session)
@@ -79,11 +83,11 @@ with st.sidebar:
             save_session([], new_id)
 
     st.divider()
-    
+
     # 开关配置
     force_context = st.checkbox("💉 强制注入项目上下文", value=False, help="勾选后，每次对话都会强制携带 PROJECT_CONTEXT.md 的背景信息")
     model_choice = st.radio("选择大模型进行对话", ["DeepSeek", "Claude Opus 5.5"])
-    
+
     if st.button("🗑️ 删除当前会话"):
         filepath = os.path.join(SESSION_DIR, st.session_state.current_session_id)
         if os.path.exists(filepath):
@@ -104,7 +108,7 @@ with tab1:
 
     # 2. 处理用户新输入
     if prompt := st.chat_input("输入你的需求..."):
-        
+
         # 【核心逻辑】：如果是新对话的第一条消息，自动重命名文件
         if len(st.session_state.messages) == 0:
             # (1) 过滤掉不能做文件名的特殊字符
@@ -113,23 +117,23 @@ with tab1:
             topic = clean_prompt[:10] + ("..." if len(clean_prompt) > 10 else "")
             if not topic: # 防止用户只输入了特殊符号
                 topic = "无主题"
-            
+
             date_str = datetime.datetime.now().strftime('%Y%m%d')
             new_id = f"{topic}_{date_str}.json"
             new_filepath = os.path.join(SESSION_DIR, new_id)
             old_filepath = os.path.join(SESSION_DIR, st.session_state.current_session_id)
-            
+
             # (3) 防止同名冲突
             counter = 1
             while os.path.exists(new_filepath) and new_filepath != old_filepath:
                 new_id = f"{topic}_{date_str}_{counter}.json"
                 new_filepath = os.path.join(SESSION_DIR, new_id)
                 counter += 1
-            
+
             # (4) 执行重命名
             if os.path.exists(old_filepath):
                 os.rename(old_filepath, new_filepath)
-            
+
             # 更新当前 session_id
             st.session_state.current_session_id = new_id
 
@@ -137,7 +141,7 @@ with tab1:
         st.session_state.messages.append({"role": "user", "content": prompt})
         with st.chat_message("user"):
             st.markdown(prompt)
-        
+
         # 保存历史记录
         save_session(st.session_state.messages, st.session_state.current_session_id)
 
@@ -154,10 +158,10 @@ with tab1:
                         response_stream = harness.stream_deepseek(actual_prompt)
                     else:
                         response_stream = harness.stream_claude(actual_prompt)
-                    
+
                     # 流式渲染
                     response_text = st.write_stream(response_stream)
-                    
+
                     # (7) 追加 AI 回复并保存
                     st.session_state.messages.append({"role": "assistant", "content": response_text})
                     save_session(st.session_state.messages, st.session_state.current_session_id)
@@ -167,13 +171,15 @@ with tab1:
 # ================= Tab 2: 证据审查 =================
 with tab2:
     st.markdown("### 🎯 提交代码与证据，申请通关节点")
+    active_labels = ", ".join(st.session_state.active_nodes) or "无"
+    st.caption(f"当前会话已激活节点：{active_labels}")
     col1, col2 = st.columns([1, 2])
-    
+
     with col1:
         all_node_ids = [n["id"] for n in engine.nodes]
         node_id = st.selectbox("选择要挑战的节点", all_node_ids)
         st.info(f"当前挑战节点：{node_id}。请在下方提交真实的代码与可复现的运行日志（需包含统计学/工程学证据）。")
-        
+
         if st.button("📥 一键加载示例证据 (A1)"):
             try:
                 with open("scripts/agent_workflow.py", "r", encoding="utf-8") as f:
@@ -207,119 +213,170 @@ with tab2:
                 f"### 1. 核心代码\n```python\n{code_input}\n```\n\n"
                 f"### 2. 运行轨迹日志\n```text\n{trace_input}\n```\n\n"
                 f"### 3. Commit Message\n```text\n{commit_msg or '(未提供)'}\n```"
-            )            
-            with st.status("正在调用 AI 审查器 (DeepSeek)...", expanded=True) as status:
-                review_result = checker.review_evidence(node_id, submission)
-                ai_status = review_result.get("status")
-                st.write(f"AI 审查结论: **{ai_status}**")
-                st.write(f"AI 审查意见: {review_result.get('reason')}")
-                if ai_status != "verified" and review_result.get("missing_signals"):
-                    st.write(f"❌ 缺失信号: {review_result.get('missing_signals')}")
-                # ================= 新增：经验矢量雷达图 =================
-                # 1. 提取 AI 审查给出的“现状矢量”
-                exp_vector = review_result.get("experience_vector", {})
-                
-                # 兜底：如果大模型没返回，给个默认全 0
-                current_scores = [
-                    exp_vector.get("complexity", 0),
-                    exp_vector.get("scale", 0),
-                    exp_vector.get("uncertainty", 0),
-                    exp_vector.get("autonomy", 0),
-                    exp_vector.get("evidence_strength", 0)
-                ]
+            )
+            review_completed = False
+            current_vector = {}
+            with st.status("正在调用 AI 审查器 (DeepSeek)...", expanded=True) as review_status:
+                try:
+                    review_result = checker.review_evidence(node_id, submission)
+                    if not isinstance(review_result, dict):
+                        raise ValueError("审查器必须返回字典，不能解锁节点。")
 
-                # 2. 从规则引擎获取目标矢量
-                target_req_dict = engine.NODE_REQS.get(node_id, engine.NODE_REQS["A1"])
-                # 转为列表，顺序：complexity, scale, uncertainty, autonomy, evidence_strength
-                target_scores = [
-                    target_req_dict["complexity"],
-                    target_req_dict["scale"],
-                    target_req_dict["uncertainty"],
-                    target_req_dict["autonomy"],
-                    target_req_dict["evidence_strength"]
-                ]
+                    ai_status = review_result.get("status")
+                    st.write(f"AI 审查结论: **{ai_status}**")
+                    st.write(f"AI 审查意见: {review_result.get('reason', '未提供')}")
+                    if ai_status != "verified" and review_result.get("missing_signals"):
+                        st.write(f"缺失信号: {review_result.get('missing_signals')}")
 
-                # 3. 绘制雷达图
-                categories = ['复杂度 (Complexity)', '规模 (Scale)', '不确定性 (Uncertainty)', '自主性 (Autonomy)', '证据强度 (Evidence)']
-                
-                # 首尾相连，形成闭合多边形
-                categories_closed = categories + [categories[0]]
-                current_closed = current_scores + [current_scores[0]]
-                target_closed = target_scores + [target_scores[0]]
+                    # 经验矢量统一使用 0—5 分；非法数值直接拦截，不参与解锁。
+                    current_vector = engine.validate_experience_vector(
+                        review_result.get("experience_vector", {})
+                    )
+                    target_req_dict = engine.validate_experience_vector(
+                        engine.get_node_requirements(node_id)
+                    )
+                    dimensions = engine.VECTOR_DIMENSIONS
+                    current_scores = [current_vector[dimension] for dimension in dimensions]
+                    target_scores = [target_req_dict[dimension] for dimension in dimensions]
 
-                fig = go.Figure()
+                    categories = [
+                        "复杂度 (Complexity)",
+                        "规模 (Scale)",
+                        "不确定性 (Uncertainty)",
+                        "自主性 (Autonomy)",
+                        "证据强度 (Evidence)",
+                    ]
+                    categories_closed = categories + [categories[0]]
+                    current_closed = current_scores + [current_scores[0]]
+                    target_closed = target_scores + [target_scores[0]]
 
-                # 添加 AI 给出的现状多边形
-                fig.add_trace(go.Scatterpolar(
-                    r=current_closed,
-                    theta=categories_closed,
-                    fill='toself',
-                    name='当前经验矢量 (AI 评估)',
-                    fillcolor='rgba(31, 119, 180, 0.3)', # 淡蓝色填充
-                    line=dict(color='rgb(31, 119, 180)')
-                ))
+                    fig = go.Figure()
+                    fig.add_trace(go.Scatterpolar(
+                        r=current_closed,
+                        theta=categories_closed,
+                        fill="toself",
+                        name="当前经验矢量（AI 评估，0—5 分）",
+                        fillcolor="rgba(31, 119, 180, 0.3)",
+                        line=dict(color="rgb(31, 119, 180)"),
+                    ))
+                    fig.add_trace(go.Scatterpolar(
+                        r=target_closed,
+                        theta=categories_closed,
+                        fill="toself",
+                        name=f"目标要求 ({node_id})",
+                        fillcolor="rgba(255, 127, 14, 0.1)",
+                        line=dict(color="rgb(255, 127, 14)", dash="dash"),
+                    ))
+                    fig.update_layout(
+                        polar=dict(
+                            radialaxis=dict(
+                                visible=True,
+                                range=[
+                                    engine.VECTOR_MIN_SCORE,
+                                    engine.VECTOR_MAX_SCORE,
+                                ],
+                            )
+                        ),
+                        showlegend=True,
+                        margin=dict(l=40, r=40, t=40, b=40),
+                        height=400,
+                    )
+                    st.plotly_chart(fig, width="stretch")
 
-                # 添加目标多边形
-                fig.add_trace(go.Scatterpolar(
-                    r=target_closed,
-                    theta=categories_closed,
-                    fill='toself',
-                    name=f'目标要求 ({node_id})',
-                    fillcolor='rgba(255, 127, 14, 0.1)', # 淡橙色填充
-                    line=dict(color='rgb(255, 127, 14)', dash='dash') # 橙色虚线
-                ))
+                    gap_messages = []
+                    overflow_messages = []
+                    for category, target, current in zip(
+                        categories, target_scores, current_scores
+                    ):
+                        difference = target - current
+                        name = category.split(" ")[0]
+                        if difference > 0:
+                            gap_messages.append(f"{name}: 缺 {difference:.2f}")
+                        elif difference < 0:
+                            overflow_messages.append(f"{name}: 溢出 {-difference:.2f}")
 
-                # 配置雷达图样式
-                fig.update_layout(
-                    polar=dict(
-                        radialaxis=dict(
-                            visible=True,
-                            range=[0, 5] # 根据你的设计，满分设为 5
+                    if gap_messages:
+                        st.warning("能力缺口：" + " | ".join(gap_messages))
+                    if overflow_messages:
+                        st.info("超出目标：" + " | ".join(overflow_messages))
+                    if not gap_messages and not overflow_messages:
+                        st.success("各维度符合目标要求。")
+
+                    review_completed = True
+                    review_status.update(
+                        label="AI 审查与经验矢量校验完成",
+                        state="complete",
+                        expanded=False,
+                    )
+                except Exception as exc:
+                    st.error(f"审查或经验矢量校验失败，未解锁节点：{exc}")
+                    review_status.update(
+                        label="审查失败",
+                        state="error",
+                        expanded=True,
+                    )
+
+            if review_completed:
+                with st.status("正在通过本体规则引擎 (Ontology Gate)...", expanded=True) as gate_status:
+                    prerequisite_warnings = engine.check_prerequisite_warning(node_id)
+                    if prerequisite_warnings:
+                        for warning in prerequisite_warnings:
+                            st.warning(warning)
+                    else:
+                        st.write("前置预警：无；证据迁移边不参与前置判断。")
+
+                    can_activate, parallel_message = engine.check_parallel_limit(
+                        st.session_state.active_nodes,
+                        node_id,
+                    )
+                    st.write(f"并行限制检查：{parallel_message}")
+
+                    evidence_ok, evidence_message = engine.check_evidence_gate(
+                        node_id,
+                        ai_status,
+                    )
+                    st.write(evidence_message)
+
+                    vector_ok = False
+                    vector_detail = "证据门禁未通过，未执行经验矢量门禁。"
+                    if evidence_ok:
+                        vector_ok, vector_detail = engine.can_unlock_by_vector(
+                            node_id,
+                            current_vector,
+                            ai_status,
                         )
-                    ),
-                    showlegend=True,
-                    margin=dict(l=40, r=40, t=40, b=40),
-                    height=400
-                )
-                
-                # 在 Streamlit 中渲染图表
-                st.plotly_chart(fig, use_container_width=True)
-                
-                # 计算并展示缺口与溢出 (对齐 Methodogy §2.2)
-                raw_gaps = [t - c for t, c in zip(target_scores, current_scores)]
-                display_str = []
-                has_gap = False
-                has_overflow = False
-                
-                for cat, g in zip(categories, raw_gaps):
-                    name = cat.split(' ')[0]
-                    if g > 0:
-                        display_str.append(f"{name}: 缺 {g:.2f}")
-                        has_gap = True
-                    elif g < 0:
-                        display_str.append(f"{name}: 溢出 {-g:.2f}")
-                        has_overflow = True
-                
-                if has_gap:
-                    st.warning(f"⚠️ **能力未达标**: " + " | ".join(display_str))
-                elif has_overflow:
-                    st.success(f"🌟 **能力溢出 (配额外)**: " + " | ".join(display_str))
-                else:
-                    st.success("✅ **完美匹配**: 各维度符合目标要求。")
 
-                status.update(label="AI 审查完成", state="complete", expanded=False)
-            
-            with st.status("正在通过本体规则引擎 (Ontology Gate)...", expanded=True) as status:
-                active_nodes = ["S2"]
-                can_activate, msg = engine.check_parallel_limit(active_nodes, node_id)
-                st.write(f"并行限制检查: {msg}")
-                
-                required_status = engine.rules.get("evidence_gate", {}).get("required_status_for_unlock", "verified")
-                
-                if ai_status != required_status:
-                    st.error(f"⛔ 证据门禁拒绝：解锁 {node_id} 需要 {required_status} 证据，但 AI 审查结果为 {ai_status}。")
-                    status.update(label="规则门禁拦截", state="error", expanded=False)
-                else:
-                    st.success(f"✅ 证据门禁通过，节点 {node_id} 成功解锁！")
-                    status.update(label="通关成功", state="complete", expanded=False)
-                    st.balloons()
+                    if not can_activate:
+                        st.error(f"激活被拒绝：{parallel_message}")
+                        gate_status.update(
+                            label="并行限制拦截",
+                            state="error",
+                            expanded=False,
+                        )
+                    elif not evidence_ok:
+                        st.error(evidence_message)
+                        gate_status.update(
+                            label="证据门禁拦截",
+                            state="error",
+                            expanded=False,
+                        )
+                    elif not vector_ok:
+                        st.error(f"经验矢量门禁拒绝：{vector_detail}")
+                        gate_status.update(
+                            label="经验矢量门禁拦截",
+                            state="error",
+                            expanded=False,
+                        )
+                    else:
+                        # 只有所有门禁通过后才写入真实会话状态。
+                        st.session_state.active_nodes.append(node_id)
+                        st.success(
+                            f"节点 {node_id} 已解锁；当前激活节点："
+                            + ", ".join(st.session_state.active_nodes)
+                        )
+                        gate_status.update(
+                            label="通关成功",
+                            state="complete",
+                            expanded=False,
+                        )
+                        st.balloons()

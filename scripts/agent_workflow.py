@@ -34,6 +34,7 @@ class SREMetricsAggregator:
             "tool": {"calls": 0, "successes": 0, "failures": 0},
         }
         self.degradations = 0
+        self.runs = 0
         self.taxonomy = []
         self.total_tokens = 0
         self.latency_ms = 0.0
@@ -50,7 +51,8 @@ class SREMetricsAggregator:
         total_primary = self.metrics["primary"]["calls"]
         return {
             "component_level_metrics": self.metrics,
-            "degradation_rate": self.degradations / max(1, total_primary),
+            "runs": self.runs,
+            "degradation_rate": round(self.degradations / max(1, self.runs), 3),
             "primary_failure_rate": round(
                 self.metrics["primary"]["failures"] / max(1, total_primary), 3
             ),
@@ -62,7 +64,7 @@ class SREMetricsAggregator:
 
 class ProductionAgentWorkflow:
     def __init__(self, harness=None, retry_delay=0.1):
-        self.harness = harness or AIHarness()
+        self.harness = harness if harness is not None else AIHarness()
         self.retry_delay = retry_delay
         self.registry = ToolRegistry()
         self.metrics = SREMetricsAggregator()
@@ -103,6 +105,7 @@ class ProductionAgentWorkflow:
             raise ValueError("max_attempts must be >= 1")
 
         started_at = time.time()
+        self.metrics.runs += 1
         trace = []
 
         self.metrics.metrics["tool"]["calls"] += 1

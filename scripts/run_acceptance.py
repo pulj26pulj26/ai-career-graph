@@ -16,9 +16,12 @@ ACCEPTANCE_SET = [
         "node": "A1",
         "artifacts": [
             "scripts/agent_workflow.py",
+            "scripts/audit_scenarios.py",
+            "scripts/run_a1_audit.py",
             "tests/test_agent_workflow.py",
             "docs/a1-orchestration-design.md",
             "docs/a1-tool-registry.md",
+            "docs/evidence/inputs/controlled_summary_input.txt",
             "docs/evidence/a1_trace_log.txt",
             "docs/evidence/git_history.txt",
         ],
@@ -27,10 +30,12 @@ ACCEPTANCE_SET = [
         "node": "A2",
         "artifacts": [
             "scripts/agent_workflow.py",
+            "scripts/audit_scenarios.py",
             "scripts/run_a2_audit.py",
             "docs/a2-evaluation-report.md",
             "docs/a2-reliability-matrix.md",
-            "docs/evidence/a2_production_audit.json",
+            "docs/evidence/inputs/controlled_summary_input.txt",
+            "docs/evidence/a2_fault_injection_audit.json",
         ],
     },
     {

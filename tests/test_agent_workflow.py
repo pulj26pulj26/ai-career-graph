@@ -109,3 +109,19 @@ def test_semantic_loss_aborts_without_fallback(tmp_path):
     result = agent.run(str(source), token_limit=1)
     assert result["status"] == "abort"
     assert harness.fallback_calls == 0
+
+
+def test_degradation_rate_uses_requests_not_primary_attempts(tmp_path):
+    source = tmp_path / "input.txt"
+    source.write_text("hello", encoding="utf-8")
+    agent, _ = make_agent(
+        [ServerError("500"), ServerError("500")],
+        fallback_result=("fallback ok", 9),
+    )
+
+    result = agent.run(str(source), max_attempts=2)
+
+    assert result["status"] == "degraded_success"
+    assert result["metrics"]["runs"] == 1
+    assert result["metrics"]["component_level_metrics"]["primary"]["calls"] == 2
+    assert result["metrics"]["degradation_rate"] == 1.0

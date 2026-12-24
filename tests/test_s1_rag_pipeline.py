@@ -2,8 +2,10 @@
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 
 import pytest
@@ -271,3 +273,23 @@ def test_provider_client_separates_deepseek_and_siliconflow(monkeypatch):
 def test_dataset_is_versioned_outside_ignored_data_directory():
     assert pipeline_module.DATASET_PATH.parts[0] == "evaluation"
     assert (PROJECT_ROOT / pipeline_module.DATASET_PATH).is_file()
+
+
+def test_module_import_from_stdin_uses_explicit_dotenv_path():
+    environment = dict(os.environ)
+    environment["PYTHONPATH"] = os.pathsep.join([
+        str(PROJECT_ROOT / "scripts"),
+        environment.get("PYTHONPATH", ""),
+    ])
+    process = subprocess.run(
+        [sys.executable, "-"],
+        input="import s1_rag_pipeline\nprint('import-ok')\n",
+        text=True,
+        capture_output=True,
+        cwd=PROJECT_ROOT,
+        env=environment,
+        check=False,
+    )
+
+    assert process.returncode == 0, process.stderr
+    assert "import-ok" in process.stdout

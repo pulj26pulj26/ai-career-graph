@@ -21,9 +21,8 @@ from rag_evaluator import (
     retrieval_metrics,
 )
 
-load_dotenv()
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+load_dotenv(dotenv_path=PROJECT_ROOT / ".env")
 DATASET_PATH = Path("evaluation/s1_eval_dataset.json")
 
 

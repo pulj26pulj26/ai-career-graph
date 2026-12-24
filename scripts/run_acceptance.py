@@ -42,7 +42,9 @@ ACCEPTANCE_SET = [
         "node": "A3",
         "artifacts": [
             "scripts/multi_agent_protocol.py",
+            "scripts/run_a3_audit.py",
             "tests/test_a3_collaboration.py",
+            "tests/test_a3_conflict.py",
             "docs/a3-multi-agent-protocol.md",
             "docs/evidence/a3_collab_log.txt",
             "docs/evidence/a3_collab_fail_log.txt",

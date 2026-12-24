@@ -1,52 +1,12 @@
-commit d582dd2ff0c3f56009fc408abb8213820d360150
-Author: pulj26pulj26 <pulj26@qq.com>
-Date:   Mon Nov 30 16:39:23 2026 +0800
-
-    fix(test): read git history from file and add env metadata to trace log
-
- docs/evidence/git_history.txt | 50 ++++++++++++++++++++++++++++++++++++++++++++++++++
- scripts/agent_workflow.py     | 14 +++++++++++++-
- scripts/pipeline_test.py      |  7 ++-----
- 3 files changed, 65 insertions(+), 6 deletions(-)
-
-commit 72bcb52388ad620c44f76737248549b823634ce9
-Author: pulj26pulj26 <pulj26@qq.com>
-Date:   Mon Nov 30 16:34:25 2026 +0800
-
-    fix(harness): raise exception on max retries to make agent fallback reachable
-
- docs/evidence/a1_trace_log.txt | 4 ++--
- scripts/pipeline_test.py       | 6 ++++++
- 2 files changed, 8 insertions(+), 2 deletions(-)
-
-commit c12056af063483a98357e2a0771175206718ec67
-Author: pulj26pulj26 <pulj26@qq.com>
-Date:   Mon Nov 30 16:31:52 2026 +0800
-
-    fix(harness): raise exception on max retries to make agent fallback reachable
-
- docs/a1-architecture-note.md   |  9 ++++++---
- docs/evidence/a1_trace_log.txt | 10 +++++++++-
- scripts/agent_workflow.py      |  4 ++--
- scripts/harness.py             |  6 ++++--
- scripts/pipeline_test.py       | 14 ++++++--------
- 5 files changed, 27 insertions(+), 16 deletions(-)
-
-commit cd272a207d4e926f898e59725e627de6c8bbb303
-Author: pulj26pulj26 <pulj26@qq.com>
-Date:   Mon Nov 30 16:23:45 2026 +0800
-
-    arch(A1): decision to use sequential over routing (no branching needed) and parallel (strict data dependency barrier exists)
-
- docs/a1-architecture-note.md | 1 +
- 1 file changed, 1 insertion(+)
-
-commit 66c2b318de33e01d3512fc333a378c15171730a7
-Author: pulj26pulj26 <pulj26@qq.com>
-Date:   Mon Nov 30 16:23:45 2026 +0800
-
-    docs(A1): update architecture note and pipeline test structure
-
- docs/a1-architecture-note.md | 20 ++++++--------------
- scripts/pipeline_test.py     | 26 +++++++++++++++++++++-----
- 2 files changed, 27 insertions(+), 19 deletions(-)
+666f425	2026-12-24	fix(A1/A2): add reproducible controlled evidence audits
+ce7acdd	2026-12-24	fix(evidence): validate review contract and acceptance inputs
+b874cb4	2026-12-24	fix(graph): align rule gates and console activation state
+2b55565	2026-12-24	fix(A1/A2): isolate retry control and verify fallback paths
+d03c220	2026-12-09	chore: execute methodology v0.1 acceptance review. Real audit reveals early nodes (A1/A2/S1) lack structured logs, proving system objectivity.
+bc765cd	2026-12-09	fix(A1): 修复 query_db 工具调用逻辑，对齐代码与架构文档
+d91813d	2026-12-09	fix(A1): 实现 _fallback 方法返回真实安全文本 —— 选择安全模式(Safe Mode) 而非抛出异常，是为了保证上游业务流的连贯性。
+0825644	2026-12-09	docs: standardize ADR file naming sequence and resolve missing ADR-006
+a7341ba	2026-12-07	feat(S3): 完成基于 S2 真实数据支撑的 ROI 决策备忘录，指导生产环境采用短 Prompt 降本增效。
+53b38ab	2026-12-07	chore: remove jupyter checkpoints and update gitignore
+68f3e32	2026-12-07	feat(S2): 通关 S2 节点 - 完成真实 A/B 实验与统计学检验，补全 SRE 指标
+d8f78fd	2026-12-07	feat(S2): 实现随机化交叉设计与 Monte Carlo 采样的 A/B 测试

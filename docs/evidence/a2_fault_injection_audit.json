@@ -1,0 +1,347 @@
+{
+  "schema_version": "a2-controlled-reliability-v1",
+  "generated_at_utc": "2026-12-24T12:23:42.194567+00:00",
+  "source_commit": "666f425da72ed18c211349b655024730c305e9e4",
+  "source_sha256": {
+    "scripts/agent_workflow.py": "7a06d984650dcc2624d1ee84e58fcfb1e5456ce2b53358d37e9c5a78166e7cc8",
+    "scripts/audit_scenarios.py": "b00ae0b66a1e47503dfb9ffeb3e7ea947584468cfa9ac979995077ca90eb5712",
+    "scripts/run_a2_audit.py": "365086cf312f9f0cf1397a1e93ec149257d2006bf656a2c71ebab53816793380"
+  },
+  "evidence_scope": "offline_controlled_fault_injection",
+  "model_quality_evaluated": false,
+  "production_availability_evaluated": false,
+  "token_accounting": "scripted_test_values_not_api_usage",
+  "experiment_design": "六个单因子受控场景；每次运行使用独立的指标聚合器。",
+  "scenario_order": [
+    "primary_success",
+    "retry_then_success",
+    "fallback_success",
+    "strict_token_budget",
+    "tool_unavailable",
+    "all_models_failed"
+  ],
+  "expected_statuses": {
+    "primary_success": "success",
+    "retry_then_success": "success",
+    "fallback_success": "degraded_success",
+    "strict_token_budget": "abort",
+    "tool_unavailable": "safe_mode",
+    "all_models_failed": "error"
+  },
+  "status_counts": {
+    "abort": 1,
+    "degraded_success": 1,
+    "error": 1,
+    "safe_mode": 1,
+    "success": 2
+  },
+  "all_assertions_passed": true,
+  "behavior_comparisons": {
+    "token_constraint": {
+      "baseline": "primary_success",
+      "constrained": "strict_token_budget",
+      "baseline_status": "success",
+      "constrained_status": "abort",
+      "expected_behavior_change": "success -> abort，且不调用备用模型"
+    },
+    "tool_constraint": {
+      "baseline": "primary_success",
+      "constrained": "tool_unavailable",
+      "baseline_status": "success",
+      "constrained_status": "safe_mode",
+      "expected_behavior_change": "success -> safe_mode，且不调用主模型"
+    },
+    "primary_server_failures": {
+      "baseline": "primary_success",
+      "constrained": "fallback_success",
+      "baseline_status": "success",
+      "constrained_status": "degraded_success",
+      "expected_behavior_change": "主模型两次失败后，备用模型成功接管"
+    }
+  },
+  "scenarios": {
+    "primary_success": {
+      "status": "success",
+      "trace": [
+        "[SUCCESS] 工具读取: /root/autodl-tmp/ai-career-graph/docs/evidence/inputs/controlled_summary_input.txt",
+        "[SUCCESS] 主模型调用成功 (Tokens: 12)"
+      ],
+      "metrics": {
+        "component_level_metrics": {
+          "primary": {
+            "calls": 1,
+            "successes": 1,
+            "failures": 0,
+            "retries": 0
+          },
+          "fallback": {
+            "calls": 0,
+            "successes": 0,
+            "failures": 0
+          },
+          "tool": {
+            "calls": 1,
+            "successes": 1,
+            "failures": 0
+          }
+        },
+        "runs": 1,
+        "degradation_rate": 0.0,
+        "primary_failure_rate": 0.0,
+        "total_tokens": 12,
+        "latency_ms": 0.17,
+        "failure_taxonomy": []
+      },
+      "result": "controlled primary summary",
+      "controlled_harness_calls": {
+        "primary": 1,
+        "fallback": 0
+      }
+    },
+    "retry_then_success": {
+      "status": "success",
+      "trace": [
+        "[SUCCESS] 工具读取: /root/autodl-tmp/ai-career-graph/docs/evidence/inputs/controlled_summary_input.txt",
+        "[WARN] 主模型调用失败: controlled 429",
+        "[SUCCESS] 主模型调用成功 (Tokens: 14)"
+      ],
+      "metrics": {
+        "component_level_metrics": {
+          "primary": {
+            "calls": 2,
+            "successes": 1,
+            "failures": 1,
+            "retries": 1
+          },
+          "fallback": {
+            "calls": 0,
+            "successes": 0,
+            "failures": 0
+          },
+          "tool": {
+            "calls": 1,
+            "successes": 1,
+            "failures": 0
+          }
+        },
+        "runs": 1,
+        "degradation_rate": 0.0,
+        "primary_failure_rate": 0.5,
+        "total_tokens": 14,
+        "latency_ms": 0.21,
+        "failure_taxonomy": [
+          {
+            "error_type": "RateLimitError",
+            "expected": "success",
+            "actual": "controlled 429",
+            "replay_input": "请总结以下内容:\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\n"
+          }
+        ]
+      },
+      "result": "controlled primary summary after retry",
+      "controlled_harness_calls": {
+        "primary": 2,
+        "fallback": 0
+      }
+    },
+    "fallback_success": {
+      "status": "degraded_success",
+      "trace": [
+        "[SUCCESS] 工具读取: /root/autodl-tmp/ai-career-graph/docs/evidence/inputs/controlled_summary_input.txt",
+        "[WARN] 主模型调用失败: controlled 500",
+        "[WARN] 主模型调用失败: controlled 500",
+        "[DEGRADED] 降级至 Claude 成功"
+      ],
+      "metrics": {
+        "component_level_metrics": {
+          "primary": {
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "retries": 1
+          },
+          "fallback": {
+            "calls": 1,
+            "successes": 1,
+            "failures": 0
+          },
+          "tool": {
+            "calls": 1,
+            "successes": 1,
+            "failures": 0
+          }
+        },
+        "runs": 1,
+        "degradation_rate": 1.0,
+        "primary_failure_rate": 1.0,
+        "total_tokens": 20,
+        "latency_ms": 0.19,
+        "failure_taxonomy": [
+          {
+            "error_type": "ServerError",
+            "expected": "success",
+            "actual": "controlled 500",
+            "replay_input": "请总结以下内容:\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\n"
+          },
+          {
+            "error_type": "ServerError",
+            "expected": "success",
+            "actual": "controlled 500",
+            "replay_input": "请总结以下内容:\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\n"
+          }
+        ]
+      },
+      "result": "controlled fallback summary",
+      "controlled_harness_calls": {
+        "primary": 2,
+        "fallback": 1
+      }
+    },
+    "strict_token_budget": {
+      "status": "abort",
+      "trace": [
+        "[SUCCESS] 工具读取: /root/autodl-tmp/ai-career-graph/docs/evidence/inputs/controlled_summary_input.txt",
+        "[ABORT] Token 截断: Controlled token limit: 78 > 1"
+      ],
+      "metrics": {
+        "component_level_metrics": {
+          "primary": {
+            "calls": 1,
+            "successes": 0,
+            "failures": 1,
+            "retries": 0
+          },
+          "fallback": {
+            "calls": 0,
+            "successes": 0,
+            "failures": 0
+          },
+          "tool": {
+            "calls": 1,
+            "successes": 1,
+            "failures": 0
+          }
+        },
+        "runs": 1,
+        "degradation_rate": 0.0,
+        "primary_failure_rate": 1.0,
+        "total_tokens": 0,
+        "latency_ms": 0.09,
+        "failure_taxonomy": [
+          {
+            "error_type": "SemanticLossError",
+            "expected": "success",
+            "actual": "Controlled token limit: 78 > 1",
+            "replay_input": "请总结以下内容:\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\n"
+          }
+        ]
+      },
+      "controlled_harness_calls": {
+        "primary": 1,
+        "fallback": 0
+      }
+    },
+    "tool_unavailable": {
+      "status": "safe_mode",
+      "trace": [
+        "[FAILED] 工具读取失败: File /root/autodl-tmp/ai-career-graph/docs/evidence/inputs/__controlled_missing_file__.txt not found"
+      ],
+      "metrics": {
+        "component_level_metrics": {
+          "primary": {
+            "calls": 0,
+            "successes": 0,
+            "failures": 0,
+            "retries": 0
+          },
+          "fallback": {
+            "calls": 0,
+            "successes": 0,
+            "failures": 0
+          },
+          "tool": {
+            "calls": 1,
+            "successes": 0,
+            "failures": 1
+          }
+        },
+        "runs": 1,
+        "degradation_rate": 0.0,
+        "primary_failure_rate": 0.0,
+        "total_tokens": 0,
+        "latency_ms": 0.03,
+        "failure_taxonomy": [
+          {
+            "error_type": "ToolUnavailable",
+            "expected": "success",
+            "actual": "File /root/autodl-tmp/ai-career-graph/docs/evidence/inputs/__controlled_missing_file__.txt not found",
+            "replay_input": "/root/autodl-tmp/ai-career-graph/docs/evidence/inputs/__controlled_missing_file__.txt"
+          }
+        ]
+      },
+      "result": "[Safe Mode] 工具不可用，已转人工核查：File /root/autodl-tmp/ai-career-graph/docs/evidence/inputs/__controlled_missing_file__.txt not found",
+      "controlled_harness_calls": {
+        "primary": 0,
+        "fallback": 0
+      }
+    },
+    "all_models_failed": {
+      "status": "error",
+      "trace": [
+        "[SUCCESS] 工具读取: /root/autodl-tmp/ai-career-graph/docs/evidence/inputs/controlled_summary_input.txt",
+        "[WARN] 主模型调用失败: controlled primary 500",
+        "[WARN] 主模型调用失败: controlled primary 500",
+        "[FATAL] 所有模型均失败: controlled fallback 500"
+      ],
+      "metrics": {
+        "component_level_metrics": {
+          "primary": {
+            "calls": 2,
+            "successes": 0,
+            "failures": 2,
+            "retries": 1
+          },
+          "fallback": {
+            "calls": 1,
+            "successes": 0,
+            "failures": 1
+          },
+          "tool": {
+            "calls": 1,
+            "successes": 1,
+            "failures": 0
+          }
+        },
+        "runs": 1,
+        "degradation_rate": 1.0,
+        "primary_failure_rate": 1.0,
+        "total_tokens": 0,
+        "latency_ms": 0.14,
+        "failure_taxonomy": [
+          {
+            "error_type": "ServerError",
+            "expected": "success",
+            "actual": "controlled primary 500",
+            "replay_input": "请总结以下内容:\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\n"
+          },
+          {
+            "error_type": "ServerError",
+            "expected": "success",
+            "actual": "controlled primary 500",
+            "replay_input": "请总结以下内容:\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\n"
+          },
+          {
+            "error_type": "AllModelsFailed",
+            "expected": "degraded_success",
+            "actual": "controlled fallback 500",
+            "replay_input": "请总结以下内容:\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\nAI Career Graph 受控可靠性审计输入。\n该文本只用于验证工具读取、Token 预算、重试和降级行为，不用于评价模型的语义质量或生产性能。\n"
+          }
+        ]
+      },
+      "controlled_harness_calls": {
+        "primary": 2,
+        "fallback": 1
+      }
+    }
+  }
+}

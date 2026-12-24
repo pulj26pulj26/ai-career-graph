@@ -78,6 +78,8 @@ python scripts/s1_rag_pipeline.py --validate-data
 
 这些命令使用测试替身或本地数据，不需要模型 Key，不访问外部模型服务。依赖以 `requirements.txt` 为准；当前收尾不随意改变已经通过回归的版本。
 
+`pytest.ini` 将默认收集范围限制为 `tests/`，并排除 `docs/review-quarantine/`。隔离区保存的是仅供审计的历史材料，其中旧测试可能写入原证据路径，绝不能被全量回归执行。复核时可先运行 `python -m pytest --collect-only -q`，确认收集输出不包含隔离区路径。
+
 六节点 `scripts/run_acceptance.py` 的真实执行不属于离线复核：它会调用 DeepSeek，并覆盖写入 `docs/acceptance/report.json`。在代码、文档和证据清单最终确认前，不执行该命令，也不把 EVIDENCE_READY 自行升级为 VERIFIED。
 
 ## 5. 当前真实结果

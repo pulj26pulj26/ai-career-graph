@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = PROJECT_ROOT / "docs/review-quarantine/manifest.json"
@@ -93,3 +95,20 @@ def test_acceptance_configuration_forbids_quarantine_and_old_evidence_mounts():
     assert "experiments/run_s2_jd_experiment.py" in source
     assert "docs/evidence/s2_experiment_raw.json" in source
     assert '"tests/test_s2_jd_analysis.py"' not in source
+
+
+def test_pytest_does_not_collect_executable_files_from_review_quarantine():
+    """Archived tests must never run against current evidence paths."""
+    process = subprocess.run(
+        [sys.executable, "-m", "pytest", "--collect-only", "-q"],
+        cwd=PROJECT_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+        timeout=120,
+    )
+
+    assert process.returncode == 0, process.stderr
+    combined_output = process.stdout + process.stderr
+    assert "docs/review-quarantine" not in combined_output
+    assert "docs/review-quarantine/a3/test_a3_conflict.py::test_conflict" not in combined_output

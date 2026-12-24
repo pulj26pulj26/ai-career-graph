@@ -48,4 +48,5 @@
 - A1／A2／A3 已有离线受控证据，S1 已有小样本真实评估，S2 已有完整真实配对实验，S3 已按新证据重写决策备忘录。
 - “证据已重建”不等于“六节点已通过”。旧 `docs/acceptance/report.json` 已隔离，不能作为当前结果。
 - 06 收尾已覆盖 Harness、命令行返回值、依赖声明和 README／PROJECT_CONTEXT／PROOF_OF_WORK 一致性；这些修改仍须先完成离线回归与 Git 提交。
+- 06B 增加 pytest 收集边界：隔离区旧测试只作为审计副本保存，不得被执行。全量回归前后应比较 `docs/evidence/` 哈希，防止测试改写正式证据。
 - 真实六节点 `run_acceptance.py` 尚未在本阶段执行。只有明确授权后才能运行；该操作会调用 DeepSeek 并覆盖 `docs/acceptance/report.json`，结果必须原样保存，再据此更新节点状态。

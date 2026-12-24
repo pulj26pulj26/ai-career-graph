@@ -1,3 +1,7 @@
+c353648	2026-12-24	fix(S1): load dotenv from explicit project path
+0024a25	2026-12-24	fix(S1): version evaluation data and declare actual providers
+2480b73	2026-12-24	fix(S1): replace synthetic scores with reproducible RAG evaluation
+e26fb77	2026-12-24	test(A1/A2): regenerate controlled reliability evidence
 666f425	2026-12-24	fix(A1/A2): add reproducible controlled evidence audits
 ce7acdd	2026-12-24	fix(evidence): validate review contract and acceptance inputs
 b874cb4	2026-12-24	fix(graph): align rule gates and console activation state
@@ -6,7 +10,3 @@ d03c220	2026-12-09	chore: execute methodology v0.1 acceptance review. Real audit
 bc765cd	2026-12-09	fix(A1): 修复 query_db 工具调用逻辑，对齐代码与架构文档
 d91813d	2026-12-09	fix(A1): 实现 _fallback 方法返回真实安全文本 —— 选择安全模式(Safe Mode) 而非抛出异常，是为了保证上游业务流的连贯性。
 0825644	2026-12-09	docs: standardize ADR file naming sequence and resolve missing ADR-006
-a7341ba	2026-12-07	feat(S3): 完成基于 S2 真实数据支撑的 ROI 决策备忘录，指导生产环境采用短 Prompt 降本增效。
-53b38ab	2026-12-07	chore: remove jupyter checkpoints and update gitignore
-68f3e32	2026-12-07	feat(S2): 通关 S2 节点 - 完成真实 A/B 实验与统计学检验，补全 SRE 指标
-d8f78fd	2026-12-07	feat(S2): 实现随机化交叉设计与 Monte Carlo 采样的 A/B 测试

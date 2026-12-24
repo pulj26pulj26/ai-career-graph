@@ -1,0 +1,765 @@
+{
+  "schema_version": "s1-real-rag-evaluation-v1",
+  "generated_at_utc": "2026-12-24T13:16:27.402144+00:00",
+  "source_commit": "c3536488e746be39a024dad0eee7a537a72d0e8f",
+  "dataset_sha256": "182d3c9b9209e75d638d3d1e0fedcea76cddf2cf0c37351b27254c5cd076d36c",
+  "dataset_path": "evaluation/s1_eval_dataset.json",
+  "document_count": 6,
+  "query_count": 6,
+  "llm_model": "deepseek-chat",
+  "embedding_model": "BAAI/bge-m3",
+  "llm_provider": "deepseek_api",
+  "embedding_provider": "siliconflow_api",
+  "usage_source": "deepseek_and_siliconflow_openai_response_usage",
+  "configuration": {
+    "top_k": 3,
+    "hybrid_weights": {
+      "semantic": 0.7,
+      "keyword": 0.3
+    },
+    "generation_mode": "hybrid",
+    "temperature": 0
+  },
+  "retrieval": {
+    "metrics": {
+      "pure_vector": {
+        "k": 3,
+        "sample_count": 6,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.8888888888888888,
+        "details": [
+          {
+            "id": "Q01",
+            "hit": true,
+            "first_relevant_rank": 1,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "id": "Q02",
+            "hit": true,
+            "first_relevant_rank": 3,
+            "reciprocal_rank": 0.3333333333333333
+          },
+          {
+            "id": "Q03",
+            "hit": true,
+            "first_relevant_rank": 1,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "id": "Q04",
+            "hit": true,
+            "first_relevant_rank": 1,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "id": "Q05",
+            "hit": true,
+            "first_relevant_rank": 1,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "id": "Q06",
+            "hit": true,
+            "first_relevant_rank": 1,
+            "reciprocal_rank": 1.0
+          }
+        ]
+      },
+      "hybrid": {
+        "k": 3,
+        "sample_count": 6,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 0.8888888888888888,
+        "details": [
+          {
+            "id": "Q01",
+            "hit": true,
+            "first_relevant_rank": 1,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "id": "Q02",
+            "hit": true,
+            "first_relevant_rank": 3,
+            "reciprocal_rank": 0.3333333333333333
+          },
+          {
+            "id": "Q03",
+            "hit": true,
+            "first_relevant_rank": 1,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "id": "Q04",
+            "hit": true,
+            "first_relevant_rank": 1,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "id": "Q05",
+            "hit": true,
+            "first_relevant_rank": 1,
+            "reciprocal_rank": 1.0
+          },
+          {
+            "id": "Q06",
+            "hit": true,
+            "first_relevant_rank": 1,
+            "reciprocal_rank": 1.0
+          }
+        ]
+      }
+    },
+    "records": {
+      "pure_vector": [
+        {
+          "id": "Q01",
+          "query": "M1 迁移边携带什么工件，并在 A2 的哪个环节被消费？",
+          "relevant_docs": [
+            "graph/edges.yaml"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "graph/edges.yaml",
+              "score": 0.7622018919571784,
+              "semantic_score": 0.7622018919571784,
+              "keyword_score": 1.0
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.7218569043406176,
+              "semantic_score": 0.7218569043406176,
+              "keyword_score": 0.5
+            },
+            {
+              "doc_id": "docs/a2-reliability-matrix.md",
+              "score": 0.721077846317431,
+              "semantic_score": 0.721077846317431,
+              "keyword_score": 0.5
+            }
+          ]
+        },
+        {
+          "id": "Q02",
+          "query": "A2 节点声明的 strong 前置节点是哪一个？",
+          "relevant_docs": [
+            "graph/nodes.yaml"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "graph/edges.yaml",
+              "score": 0.7706841442504178,
+              "semantic_score": 0.7706841442504178,
+              "keyword_score": 1.0
+            },
+            {
+              "doc_id": "docs/a2-reliability-matrix.md",
+              "score": 0.7694078690239887,
+              "semantic_score": 0.7694078690239887,
+              "keyword_score": 1.0
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.7612807370372685,
+              "semantic_score": 0.7612807370372685,
+              "keyword_score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "Q03",
+          "query": "图谱最多允许同时激活几个节点？",
+          "relevant_docs": [
+            "graph/rules.yaml"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "graph/rules.yaml",
+              "score": 0.8494892631894914,
+              "semantic_score": 0.8494892631894914,
+              "keyword_score": 0.09333333333333332
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.7482093737850818,
+              "semantic_score": 0.7482093737850818,
+              "keyword_score": 0.0027063599458728013
+            },
+            {
+              "doc_id": "docs/a2-reliability-matrix.md",
+              "score": 0.7453112935757813,
+              "semantic_score": 0.7453112935757813,
+              "keyword_score": 0.011560693641618497
+            }
+          ]
+        },
+        {
+          "id": "Q04",
+          "query": "strong 前置依赖采用什么策略，是否直接阻断？",
+          "relevant_docs": [
+            "graph/rules.yaml"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "graph/rules.yaml",
+              "score": 0.772028376019114,
+              "semantic_score": 0.772028376019114,
+              "keyword_score": 0.13071895424836602
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.7600805497175982,
+              "semantic_score": 0.7600805497175982,
+              "keyword_score": 0.013477088948787061
+            },
+            {
+              "doc_id": "docs/a1-orchestration-design.md",
+              "score": 0.7594566413604433,
+              "semantic_score": 0.7594566413604433,
+              "keyword_score": 0.00975609756097561
+            }
+          ]
+        },
+        {
+          "id": "Q05",
+          "query": "S2 节点的 evidence_strength 目标评分是多少？",
+          "relevant_docs": [
+            "graph/experience_vector.yaml"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "graph/experience_vector.yaml",
+              "score": 0.816079969725949,
+              "semantic_score": 0.816079969725949,
+              "keyword_score": 1.0
+            },
+            {
+              "doc_id": "graph/edges.yaml",
+              "score": 0.8061614844959449,
+              "semantic_score": 0.8061614844959449,
+              "keyword_score": 1.0
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.7963645362413629,
+              "semantic_score": 0.7963645362413629,
+              "keyword_score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "Q06",
+          "query": "SemanticLossError 触发时系统应返回什么状态，是否切换备用模型？",
+          "relevant_docs": [
+            "docs/a2-reliability-matrix.md",
+            "docs/a1-orchestration-design.md"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "docs/a1-orchestration-design.md",
+              "score": 0.7941786356430229,
+              "semantic_score": 0.7941786356430229,
+              "keyword_score": 0.028985507246376815
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.7905312432129348,
+              "semantic_score": 0.7905312432129348,
+              "keyword_score": 0.005361930294906166
+            },
+            {
+              "doc_id": "docs/a2-reliability-matrix.md",
+              "score": 0.7875051089597027,
+              "semantic_score": 0.7875051089597027,
+              "keyword_score": 0.05099150141643059
+            }
+          ]
+        }
+      ],
+      "hybrid": [
+        {
+          "id": "Q01",
+          "query": "M1 迁移边携带什么工件，并在 A2 的哪个环节被消费？",
+          "relevant_docs": [
+            "graph/edges.yaml"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "graph/edges.yaml",
+              "score": 0.8335413243700247,
+              "semantic_score": 0.7622018919571784,
+              "keyword_score": 1.0
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.6552998330384323,
+              "semantic_score": 0.7218569043406176,
+              "keyword_score": 0.5
+            },
+            {
+              "doc_id": "docs/a2-reliability-matrix.md",
+              "score": 0.6547544924222017,
+              "semantic_score": 0.721077846317431,
+              "keyword_score": 0.5
+            }
+          ]
+        },
+        {
+          "id": "Q02",
+          "query": "A2 节点声明的 strong 前置节点是哪一个？",
+          "relevant_docs": [
+            "graph/nodes.yaml"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "graph/edges.yaml",
+              "score": 0.8394789009752923,
+              "semantic_score": 0.7706841442504178,
+              "keyword_score": 1.0
+            },
+            {
+              "doc_id": "docs/a2-reliability-matrix.md",
+              "score": 0.8385855083167921,
+              "semantic_score": 0.7694078690239887,
+              "keyword_score": 1.0
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.8328965159260879,
+              "semantic_score": 0.7612807370372685,
+              "keyword_score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "Q03",
+          "query": "图谱最多允许同时激活几个节点？",
+          "relevant_docs": [
+            "graph/rules.yaml"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "graph/rules.yaml",
+              "score": 0.6226424842326439,
+              "semantic_score": 0.8494892631894914,
+              "keyword_score": 0.09333333333333332
+            },
+            {
+              "doc_id": "docs/a2-reliability-matrix.md",
+              "score": 0.5251861135955325,
+              "semantic_score": 0.7453112935757813,
+              "keyword_score": 0.011560693641618497
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.5245584696333191,
+              "semantic_score": 0.7482093737850818,
+              "keyword_score": 0.0027063599458728013
+            }
+          ]
+        },
+        {
+          "id": "Q04",
+          "query": "strong 前置依赖采用什么策略，是否直接阻断？",
+          "relevant_docs": [
+            "graph/rules.yaml"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "graph/rules.yaml",
+              "score": 0.5796355494878895,
+              "semantic_score": 0.772028376019114,
+              "keyword_score": 0.13071895424836602
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.5360995114869548,
+              "semantic_score": 0.7600805497175982,
+              "keyword_score": 0.013477088948787061
+            },
+            {
+              "doc_id": "docs/a1-orchestration-design.md",
+              "score": 0.534546478220603,
+              "semantic_score": 0.7594566413604433,
+              "keyword_score": 0.00975609756097561
+            }
+          ]
+        },
+        {
+          "id": "Q05",
+          "query": "S2 节点的 evidence_strength 目标评分是多少？",
+          "relevant_docs": [
+            "graph/experience_vector.yaml"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "graph/experience_vector.yaml",
+              "score": 0.8712559788081642,
+              "semantic_score": 0.816079969725949,
+              "keyword_score": 1.0
+            },
+            {
+              "doc_id": "graph/edges.yaml",
+              "score": 0.8643130391471614,
+              "semantic_score": 0.8061614844959449,
+              "keyword_score": 1.0
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.8574551753689541,
+              "semantic_score": 0.7963645362413629,
+              "keyword_score": 1.0
+            }
+          ]
+        },
+        {
+          "id": "Q06",
+          "query": "SemanticLossError 触发时系统应返回什么状态，是否切换备用模型？",
+          "relevant_docs": [
+            "docs/a2-reliability-matrix.md",
+            "docs/a1-orchestration-design.md"
+          ],
+          "k": 3,
+          "retrieved": [
+            {
+              "doc_id": "docs/a2-reliability-matrix.md",
+              "score": 0.566551026696721,
+              "semantic_score": 0.7875051089597027,
+              "keyword_score": 0.05099150141643059
+            },
+            {
+              "doc_id": "docs/a1-orchestration-design.md",
+              "score": 0.564620697124029,
+              "semantic_score": 0.7941786356430229,
+              "keyword_score": 0.028985507246376815
+            },
+            {
+              "doc_id": "graph/nodes.yaml",
+              "score": 0.5549804493375262,
+              "semantic_score": 0.7905312432129348,
+              "keyword_score": 0.005361930294906166
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "generation": {
+    "metrics": {
+      "sample_count": 6,
+      "successful_generation_count": 6,
+      "average_faithfulness": 5.0,
+      "average_answer_relevance": 5.0,
+      "average_required_fact_coverage": 0.9166666666666666,
+      "judge_pass_threshold": 4.0
+    },
+    "records": [
+      {
+        "id": "Q01",
+        "query": "M1 迁移边携带什么工件，并在 A2 的哪个环节被消费？",
+        "contexts": [
+          {
+            "doc_id": "graph/edges.yaml",
+            "content": "# graph/edges.yaml\nedges:\n  - id: M1\n    from: S1\n    to: A2\n    artifact: 评估指标定义 + 失败样本分类表\n    consumed_at: A2 / 组件级指标设计\n    strength: strong\n    note: 跨节点迁移证据，需在 A2 文档中简短论证指标在新语境下的适用性\n\n  - id: M2\n    from: A2\n    to: S2\n    artifact: 约束变化下的行为记录 + 失败模式分类\n    consumed_at: S2 / 实验条件设计\n    strength: moderate\n    note: 作为需要被实验控制的协变量候选\n\n  - id: M3\n    from: A1\n    to: S1\n    artifact: 工具调用 trace\n    consumed_at: S1 / 失败分析与指标论证\n    strength: moderate\n    note: 作为评估样本来源，避免凭空构造靶子\n\n  - id: M4\n    from: S3\n    to: A3\n    artifact: 决策叙事\n    consumed_at: A3 / 协议设计\n    strength: weak\n    note: 不构成能力信号迁移，只丰富业务约束上下文\n"
+          },
+          {
+            "doc_id": "graph/nodes.yaml",
+            "content": "# graph/nodes.yaml\nnodes:\n  - id: A1\n    line: A                      # A / S\n    title: Agent 任务编排与工具调用\n    shared: false\n    capability_signal: >\n      能独立完成一个多步骤 Agent 的编排实现，并在代码与文档中留下\n      编排策略选择、工具注册方式、失败后重试/降级的可追溯记录。\n    evidence_requirements:        # GitHub 上必须出现的具体工件\n      - 可运行的 Agent 仓库，README 写明编排策略（顺序/路由/并行）\n      - commit message 中至少一条“为什么选 X 而不是 Y”的编排决策\n      - 一次受控失败的运行记录 + 降级行为说明\n    stages:                       # 环节拆解：3-5 个\n      - name: 场景与工具选型\n        knowledge_dependency: 无硬性依赖\n        supply_point: null\n      - name: 编排逻辑实现\n        knowledge_dependency: Python 异步 / API 调用（moderate）\n        supply_point: 节点内微型补给：asyncio 基础 + 异常处理模板\n      - name: 受控失败与降级\n        knowledge_dependency: 错误分类思维（moderate）\n        supply_point: 节点内补给：失败模式分类清单\n    prerequisites: []             # A1 无前置\n\n\n  - id: A2\n    line: A\n    title: Agent 可靠性设计与评估\n    shared: true                  # 跨岗位共享节点\n    capability_signal: >\n      能针对一个可观测的 Agent 设计组件级评估，识别失败模式，\n      并记录约束变化（token budget / 工具不可用）下的行为改变。\n    evidence_requirements:\n      - 组件级指标定义（不只看最终答案对错）\n      - 失败样本分类表\n      - 至少一条约束变化下的行为对比记录\n    stages:\n      - name: 选定评估对象\n        knowledge_dependency: 需要一个可观测 Agent（strong）\n        supply_point: 可调用 A1 产物；或在节点内构造最小靶子\n      - name: 组件级指标设计\n        knowledge_dependency: 指标设计思维（moderate）\n        supply_point: 可复用 S1 的评估指标定义（见迁移 1）\n      - name: 约束变化实验\n        knowledge_dependency: 受控对比思维（moderate）\n        supply_point: 节点内补给：单因子变化记录模板\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 若跳过 A1，需在“选定评估对象”环节自建最小 Agent\n\n  - id: A3\n    line: A\n    title: 多 Agent 协作与协议设计\n    shared: false\n    optional: true                # MVP 可选，不纳入两周验证\n    capability_signal: >\n      定义两个以上 Agent 的通信契约（消息格式、职责边界、冲突消解），\n      并留下协议文档与一次协作成功/失败记录。\n    evidence_requirements:\n      - 协议文档（消息 schema + 职责边界）\n      - 一次双 Agent 协作运行记录\n    stages:\n      - name: 协议设计\n        knowledge_dependency: 消息契约设计（moderate）\n        supply_point: 节点内补给：消息 schema 模板\n      - name: 消息契约实现          # 新增\n        knowledge_dependency: 序列化 / 反序列化与错误处理（moderate）\n        supply_point: 节点内补给：JSON Schema 校验模板 + 异常处理骨架\n      - name: 协作运行与冲突记录\n        knowledge_dependency: A1 编排基础（strong）\n        supply_point: 复用 A1 的编排骨架\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 无编排基础无法构造协作场景\n      - node: A2\n        strength: moderate\n        scope: 只在“冲突消解”环节需要评估视角\n\n\n\n  - id: S1\n    line: S\n    title: RAG 与 LLM 应用评估\n    shared: true\n    capability_signal: >\n      能构建可复现的评估流水线，选择并论证指标，标注失败样本，\n      并说明指标选择的理由与局限。\n    evidence_requirements:\n      - 可复现的评估流水线（检索侧 + 生成侧指标）\n      - 失败样本标注\n      - 一段“为什么选这个指标而不是另一个”的记录\n    stages:\n      - name: 评估集与指标选择\n        knowledge_dependency: 指标含义理解（moderate）\n        supply_point: 节点内补给：Recall@K / NDCG 速查\n      - name: 流水线实现\n        knowledge_dependency: Python 数据处理（moderate）\n        supply_point: 节点内补给：数据清洗与异常处理模板\n      - name: 失败分析与指标论证\n        knowledge_dependency: 失败归因思维（moderate）\n        supply_point: 可复用 A1 的失败记录作为样本来源（见迁移 3）\n    prerequisites: []             # 无硬性前置\n\n  - id: S2\n    line: S\n    title: 实验设计与因果推断\n    shared: false\n    capability_signal: >\n      能设计一个带流量分割和指标选择的实验，跑通统计检验，\n      并写出局限性与替代解释。\n    evidence_requirements:\n      - 实验设计文档（分割方式 + 指标选择理由）\n      - 统计检验代码（含置信区间）\n      - 局限性与替代解释段落\n    stages:\n      - name: 实验条件设计\n        knowledge_dependency: 因子识别（moderate）\n        supply_point: 可参考 A2 的约束变化记录（见迁移 2）\n      - name: 统计检验实现\n        knowledge_dependency: 基础统计（moderate）\n        supply_point: 节点内补给：置信区间计算模板\n      - name: 局限性与替代解释\n        knowledge_dependency: 批判性写作（light）\n        supply_point: null\n    prerequisites: []\n\n  - id: S3\n    line: S\n    title: 面向业务决策的建模与沟通\n    shared: false\n    capability_signal: >\n      能完成从问题定义到模型到决策建议的端到端仓库，\n      并明确说明“谁用这个结果、用来做什么决定”。\n    evidence_requirements:\n      - 端到端建模仓库\n      - README 中的决策叙事（使用者 + 决策场景）\n    stages:\n      - name: 问题定义与建模\n        knowledge_dependency: 建模基础（moderate）\n        supply_point: null\n      - name: 决策阈值与权衡分析      # 新增\n        knowledge_dependency: 指标阈值设定与 false positive / false negative 权衡（moderate）\n        supply_point: 节点内补给：混淆矩阵与代价敏感阈值选择模板\n      - name: 决策叙事撰写\n        knowledge_dependency: 因果论证（moderate）\n        supply_point: 节点内补给：决策备忘录模板\n    prerequisites:\n      - node: S2\n        strength: moderate\n        scope: 只在“决策叙事”环节需要因果思维\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+          },
+          {
+            "doc_id": "docs/a2-reliability-matrix.md",
+            "content": "# A2 节点可靠性指标与失败分类\n\n## 1. 组件级指标定义\n\n| 指标 | 当前实现口径 | 解释限制 |\n| --- | --- | --- |\n| `primary.calls` | 主模型实际调用次数，包含重试 | 不等于请求数 |\n| `primary.retries` | 主模型发生后续尝试的次数 | 当前每次运行最多重试 1 次 |\n| `fallback.calls` | 备用模型实际调用次数 | 只有主模型可恢复失败耗尽后才发生 |\n| `tool.calls` | 注册工具执行次数 | 包含失败调用 |\n| `runs` | 当前聚合器收到的 Workflow 运行数 | 降级率的请求分母 |\n| `degradation_rate` | 降级运行数 ÷ `runs` | 不能再用主模型调用次数作分母 |\n| `primary_failure_rate` | 主模型失败次数 ÷ 主模型调用次数 | 这是尝试级失败率，不是请求级失败率 |\n| `latency_ms` | 单次 Workflow 的墙钟耗时 | 离线受控值，不代表 API 延迟 |\n| `total_tokens` | 各成功调用返回 Token 测试值之和 | 不是真实 API usage |\n\n## 2. 失败分类与预期行为\n\n| 分类 | 受控触发 | 系统预期行为 | 对应场景 |\n| --- | --- | --- | --- |\n| `RateLimitError` | 首次返回受控 429 | 主模型再尝试一次 | `retry_then_success` |\n| `ServerError` | 主模型连续两次受控 500 | 主模型尝试耗尽后切换备用模型 | `fallback_success` |\n| `SemanticLossError` | 输入超过 Token 预算 | 返回 `abort`，不切换备用模型 | `strict_token_budget` |\n| `ToolUnavailable` | 输入文件不存在 | 返回 `safe_mode`，不调用模型 | `tool_unavailable` |\n| `AllModelsFailed` | 主模型与备用模型均失败 | 返回 `error`，保留可回放输入 | `all_models_failed` |\n\n当前没有独立注入 `TimeoutError`，也没有实现指数退避。新增这些能力前，不得在矩阵中标记为已验证。\n\n## 3. 复核入口\n\n- 场景与断言：`scripts/audit_scenarios.py`\n- 报告生成：`scripts/run_a2_audit.py`\n- 离线回归：`tests/test_agent_workflow.py`、`tests/test_evidence_audits.py`\n- 结构化结果：`docs/evidence/a2_fault_injection_audit.json`\n"
+          }
+        ],
+        "required_facts": [
+          "评估指标定义 + 失败样本分类表",
+          "A2 / 组件级指标设计"
+        ],
+        "answer": "M1 迁移边携带的工件是“评估指标定义 + 失败样本分类表”，在 A2 的“组件级指标设计”环节被消费。",
+        "required_fact_coverage": 0.5,
+        "matched_facts": [
+          "评估指标定义 + 失败样本分类表"
+        ],
+        "missing_facts": [
+          "A2 / 组件级指标设计"
+        ],
+        "faithfulness": 5.0,
+        "answer_relevance": 5.0,
+        "reason": "答案与 edges.yaml 中 M1 的 artifact 和 consumed_at 字段完全一致，直接回答了工件内容与消费环节两个问题。",
+        "status": "success"
+      },
+      {
+        "id": "Q02",
+        "query": "A2 节点声明的 strong 前置节点是哪一个？",
+        "contexts": [
+          {
+            "doc_id": "graph/edges.yaml",
+            "content": "# graph/edges.yaml\nedges:\n  - id: M1\n    from: S1\n    to: A2\n    artifact: 评估指标定义 + 失败样本分类表\n    consumed_at: A2 / 组件级指标设计\n    strength: strong\n    note: 跨节点迁移证据，需在 A2 文档中简短论证指标在新语境下的适用性\n\n  - id: M2\n    from: A2\n    to: S2\n    artifact: 约束变化下的行为记录 + 失败模式分类\n    consumed_at: S2 / 实验条件设计\n    strength: moderate\n    note: 作为需要被实验控制的协变量候选\n\n  - id: M3\n    from: A1\n    to: S1\n    artifact: 工具调用 trace\n    consumed_at: S1 / 失败分析与指标论证\n    strength: moderate\n    note: 作为评估样本来源，避免凭空构造靶子\n\n  - id: M4\n    from: S3\n    to: A3\n    artifact: 决策叙事\n    consumed_at: A3 / 协议设计\n    strength: weak\n    note: 不构成能力信号迁移，只丰富业务约束上下文\n"
+          },
+          {
+            "doc_id": "docs/a2-reliability-matrix.md",
+            "content": "# A2 节点可靠性指标与失败分类\n\n## 1. 组件级指标定义\n\n| 指标 | 当前实现口径 | 解释限制 |\n| --- | --- | --- |\n| `primary.calls` | 主模型实际调用次数，包含重试 | 不等于请求数 |\n| `primary.retries` | 主模型发生后续尝试的次数 | 当前每次运行最多重试 1 次 |\n| `fallback.calls` | 备用模型实际调用次数 | 只有主模型可恢复失败耗尽后才发生 |\n| `tool.calls` | 注册工具执行次数 | 包含失败调用 |\n| `runs` | 当前聚合器收到的 Workflow 运行数 | 降级率的请求分母 |\n| `degradation_rate` | 降级运行数 ÷ `runs` | 不能再用主模型调用次数作分母 |\n| `primary_failure_rate` | 主模型失败次数 ÷ 主模型调用次数 | 这是尝试级失败率，不是请求级失败率 |\n| `latency_ms` | 单次 Workflow 的墙钟耗时 | 离线受控值，不代表 API 延迟 |\n| `total_tokens` | 各成功调用返回 Token 测试值之和 | 不是真实 API usage |\n\n## 2. 失败分类与预期行为\n\n| 分类 | 受控触发 | 系统预期行为 | 对应场景 |\n| --- | --- | --- | --- |\n| `RateLimitError` | 首次返回受控 429 | 主模型再尝试一次 | `retry_then_success` |\n| `ServerError` | 主模型连续两次受控 500 | 主模型尝试耗尽后切换备用模型 | `fallback_success` |\n| `SemanticLossError` | 输入超过 Token 预算 | 返回 `abort`，不切换备用模型 | `strict_token_budget` |\n| `ToolUnavailable` | 输入文件不存在 | 返回 `safe_mode`，不调用模型 | `tool_unavailable` |\n| `AllModelsFailed` | 主模型与备用模型均失败 | 返回 `error`，保留可回放输入 | `all_models_failed` |\n\n当前没有独立注入 `TimeoutError`，也没有实现指数退避。新增这些能力前，不得在矩阵中标记为已验证。\n\n## 3. 复核入口\n\n- 场景与断言：`scripts/audit_scenarios.py`\n- 报告生成：`scripts/run_a2_audit.py`\n- 离线回归：`tests/test_agent_workflow.py`、`tests/test_evidence_audits.py`\n- 结构化结果：`docs/evidence/a2_fault_injection_audit.json`\n"
+          },
+          {
+            "doc_id": "graph/nodes.yaml",
+            "content": "# graph/nodes.yaml\nnodes:\n  - id: A1\n    line: A                      # A / S\n    title: Agent 任务编排与工具调用\n    shared: false\n    capability_signal: >\n      能独立完成一个多步骤 Agent 的编排实现，并在代码与文档中留下\n      编排策略选择、工具注册方式、失败后重试/降级的可追溯记录。\n    evidence_requirements:        # GitHub 上必须出现的具体工件\n      - 可运行的 Agent 仓库，README 写明编排策略（顺序/路由/并行）\n      - commit message 中至少一条“为什么选 X 而不是 Y”的编排决策\n      - 一次受控失败的运行记录 + 降级行为说明\n    stages:                       # 环节拆解：3-5 个\n      - name: 场景与工具选型\n        knowledge_dependency: 无硬性依赖\n        supply_point: null\n      - name: 编排逻辑实现\n        knowledge_dependency: Python 异步 / API 调用（moderate）\n        supply_point: 节点内微型补给：asyncio 基础 + 异常处理模板\n      - name: 受控失败与降级\n        knowledge_dependency: 错误分类思维（moderate）\n        supply_point: 节点内补给：失败模式分类清单\n    prerequisites: []             # A1 无前置\n\n\n  - id: A2\n    line: A\n    title: Agent 可靠性设计与评估\n    shared: true                  # 跨岗位共享节点\n    capability_signal: >\n      能针对一个可观测的 Agent 设计组件级评估，识别失败模式，\n      并记录约束变化（token budget / 工具不可用）下的行为改变。\n    evidence_requirements:\n      - 组件级指标定义（不只看最终答案对错）\n      - 失败样本分类表\n      - 至少一条约束变化下的行为对比记录\n    stages:\n      - name: 选定评估对象\n        knowledge_dependency: 需要一个可观测 Agent（strong）\n        supply_point: 可调用 A1 产物；或在节点内构造最小靶子\n      - name: 组件级指标设计\n        knowledge_dependency: 指标设计思维（moderate）\n        supply_point: 可复用 S1 的评估指标定义（见迁移 1）\n      - name: 约束变化实验\n        knowledge_dependency: 受控对比思维（moderate）\n        supply_point: 节点内补给：单因子变化记录模板\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 若跳过 A1，需在“选定评估对象”环节自建最小 Agent\n\n  - id: A3\n    line: A\n    title: 多 Agent 协作与协议设计\n    shared: false\n    optional: true                # MVP 可选，不纳入两周验证\n    capability_signal: >\n      定义两个以上 Agent 的通信契约（消息格式、职责边界、冲突消解），\n      并留下协议文档与一次协作成功/失败记录。\n    evidence_requirements:\n      - 协议文档（消息 schema + 职责边界）\n      - 一次双 Agent 协作运行记录\n    stages:\n      - name: 协议设计\n        knowledge_dependency: 消息契约设计（moderate）\n        supply_point: 节点内补给：消息 schema 模板\n      - name: 消息契约实现          # 新增\n        knowledge_dependency: 序列化 / 反序列化与错误处理（moderate）\n        supply_point: 节点内补给：JSON Schema 校验模板 + 异常处理骨架\n      - name: 协作运行与冲突记录\n        knowledge_dependency: A1 编排基础（strong）\n        supply_point: 复用 A1 的编排骨架\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 无编排基础无法构造协作场景\n      - node: A2\n        strength: moderate\n        scope: 只在“冲突消解”环节需要评估视角\n\n\n\n  - id: S1\n    line: S\n    title: RAG 与 LLM 应用评估\n    shared: true\n    capability_signal: >\n      能构建可复现的评估流水线，选择并论证指标，标注失败样本，\n      并说明指标选择的理由与局限。\n    evidence_requirements:\n      - 可复现的评估流水线（检索侧 + 生成侧指标）\n      - 失败样本标注\n      - 一段“为什么选这个指标而不是另一个”的记录\n    stages:\n      - name: 评估集与指标选择\n        knowledge_dependency: 指标含义理解（moderate）\n        supply_point: 节点内补给：Recall@K / NDCG 速查\n      - name: 流水线实现\n        knowledge_dependency: Python 数据处理（moderate）\n        supply_point: 节点内补给：数据清洗与异常处理模板\n      - name: 失败分析与指标论证\n        knowledge_dependency: 失败归因思维（moderate）\n        supply_point: 可复用 A1 的失败记录作为样本来源（见迁移 3）\n    prerequisites: []             # 无硬性前置\n\n  - id: S2\n    line: S\n    title: 实验设计与因果推断\n    shared: false\n    capability_signal: >\n      能设计一个带流量分割和指标选择的实验，跑通统计检验，\n      并写出局限性与替代解释。\n    evidence_requirements:\n      - 实验设计文档（分割方式 + 指标选择理由）\n      - 统计检验代码（含置信区间）\n      - 局限性与替代解释段落\n    stages:\n      - name: 实验条件设计\n        knowledge_dependency: 因子识别（moderate）\n        supply_point: 可参考 A2 的约束变化记录（见迁移 2）\n      - name: 统计检验实现\n        knowledge_dependency: 基础统计（moderate）\n        supply_point: 节点内补给：置信区间计算模板\n      - name: 局限性与替代解释\n        knowledge_dependency: 批判性写作（light）\n        supply_point: null\n    prerequisites: []\n\n  - id: S3\n    line: S\n    title: 面向业务决策的建模与沟通\n    shared: false\n    capability_signal: >\n      能完成从问题定义到模型到决策建议的端到端仓库，\n      并明确说明“谁用这个结果、用来做什么决定”。\n    evidence_requirements:\n      - 端到端建模仓库\n      - README 中的决策叙事（使用者 + 决策场景）\n    stages:\n      - name: 问题定义与建模\n        knowledge_dependency: 建模基础（moderate）\n        supply_point: null\n      - name: 决策阈值与权衡分析      # 新增\n        knowledge_dependency: 指标阈值设定与 false positive / false negative 权衡（moderate）\n        supply_point: 节点内补给：混淆矩阵与代价敏感阈值选择模板\n      - name: 决策叙事撰写\n        knowledge_dependency: 因果论证（moderate）\n        supply_point: 节点内补给：决策备忘录模板\n    prerequisites:\n      - node: S2\n        strength: moderate\n        scope: 只在“决策叙事”环节需要因果思维\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+          }
+        ],
+        "required_facts": [
+          "A1"
+        ],
+        "answer": "A2 节点声明的 strong 前置节点是 A1（`prerequisites: node: A1, strength: strong`）。",
+        "required_fact_coverage": 1.0,
+        "matched_facts": [
+          "A1"
+        ],
+        "missing_facts": [],
+        "faithfulness": 5.0,
+        "answer_relevance": 5.0,
+        "reason": "上下文 graph/nodes.yaml 中 A2 的 prerequisites 明确声明 node: A1、strength: strong，答案准确且直接回答了问题。",
+        "status": "success"
+      },
+      {
+        "id": "Q03",
+        "query": "图谱最多允许同时激活几个节点？",
+        "contexts": [
+          {
+            "doc_id": "graph/rules.yaml",
+            "content": "# 图谱运行时的本体约束规则\n\n# 1. 并行约束\n# 用户同时激活的节点不能超过此上限\nparallel_limit: 2\n\n# 2. 前置依赖策略\n# 定义了当用户尝试进入一个节点时，针对不同强度的依赖边采取的行动\n# warn_and_allow: 允许进入，但返回警告（卡点预警）\n# block: 直接阻断（本项目暂不采用）\nprerequisite_policy:\n  strong: \"warn_and_allow\"\n  moderate: \"silent_allow\"\n\n# 3. 证据门禁\n# 决定节点是否能被“通关解锁”的条件\nevidence_gate:\n  required_status_for_unlock: \"verified\"  # 证据必须是 verified 状态（warn 或 missing 均不可解锁）\n"
+          },
+          {
+            "doc_id": "docs/a2-reliability-matrix.md",
+            "content": "# A2 节点可靠性指标与失败分类\n\n## 1. 组件级指标定义\n\n| 指标 | 当前实现口径 | 解释限制 |\n| --- | --- | --- |\n| `primary.calls` | 主模型实际调用次数，包含重试 | 不等于请求数 |\n| `primary.retries` | 主模型发生后续尝试的次数 | 当前每次运行最多重试 1 次 |\n| `fallback.calls` | 备用模型实际调用次数 | 只有主模型可恢复失败耗尽后才发生 |\n| `tool.calls` | 注册工具执行次数 | 包含失败调用 |\n| `runs` | 当前聚合器收到的 Workflow 运行数 | 降级率的请求分母 |\n| `degradation_rate` | 降级运行数 ÷ `runs` | 不能再用主模型调用次数作分母 |\n| `primary_failure_rate` | 主模型失败次数 ÷ 主模型调用次数 | 这是尝试级失败率，不是请求级失败率 |\n| `latency_ms` | 单次 Workflow 的墙钟耗时 | 离线受控值，不代表 API 延迟 |\n| `total_tokens` | 各成功调用返回 Token 测试值之和 | 不是真实 API usage |\n\n## 2. 失败分类与预期行为\n\n| 分类 | 受控触发 | 系统预期行为 | 对应场景 |\n| --- | --- | --- | --- |\n| `RateLimitError` | 首次返回受控 429 | 主模型再尝试一次 | `retry_then_success` |\n| `ServerError` | 主模型连续两次受控 500 | 主模型尝试耗尽后切换备用模型 | `fallback_success` |\n| `SemanticLossError` | 输入超过 Token 预算 | 返回 `abort`，不切换备用模型 | `strict_token_budget` |\n| `ToolUnavailable` | 输入文件不存在 | 返回 `safe_mode`，不调用模型 | `tool_unavailable` |\n| `AllModelsFailed` | 主模型与备用模型均失败 | 返回 `error`，保留可回放输入 | `all_models_failed` |\n\n当前没有独立注入 `TimeoutError`，也没有实现指数退避。新增这些能力前，不得在矩阵中标记为已验证。\n\n## 3. 复核入口\n\n- 场景与断言：`scripts/audit_scenarios.py`\n- 报告生成：`scripts/run_a2_audit.py`\n- 离线回归：`tests/test_agent_workflow.py`、`tests/test_evidence_audits.py`\n- 结构化结果：`docs/evidence/a2_fault_injection_audit.json`\n"
+          },
+          {
+            "doc_id": "graph/nodes.yaml",
+            "content": "# graph/nodes.yaml\nnodes:\n  - id: A1\n    line: A                      # A / S\n    title: Agent 任务编排与工具调用\n    shared: false\n    capability_signal: >\n      能独立完成一个多步骤 Agent 的编排实现，并在代码与文档中留下\n      编排策略选择、工具注册方式、失败后重试/降级的可追溯记录。\n    evidence_requirements:        # GitHub 上必须出现的具体工件\n      - 可运行的 Agent 仓库，README 写明编排策略（顺序/路由/并行）\n      - commit message 中至少一条“为什么选 X 而不是 Y”的编排决策\n      - 一次受控失败的运行记录 + 降级行为说明\n    stages:                       # 环节拆解：3-5 个\n      - name: 场景与工具选型\n        knowledge_dependency: 无硬性依赖\n        supply_point: null\n      - name: 编排逻辑实现\n        knowledge_dependency: Python 异步 / API 调用（moderate）\n        supply_point: 节点内微型补给：asyncio 基础 + 异常处理模板\n      - name: 受控失败与降级\n        knowledge_dependency: 错误分类思维（moderate）\n        supply_point: 节点内补给：失败模式分类清单\n    prerequisites: []             # A1 无前置\n\n\n  - id: A2\n    line: A\n    title: Agent 可靠性设计与评估\n    shared: true                  # 跨岗位共享节点\n    capability_signal: >\n      能针对一个可观测的 Agent 设计组件级评估，识别失败模式，\n      并记录约束变化（token budget / 工具不可用）下的行为改变。\n    evidence_requirements:\n      - 组件级指标定义（不只看最终答案对错）\n      - 失败样本分类表\n      - 至少一条约束变化下的行为对比记录\n    stages:\n      - name: 选定评估对象\n        knowledge_dependency: 需要一个可观测 Agent（strong）\n        supply_point: 可调用 A1 产物；或在节点内构造最小靶子\n      - name: 组件级指标设计\n        knowledge_dependency: 指标设计思维（moderate）\n        supply_point: 可复用 S1 的评估指标定义（见迁移 1）\n      - name: 约束变化实验\n        knowledge_dependency: 受控对比思维（moderate）\n        supply_point: 节点内补给：单因子变化记录模板\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 若跳过 A1，需在“选定评估对象”环节自建最小 Agent\n\n  - id: A3\n    line: A\n    title: 多 Agent 协作与协议设计\n    shared: false\n    optional: true                # MVP 可选，不纳入两周验证\n    capability_signal: >\n      定义两个以上 Agent 的通信契约（消息格式、职责边界、冲突消解），\n      并留下协议文档与一次协作成功/失败记录。\n    evidence_requirements:\n      - 协议文档（消息 schema + 职责边界）\n      - 一次双 Agent 协作运行记录\n    stages:\n      - name: 协议设计\n        knowledge_dependency: 消息契约设计（moderate）\n        supply_point: 节点内补给：消息 schema 模板\n      - name: 消息契约实现          # 新增\n        knowledge_dependency: 序列化 / 反序列化与错误处理（moderate）\n        supply_point: 节点内补给：JSON Schema 校验模板 + 异常处理骨架\n      - name: 协作运行与冲突记录\n        knowledge_dependency: A1 编排基础（strong）\n        supply_point: 复用 A1 的编排骨架\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 无编排基础无法构造协作场景\n      - node: A2\n        strength: moderate\n        scope: 只在“冲突消解”环节需要评估视角\n\n\n\n  - id: S1\n    line: S\n    title: RAG 与 LLM 应用评估\n    shared: true\n    capability_signal: >\n      能构建可复现的评估流水线，选择并论证指标，标注失败样本，\n      并说明指标选择的理由与局限。\n    evidence_requirements:\n      - 可复现的评估流水线（检索侧 + 生成侧指标）\n      - 失败样本标注\n      - 一段“为什么选这个指标而不是另一个”的记录\n    stages:\n      - name: 评估集与指标选择\n        knowledge_dependency: 指标含义理解（moderate）\n        supply_point: 节点内补给：Recall@K / NDCG 速查\n      - name: 流水线实现\n        knowledge_dependency: Python 数据处理（moderate）\n        supply_point: 节点内补给：数据清洗与异常处理模板\n      - name: 失败分析与指标论证\n        knowledge_dependency: 失败归因思维（moderate）\n        supply_point: 可复用 A1 的失败记录作为样本来源（见迁移 3）\n    prerequisites: []             # 无硬性前置\n\n  - id: S2\n    line: S\n    title: 实验设计与因果推断\n    shared: false\n    capability_signal: >\n      能设计一个带流量分割和指标选择的实验，跑通统计检验，\n      并写出局限性与替代解释。\n    evidence_requirements:\n      - 实验设计文档（分割方式 + 指标选择理由）\n      - 统计检验代码（含置信区间）\n      - 局限性与替代解释段落\n    stages:\n      - name: 实验条件设计\n        knowledge_dependency: 因子识别（moderate）\n        supply_point: 可参考 A2 的约束变化记录（见迁移 2）\n      - name: 统计检验实现\n        knowledge_dependency: 基础统计（moderate）\n        supply_point: 节点内补给：置信区间计算模板\n      - name: 局限性与替代解释\n        knowledge_dependency: 批判性写作（light）\n        supply_point: null\n    prerequisites: []\n\n  - id: S3\n    line: S\n    title: 面向业务决策的建模与沟通\n    shared: false\n    capability_signal: >\n      能完成从问题定义到模型到决策建议的端到端仓库，\n      并明确说明“谁用这个结果、用来做什么决定”。\n    evidence_requirements:\n      - 端到端建模仓库\n      - README 中的决策叙事（使用者 + 决策场景）\n    stages:\n      - name: 问题定义与建模\n        knowledge_dependency: 建模基础（moderate）\n        supply_point: null\n      - name: 决策阈值与权衡分析      # 新增\n        knowledge_dependency: 指标阈值设定与 false positive / false negative 权衡（moderate）\n        supply_point: 节点内补给：混淆矩阵与代价敏感阈值选择模板\n      - name: 决策叙事撰写\n        knowledge_dependency: 因果论证（moderate）\n        supply_point: 节点内补给：决策备忘录模板\n    prerequisites:\n      - node: S2\n        strength: moderate\n        scope: 只在“决策叙事”环节需要因果思维\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+          }
+        ],
+        "required_facts": [
+          "2"
+        ],
+        "answer": "图谱最多允许同时激活 2 个节点（`parallel_limit: 2`）。",
+        "required_fact_coverage": 1.0,
+        "matched_facts": [
+          "2"
+        ],
+        "missing_facts": [],
+        "faithfulness": 5.0,
+        "answer_relevance": 5.0,
+        "reason": "上下文 graph/rules.yaml 明确给出 parallel_limit: 2，并注释说明用户同时激活的节点不能超过此上限；答案直接、准确地回答了问题。",
+        "status": "success"
+      },
+      {
+        "id": "Q04",
+        "query": "strong 前置依赖采用什么策略，是否直接阻断？",
+        "contexts": [
+          {
+            "doc_id": "graph/rules.yaml",
+            "content": "# 图谱运行时的本体约束规则\n\n# 1. 并行约束\n# 用户同时激活的节点不能超过此上限\nparallel_limit: 2\n\n# 2. 前置依赖策略\n# 定义了当用户尝试进入一个节点时，针对不同强度的依赖边采取的行动\n# warn_and_allow: 允许进入，但返回警告（卡点预警）\n# block: 直接阻断（本项目暂不采用）\nprerequisite_policy:\n  strong: \"warn_and_allow\"\n  moderate: \"silent_allow\"\n\n# 3. 证据门禁\n# 决定节点是否能被“通关解锁”的条件\nevidence_gate:\n  required_status_for_unlock: \"verified\"  # 证据必须是 verified 状态（warn 或 missing 均不可解锁）\n"
+          },
+          {
+            "doc_id": "graph/nodes.yaml",
+            "content": "# graph/nodes.yaml\nnodes:\n  - id: A1\n    line: A                      # A / S\n    title: Agent 任务编排与工具调用\n    shared: false\n    capability_signal: >\n      能独立完成一个多步骤 Agent 的编排实现，并在代码与文档中留下\n      编排策略选择、工具注册方式、失败后重试/降级的可追溯记录。\n    evidence_requirements:        # GitHub 上必须出现的具体工件\n      - 可运行的 Agent 仓库，README 写明编排策略（顺序/路由/并行）\n      - commit message 中至少一条“为什么选 X 而不是 Y”的编排决策\n      - 一次受控失败的运行记录 + 降级行为说明\n    stages:                       # 环节拆解：3-5 个\n      - name: 场景与工具选型\n        knowledge_dependency: 无硬性依赖\n        supply_point: null\n      - name: 编排逻辑实现\n        knowledge_dependency: Python 异步 / API 调用（moderate）\n        supply_point: 节点内微型补给：asyncio 基础 + 异常处理模板\n      - name: 受控失败与降级\n        knowledge_dependency: 错误分类思维（moderate）\n        supply_point: 节点内补给：失败模式分类清单\n    prerequisites: []             # A1 无前置\n\n\n  - id: A2\n    line: A\n    title: Agent 可靠性设计与评估\n    shared: true                  # 跨岗位共享节点\n    capability_signal: >\n      能针对一个可观测的 Agent 设计组件级评估，识别失败模式，\n      并记录约束变化（token budget / 工具不可用）下的行为改变。\n    evidence_requirements:\n      - 组件级指标定义（不只看最终答案对错）\n      - 失败样本分类表\n      - 至少一条约束变化下的行为对比记录\n    stages:\n      - name: 选定评估对象\n        knowledge_dependency: 需要一个可观测 Agent（strong）\n        supply_point: 可调用 A1 产物；或在节点内构造最小靶子\n      - name: 组件级指标设计\n        knowledge_dependency: 指标设计思维（moderate）\n        supply_point: 可复用 S1 的评估指标定义（见迁移 1）\n      - name: 约束变化实验\n        knowledge_dependency: 受控对比思维（moderate）\n        supply_point: 节点内补给：单因子变化记录模板\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 若跳过 A1，需在“选定评估对象”环节自建最小 Agent\n\n  - id: A3\n    line: A\n    title: 多 Agent 协作与协议设计\n    shared: false\n    optional: true                # MVP 可选，不纳入两周验证\n    capability_signal: >\n      定义两个以上 Agent 的通信契约（消息格式、职责边界、冲突消解），\n      并留下协议文档与一次协作成功/失败记录。\n    evidence_requirements:\n      - 协议文档（消息 schema + 职责边界）\n      - 一次双 Agent 协作运行记录\n    stages:\n      - name: 协议设计\n        knowledge_dependency: 消息契约设计（moderate）\n        supply_point: 节点内补给：消息 schema 模板\n      - name: 消息契约实现          # 新增\n        knowledge_dependency: 序列化 / 反序列化与错误处理（moderate）\n        supply_point: 节点内补给：JSON Schema 校验模板 + 异常处理骨架\n      - name: 协作运行与冲突记录\n        knowledge_dependency: A1 编排基础（strong）\n        supply_point: 复用 A1 的编排骨架\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 无编排基础无法构造协作场景\n      - node: A2\n        strength: moderate\n        scope: 只在“冲突消解”环节需要评估视角\n\n\n\n  - id: S1\n    line: S\n    title: RAG 与 LLM 应用评估\n    shared: true\n    capability_signal: >\n      能构建可复现的评估流水线，选择并论证指标，标注失败样本，\n      并说明指标选择的理由与局限。\n    evidence_requirements:\n      - 可复现的评估流水线（检索侧 + 生成侧指标）\n      - 失败样本标注\n      - 一段“为什么选这个指标而不是另一个”的记录\n    stages:\n      - name: 评估集与指标选择\n        knowledge_dependency: 指标含义理解（moderate）\n        supply_point: 节点内补给：Recall@K / NDCG 速查\n      - name: 流水线实现\n        knowledge_dependency: Python 数据处理（moderate）\n        supply_point: 节点内补给：数据清洗与异常处理模板\n      - name: 失败分析与指标论证\n        knowledge_dependency: 失败归因思维（moderate）\n        supply_point: 可复用 A1 的失败记录作为样本来源（见迁移 3）\n    prerequisites: []             # 无硬性前置\n\n  - id: S2\n    line: S\n    title: 实验设计与因果推断\n    shared: false\n    capability_signal: >\n      能设计一个带流量分割和指标选择的实验，跑通统计检验，\n      并写出局限性与替代解释。\n    evidence_requirements:\n      - 实验设计文档（分割方式 + 指标选择理由）\n      - 统计检验代码（含置信区间）\n      - 局限性与替代解释段落\n    stages:\n      - name: 实验条件设计\n        knowledge_dependency: 因子识别（moderate）\n        supply_point: 可参考 A2 的约束变化记录（见迁移 2）\n      - name: 统计检验实现\n        knowledge_dependency: 基础统计（moderate）\n        supply_point: 节点内补给：置信区间计算模板\n      - name: 局限性与替代解释\n        knowledge_dependency: 批判性写作（light）\n        supply_point: null\n    prerequisites: []\n\n  - id: S3\n    line: S\n    title: 面向业务决策的建模与沟通\n    shared: false\n    capability_signal: >\n      能完成从问题定义到模型到决策建议的端到端仓库，\n      并明确说明“谁用这个结果、用来做什么决定”。\n    evidence_requirements:\n      - 端到端建模仓库\n      - README 中的决策叙事（使用者 + 决策场景）\n    stages:\n      - name: 问题定义与建模\n        knowledge_dependency: 建模基础（moderate）\n        supply_point: null\n      - name: 决策阈值与权衡分析      # 新增\n        knowledge_dependency: 指标阈值设定与 false positive / false negative 权衡（moderate）\n        supply_point: 节点内补给：混淆矩阵与代价敏感阈值选择模板\n      - name: 决策叙事撰写\n        knowledge_dependency: 因果论证（moderate）\n        supply_point: 节点内补给：决策备忘录模板\n    prerequisites:\n      - node: S2\n        strength: moderate\n        scope: 只在“决策叙事”环节需要因果思维\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+          },
+          {
+            "doc_id": "docs/a1-orchestration-design.md",
+            "content": "# A1 架构决策记录：Agent 编排与失败边界\n\n## 决策一：选择顺序编排，而不是路由或并行\n\n当前任务链路是“读取文件 → 构造总结 Prompt → 调用模型”。后一步依赖前一步输出，存在明确的数据屏障，因此使用顺序编排。引入路由或并行不会减少步骤，反而会增加状态同步和失败归因成本。\n\n工具读取失败时直接进入 `safe_mode`，不调用模型；模型不会动态选择工具。\n\n## 决策二：Workflow 管跨次重试，Harness 内只尝试一次\n\n`ProductionAgentWorkflow.run(max_attempts=2)` 控制主模型的最多两次尝试；每次调用 Harness 都固定 `max_retries=1`。这样重试次数、失败分类和组件指标只在一个层级记录，避免内外层嵌套重试导致实际调用次数不可见。\n\n当前实现使用固定 `retry_delay`，不是指数退避。受控审计中设为 0，以消除测试等待；生产参数仍需另行评估。\n\n## 决策三：可恢复失败才降级，语义损失直接终止\n\n- `RateLimitError`、`ServerError` 和其他 `LLMError`：主模型尝试耗尽后调用一次备用模型。\n- `SemanticLossError`：返回 `abort`，不调用备用模型，避免同一超预算输入在备用模型上重复消耗。\n- 备用模型也失败：返回 `error`，记录 `AllModelsFailed`，不伪装成功。\n\nDeepSeek 主、Claude 备当前是编排配置，不构成“主模型一定更快”或“备用模型质量更高”的实测结论。本节点的受控证据只验证编排与容错行为。\n\n## 可复现证据\n\n```bash\npython scripts/run_a1_audit.py\n```\n\n输出：`docs/evidence/a1_trace_log.txt`。该文件由确定性故障注入生成，记录来源提交、代码哈希、六个场景的预期／实际状态和组件级断言；不评价模型语义质量或生产可用性。\n"
+          }
+        ],
+        "required_facts": [
+          "warn_and_allow",
+          "允许进入"
+        ],
+        "answer": "strong 前置依赖采用 `warn_and_allow` 策略：允许进入，但返回警告（卡点预警），不直接阻断。`block`（直接阻断）本项目暂不采用。",
+        "required_fact_coverage": 1.0,
+        "matched_facts": [
+          "warn_and_allow",
+          "允许进入"
+        ],
+        "missing_facts": [],
+        "faithfulness": 5.0,
+        "answer_relevance": 5.0,
+        "reason": "答案直接引用规则中的 prerequisite_policy.strong 为 warn_and_allow，并明确说明允许进入但返回警告、不直接阻断，且指出 block 暂不采用，完全由上下文支持并直接回答问题。",
+        "status": "success"
+      },
+      {
+        "id": "Q05",
+        "query": "S2 节点的 evidence_strength 目标评分是多少？",
+        "contexts": [
+          {
+            "doc_id": "graph/experience_vector.yaml",
+            "content": "# 5 维经验矢量，每个维度 0-5 分\ndimensions:\n  complexity:       # 系统复杂度：单文件 → 多组件 → 分布式\n    scale: [single_unit, multi_component, distributed_system]\n  scale:            # 规模：数据量/用户量/代码量\n    scale: [toy, personal, production]\n  uncertainty:      # 不确定性：确定性逻辑 → 概率系统 → 对抗环境\n    scale: [deterministic, stochastic, adversarial]\n  autonomy:         # 自主性：人驱动 → Agent 半自主 → 全自主\n    scale: [human_driven, agent_assisted, agent_autonomous]\n  evidence_strength:  # 证据强度：口径 → 单点跑通 → 可复现+统计显著\n    scale: [claim, demo, reproducible_with_stats]\n\n# 每个节点声明它的\"目标矢量\"\nnode_requirements:\n  A1: {complexity: 2, scale: 1, uncertainty: 2, autonomy: 1, evidence_strength: 2}\n  A2: {complexity: 2, scale: 1, uncertainty: 3, autonomy: 2, evidence_strength: 3}\n  A3: {complexity: 3, scale: 1, uncertainty: 2, autonomy: 2, evidence_strength: 2}\n  S1: {complexity: 2, scale: 1, uncertainty: 3, autonomy: 2, evidence_strength: 3}\n  S2: {complexity: 3, scale: 2, uncertainty: 4, autonomy: 2, evidence_strength: 4}\n  S3: {complexity: 4, scale: 3, uncertainty: 3, autonomy: 2, evidence_strength: 3}"
+          },
+          {
+            "doc_id": "graph/edges.yaml",
+            "content": "# graph/edges.yaml\nedges:\n  - id: M1\n    from: S1\n    to: A2\n    artifact: 评估指标定义 + 失败样本分类表\n    consumed_at: A2 / 组件级指标设计\n    strength: strong\n    note: 跨节点迁移证据，需在 A2 文档中简短论证指标在新语境下的适用性\n\n  - id: M2\n    from: A2\n    to: S2\n    artifact: 约束变化下的行为记录 + 失败模式分类\n    consumed_at: S2 / 实验条件设计\n    strength: moderate\n    note: 作为需要被实验控制的协变量候选\n\n  - id: M3\n    from: A1\n    to: S1\n    artifact: 工具调用 trace\n    consumed_at: S1 / 失败分析与指标论证\n    strength: moderate\n    note: 作为评估样本来源，避免凭空构造靶子\n\n  - id: M4\n    from: S3\n    to: A3\n    artifact: 决策叙事\n    consumed_at: A3 / 协议设计\n    strength: weak\n    note: 不构成能力信号迁移，只丰富业务约束上下文\n"
+          },
+          {
+            "doc_id": "graph/nodes.yaml",
+            "content": "# graph/nodes.yaml\nnodes:\n  - id: A1\n    line: A                      # A / S\n    title: Agent 任务编排与工具调用\n    shared: false\n    capability_signal: >\n      能独立完成一个多步骤 Agent 的编排实现，并在代码与文档中留下\n      编排策略选择、工具注册方式、失败后重试/降级的可追溯记录。\n    evidence_requirements:        # GitHub 上必须出现的具体工件\n      - 可运行的 Agent 仓库，README 写明编排策略（顺序/路由/并行）\n      - commit message 中至少一条“为什么选 X 而不是 Y”的编排决策\n      - 一次受控失败的运行记录 + 降级行为说明\n    stages:                       # 环节拆解：3-5 个\n      - name: 场景与工具选型\n        knowledge_dependency: 无硬性依赖\n        supply_point: null\n      - name: 编排逻辑实现\n        knowledge_dependency: Python 异步 / API 调用（moderate）\n        supply_point: 节点内微型补给：asyncio 基础 + 异常处理模板\n      - name: 受控失败与降级\n        knowledge_dependency: 错误分类思维（moderate）\n        supply_point: 节点内补给：失败模式分类清单\n    prerequisites: []             # A1 无前置\n\n\n  - id: A2\n    line: A\n    title: Agent 可靠性设计与评估\n    shared: true                  # 跨岗位共享节点\n    capability_signal: >\n      能针对一个可观测的 Agent 设计组件级评估，识别失败模式，\n      并记录约束变化（token budget / 工具不可用）下的行为改变。\n    evidence_requirements:\n      - 组件级指标定义（不只看最终答案对错）\n      - 失败样本分类表\n      - 至少一条约束变化下的行为对比记录\n    stages:\n      - name: 选定评估对象\n        knowledge_dependency: 需要一个可观测 Agent（strong）\n        supply_point: 可调用 A1 产物；或在节点内构造最小靶子\n      - name: 组件级指标设计\n        knowledge_dependency: 指标设计思维（moderate）\n        supply_point: 可复用 S1 的评估指标定义（见迁移 1）\n      - name: 约束变化实验\n        knowledge_dependency: 受控对比思维（moderate）\n        supply_point: 节点内补给：单因子变化记录模板\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 若跳过 A1，需在“选定评估对象”环节自建最小 Agent\n\n  - id: A3\n    line: A\n    title: 多 Agent 协作与协议设计\n    shared: false\n    optional: true                # MVP 可选，不纳入两周验证\n    capability_signal: >\n      定义两个以上 Agent 的通信契约（消息格式、职责边界、冲突消解），\n      并留下协议文档与一次协作成功/失败记录。\n    evidence_requirements:\n      - 协议文档（消息 schema + 职责边界）\n      - 一次双 Agent 协作运行记录\n    stages:\n      - name: 协议设计\n        knowledge_dependency: 消息契约设计（moderate）\n        supply_point: 节点内补给：消息 schema 模板\n      - name: 消息契约实现          # 新增\n        knowledge_dependency: 序列化 / 反序列化与错误处理（moderate）\n        supply_point: 节点内补给：JSON Schema 校验模板 + 异常处理骨架\n      - name: 协作运行与冲突记录\n        knowledge_dependency: A1 编排基础（strong）\n        supply_point: 复用 A1 的编排骨架\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 无编排基础无法构造协作场景\n      - node: A2\n        strength: moderate\n        scope: 只在“冲突消解”环节需要评估视角\n\n\n\n  - id: S1\n    line: S\n    title: RAG 与 LLM 应用评估\n    shared: true\n    capability_signal: >\n      能构建可复现的评估流水线，选择并论证指标，标注失败样本，\n      并说明指标选择的理由与局限。\n    evidence_requirements:\n      - 可复现的评估流水线（检索侧 + 生成侧指标）\n      - 失败样本标注\n      - 一段“为什么选这个指标而不是另一个”的记录\n    stages:\n      - name: 评估集与指标选择\n        knowledge_dependency: 指标含义理解（moderate）\n        supply_point: 节点内补给：Recall@K / NDCG 速查\n      - name: 流水线实现\n        knowledge_dependency: Python 数据处理（moderate）\n        supply_point: 节点内补给：数据清洗与异常处理模板\n      - name: 失败分析与指标论证\n        knowledge_dependency: 失败归因思维（moderate）\n        supply_point: 可复用 A1 的失败记录作为样本来源（见迁移 3）\n    prerequisites: []             # 无硬性前置\n\n  - id: S2\n    line: S\n    title: 实验设计与因果推断\n    shared: false\n    capability_signal: >\n      能设计一个带流量分割和指标选择的实验，跑通统计检验，\n      并写出局限性与替代解释。\n    evidence_requirements:\n      - 实验设计文档（分割方式 + 指标选择理由）\n      - 统计检验代码（含置信区间）\n      - 局限性与替代解释段落\n    stages:\n      - name: 实验条件设计\n        knowledge_dependency: 因子识别（moderate）\n        supply_point: 可参考 A2 的约束变化记录（见迁移 2）\n      - name: 统计检验实现\n        knowledge_dependency: 基础统计（moderate）\n        supply_point: 节点内补给：置信区间计算模板\n      - name: 局限性与替代解释\n        knowledge_dependency: 批判性写作（light）\n        supply_point: null\n    prerequisites: []\n\n  - id: S3\n    line: S\n    title: 面向业务决策的建模与沟通\n    shared: false\n    capability_signal: >\n      能完成从问题定义到模型到决策建议的端到端仓库，\n      并明确说明“谁用这个结果、用来做什么决定”。\n    evidence_requirements:\n      - 端到端建模仓库\n      - README 中的决策叙事（使用者 + 决策场景）\n    stages:\n      - name: 问题定义与建模\n        knowledge_dependency: 建模基础（moderate）\n        supply_point: null\n      - name: 决策阈值与权衡分析      # 新增\n        knowledge_dependency: 指标阈值设定与 false positive / false negative 权衡（moderate）\n        supply_point: 节点内补给：混淆矩阵与代价敏感阈值选择模板\n      - name: 决策叙事撰写\n        knowledge_dependency: 因果论证（moderate）\n        supply_point: 节点内补给：决策备忘录模板\n    prerequisites:\n      - node: S2\n        strength: moderate\n        scope: 只在“决策叙事”环节需要因果思维\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+          }
+        ],
+        "required_facts": [
+          "4"
+        ],
+        "answer": "S2 节点的 evidence_strength 目标评分是 4。",
+        "required_fact_coverage": 1.0,
+        "matched_facts": [
+          "4"
+        ],
+        "missing_facts": [],
+        "faithfulness": 5.0,
+        "answer_relevance": 5.0,
+        "reason": "上下文 node_requirements 中 S2 明确为 evidence_strength: 4，答案直接且准确。",
+        "status": "success"
+      },
+      {
+        "id": "Q06",
+        "query": "SemanticLossError 触发时系统应返回什么状态，是否切换备用模型？",
+        "contexts": [
+          {
+            "doc_id": "docs/a2-reliability-matrix.md",
+            "content": "# A2 节点可靠性指标与失败分类\n\n## 1. 组件级指标定义\n\n| 指标 | 当前实现口径 | 解释限制 |\n| --- | --- | --- |\n| `primary.calls` | 主模型实际调用次数，包含重试 | 不等于请求数 |\n| `primary.retries` | 主模型发生后续尝试的次数 | 当前每次运行最多重试 1 次 |\n| `fallback.calls` | 备用模型实际调用次数 | 只有主模型可恢复失败耗尽后才发生 |\n| `tool.calls` | 注册工具执行次数 | 包含失败调用 |\n| `runs` | 当前聚合器收到的 Workflow 运行数 | 降级率的请求分母 |\n| `degradation_rate` | 降级运行数 ÷ `runs` | 不能再用主模型调用次数作分母 |\n| `primary_failure_rate` | 主模型失败次数 ÷ 主模型调用次数 | 这是尝试级失败率，不是请求级失败率 |\n| `latency_ms` | 单次 Workflow 的墙钟耗时 | 离线受控值，不代表 API 延迟 |\n| `total_tokens` | 各成功调用返回 Token 测试值之和 | 不是真实 API usage |\n\n## 2. 失败分类与预期行为\n\n| 分类 | 受控触发 | 系统预期行为 | 对应场景 |\n| --- | --- | --- | --- |\n| `RateLimitError` | 首次返回受控 429 | 主模型再尝试一次 | `retry_then_success` |\n| `ServerError` | 主模型连续两次受控 500 | 主模型尝试耗尽后切换备用模型 | `fallback_success` |\n| `SemanticLossError` | 输入超过 Token 预算 | 返回 `abort`，不切换备用模型 | `strict_token_budget` |\n| `ToolUnavailable` | 输入文件不存在 | 返回 `safe_mode`，不调用模型 | `tool_unavailable` |\n| `AllModelsFailed` | 主模型与备用模型均失败 | 返回 `error`，保留可回放输入 | `all_models_failed` |\n\n当前没有独立注入 `TimeoutError`，也没有实现指数退避。新增这些能力前，不得在矩阵中标记为已验证。\n\n## 3. 复核入口\n\n- 场景与断言：`scripts/audit_scenarios.py`\n- 报告生成：`scripts/run_a2_audit.py`\n- 离线回归：`tests/test_agent_workflow.py`、`tests/test_evidence_audits.py`\n- 结构化结果：`docs/evidence/a2_fault_injection_audit.json`\n"
+          },
+          {
+            "doc_id": "docs/a1-orchestration-design.md",
+            "content": "# A1 架构决策记录：Agent 编排与失败边界\n\n## 决策一：选择顺序编排，而不是路由或并行\n\n当前任务链路是“读取文件 → 构造总结 Prompt → 调用模型”。后一步依赖前一步输出，存在明确的数据屏障，因此使用顺序编排。引入路由或并行不会减少步骤，反而会增加状态同步和失败归因成本。\n\n工具读取失败时直接进入 `safe_mode`，不调用模型；模型不会动态选择工具。\n\n## 决策二：Workflow 管跨次重试，Harness 内只尝试一次\n\n`ProductionAgentWorkflow.run(max_attempts=2)` 控制主模型的最多两次尝试；每次调用 Harness 都固定 `max_retries=1`。这样重试次数、失败分类和组件指标只在一个层级记录，避免内外层嵌套重试导致实际调用次数不可见。\n\n当前实现使用固定 `retry_delay`，不是指数退避。受控审计中设为 0，以消除测试等待；生产参数仍需另行评估。\n\n## 决策三：可恢复失败才降级，语义损失直接终止\n\n- `RateLimitError`、`ServerError` 和其他 `LLMError`：主模型尝试耗尽后调用一次备用模型。\n- `SemanticLossError`：返回 `abort`，不调用备用模型，避免同一超预算输入在备用模型上重复消耗。\n- 备用模型也失败：返回 `error`，记录 `AllModelsFailed`，不伪装成功。\n\nDeepSeek 主、Claude 备当前是编排配置，不构成“主模型一定更快”或“备用模型质量更高”的实测结论。本节点的受控证据只验证编排与容错行为。\n\n## 可复现证据\n\n```bash\npython scripts/run_a1_audit.py\n```\n\n输出：`docs/evidence/a1_trace_log.txt`。该文件由确定性故障注入生成，记录来源提交、代码哈希、六个场景的预期／实际状态和组件级断言；不评价模型语义质量或生产可用性。\n"
+          },
+          {
+            "doc_id": "graph/nodes.yaml",
+            "content": "# graph/nodes.yaml\nnodes:\n  - id: A1\n    line: A                      # A / S\n    title: Agent 任务编排与工具调用\n    shared: false\n    capability_signal: >\n      能独立完成一个多步骤 Agent 的编排实现，并在代码与文档中留下\n      编排策略选择、工具注册方式、失败后重试/降级的可追溯记录。\n    evidence_requirements:        # GitHub 上必须出现的具体工件\n      - 可运行的 Agent 仓库，README 写明编排策略（顺序/路由/并行）\n      - commit message 中至少一条“为什么选 X 而不是 Y”的编排决策\n      - 一次受控失败的运行记录 + 降级行为说明\n    stages:                       # 环节拆解：3-5 个\n      - name: 场景与工具选型\n        knowledge_dependency: 无硬性依赖\n        supply_point: null\n      - name: 编排逻辑实现\n        knowledge_dependency: Python 异步 / API 调用（moderate）\n        supply_point: 节点内微型补给：asyncio 基础 + 异常处理模板\n      - name: 受控失败与降级\n        knowledge_dependency: 错误分类思维（moderate）\n        supply_point: 节点内补给：失败模式分类清单\n    prerequisites: []             # A1 无前置\n\n\n  - id: A2\n    line: A\n    title: Agent 可靠性设计与评估\n    shared: true                  # 跨岗位共享节点\n    capability_signal: >\n      能针对一个可观测的 Agent 设计组件级评估，识别失败模式，\n      并记录约束变化（token budget / 工具不可用）下的行为改变。\n    evidence_requirements:\n      - 组件级指标定义（不只看最终答案对错）\n      - 失败样本分类表\n      - 至少一条约束变化下的行为对比记录\n    stages:\n      - name: 选定评估对象\n        knowledge_dependency: 需要一个可观测 Agent（strong）\n        supply_point: 可调用 A1 产物；或在节点内构造最小靶子\n      - name: 组件级指标设计\n        knowledge_dependency: 指标设计思维（moderate）\n        supply_point: 可复用 S1 的评估指标定义（见迁移 1）\n      - name: 约束变化实验\n        knowledge_dependency: 受控对比思维（moderate）\n        supply_point: 节点内补给：单因子变化记录模板\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 若跳过 A1，需在“选定评估对象”环节自建最小 Agent\n\n  - id: A3\n    line: A\n    title: 多 Agent 协作与协议设计\n    shared: false\n    optional: true                # MVP 可选，不纳入两周验证\n    capability_signal: >\n      定义两个以上 Agent 的通信契约（消息格式、职责边界、冲突消解），\n      并留下协议文档与一次协作成功/失败记录。\n    evidence_requirements:\n      - 协议文档（消息 schema + 职责边界）\n      - 一次双 Agent 协作运行记录\n    stages:\n      - name: 协议设计\n        knowledge_dependency: 消息契约设计（moderate）\n        supply_point: 节点内补给：消息 schema 模板\n      - name: 消息契约实现          # 新增\n        knowledge_dependency: 序列化 / 反序列化与错误处理（moderate）\n        supply_point: 节点内补给：JSON Schema 校验模板 + 异常处理骨架\n      - name: 协作运行与冲突记录\n        knowledge_dependency: A1 编排基础（strong）\n        supply_point: 复用 A1 的编排骨架\n    prerequisites:\n      - node: A1\n        strength: strong\n        scope: 无编排基础无法构造协作场景\n      - node: A2\n        strength: moderate\n        scope: 只在“冲突消解”环节需要评估视角\n\n\n\n  - id: S1\n    line: S\n    title: RAG 与 LLM 应用评估\n    shared: true\n    capability_signal: >\n      能构建可复现的评估流水线，选择并论证指标，标注失败样本，\n      并说明指标选择的理由与局限。\n    evidence_requirements:\n      - 可复现的评估流水线（检索侧 + 生成侧指标）\n      - 失败样本标注\n      - 一段“为什么选这个指标而不是另一个”的记录\n    stages:\n      - name: 评估集与指标选择\n        knowledge_dependency: 指标含义理解（moderate）\n        supply_point: 节点内补给：Recall@K / NDCG 速查\n      - name: 流水线实现\n        knowledge_dependency: Python 数据处理（moderate）\n        supply_point: 节点内补给：数据清洗与异常处理模板\n      - name: 失败分析与指标论证\n        knowledge_dependency: 失败归因思维（moderate）\n        supply_point: 可复用 A1 的失败记录作为样本来源（见迁移 3）\n    prerequisites: []             # 无硬性前置\n\n  - id: S2\n    line: S\n    title: 实验设计与因果推断\n    shared: false\n    capability_signal: >\n      能设计一个带流量分割和指标选择的实验，跑通统计检验，\n      并写出局限性与替代解释。\n    evidence_requirements:\n      - 实验设计文档（分割方式 + 指标选择理由）\n      - 统计检验代码（含置信区间）\n      - 局限性与替代解释段落\n    stages:\n      - name: 实验条件设计\n        knowledge_dependency: 因子识别（moderate）\n        supply_point: 可参考 A2 的约束变化记录（见迁移 2）\n      - name: 统计检验实现\n        knowledge_dependency: 基础统计（moderate）\n        supply_point: 节点内补给：置信区间计算模板\n      - name: 局限性与替代解释\n        knowledge_dependency: 批判性写作（light）\n        supply_point: null\n    prerequisites: []\n\n  - id: S3\n    line: S\n    title: 面向业务决策的建模与沟通\n    shared: false\n    capability_signal: >\n      能完成从问题定义到模型到决策建议的端到端仓库，\n      并明确说明“谁用这个结果、用来做什么决定”。\n    evidence_requirements:\n      - 端到端建模仓库\n      - README 中的决策叙事（使用者 + 决策场景）\n    stages:\n      - name: 问题定义与建模\n        knowledge_dependency: 建模基础（moderate）\n        supply_point: null\n      - name: 决策阈值与权衡分析      # 新增\n        knowledge_dependency: 指标阈值设定与 false positive / false negative 权衡（moderate）\n        supply_point: 节点内补给：混淆矩阵与代价敏感阈值选择模板\n      - name: 决策叙事撰写\n        knowledge_dependency: 因果论证（moderate）\n        supply_point: 节点内补给：决策备忘录模板\n    prerequisites:\n      - node: S2\n        strength: moderate\n        scope: 只在“决策叙事”环节需要因果思维\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+          }
+        ],
+        "required_facts": [
+          "abort",
+          "不"
+        ],
+        "answer": "`SemanticLossError` 触发时系统应返回 `abort`，不切换备用模型。依据：A2 失败分类表“返回 `abort`，不切换备用模型”；A1 决策三“返回 `abort`，不调用备用模型，避免同一超预算输入在备用模型上重复消耗”。",
+        "required_fact_coverage": 1.0,
+        "matched_facts": [
+          "abort",
+          "不"
+        ],
+        "missing_facts": [],
+        "faithfulness": 5.0,
+        "answer_relevance": 5.0,
+        "reason": "答案直接回答了状态与是否切换备用模型，且与上下文中的 A2 失败分类表和 A1 决策三完全一致。",
+        "status": "success"
+      }
+    ],
+    "usage": [
+      {
+        "id": "Q01",
+        "generation": {
+          "prompt_tokens": 2530,
+          "completion_tokens": 35,
+          "total_tokens": 2565
+        },
+        "judge": {
+          "prompt_tokens": 2586,
+          "completion_tokens": 50,
+          "total_tokens": 2636
+        }
+      },
+      {
+        "id": "Q02",
+        "generation": {
+          "prompt_tokens": 2525,
+          "completion_tokens": 28,
+          "total_tokens": 2553
+        },
+        "judge": {
+          "prompt_tokens": 2573,
+          "completion_tokens": 52,
+          "total_tokens": 2625
+        }
+      },
+      {
+        "id": "Q03",
+        "generation": {
+          "prompt_tokens": 2426,
+          "completion_tokens": 19,
+          "total_tokens": 2445
+        },
+        "judge": {
+          "prompt_tokens": 2465,
+          "completion_tokens": 54,
+          "total_tokens": 2519
+        }
+      },
+      {
+        "id": "Q04",
+        "generation": {
+          "prompt_tokens": 2284,
+          "completion_tokens": 42,
+          "total_tokens": 2326
+        },
+        "judge": {
+          "prompt_tokens": 2346,
+          "completion_tokens": 66,
+          "total_tokens": 2412
+        }
+      },
+      {
+        "id": "Q05",
+        "generation": {
+          "prompt_tokens": 2341,
+          "completion_tokens": 15,
+          "total_tokens": 2356
+        },
+        "judge": {
+          "prompt_tokens": 2376,
+          "completion_tokens": 44,
+          "total_tokens": 2420
+        }
+      },
+      {
+        "id": "Q06",
+        "generation": {
+          "prompt_tokens": 2713,
+          "completion_tokens": 71,
+          "total_tokens": 2784
+        },
+        "judge": {
+          "prompt_tokens": 2804,
+          "completion_tokens": 43,
+          "total_tokens": 2847
+        }
+      }
+    ]
+  },
+  "failure_samples": [
+    {
+      "id": "Q01",
+      "query": "M1 迁移边携带什么工件，并在 A2 的哪个环节被消费？",
+      "labels": [
+        "required_fact_missing"
+      ],
+      "retrieved_doc_ids": [
+        "graph/edges.yaml",
+        "graph/nodes.yaml",
+        "docs/a2-reliability-matrix.md"
+      ],
+      "generation_error": null
+    }
+  ],
+  "metric_rationale": {
+    "retrieval": "Recall@K 检查正确文档是否进入候选池，MRR@K 检查首个正确文档的位置；当前标签是二元相关，不采用 NDCG。",
+    "generation": "Faithfulness 与 Answer Relevance 使用固定 Prompt 的 LLM-as-a-Judge；required_fact_coverage 提供可逐字复核的确定性代理指标。",
+    "comparison": "纯向量与混合检索使用同一评估集、同一文档版本和同一 Top-K；生成侧只评估混合检索，避免重复生成造成不必要消耗。"
+  },
+  "limitations": "六个仓库冒烟样本只验证评估流水线，不能外推为大规模 RAG 质量；LLM 评分存在主观性，需结合逐字事实覆盖率和人工抽检。"
+}

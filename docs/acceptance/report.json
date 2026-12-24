@@ -1,0 +1,224 @@
+[
+  {
+    "node": "A1",
+    "artifacts": [
+      "scripts/agent_workflow.py",
+      "scripts/audit_scenarios.py",
+      "scripts/run_a1_audit.py",
+      "tests/test_agent_workflow.py",
+      "docs/a1-orchestration-design.md",
+      "docs/a1-tool-registry.md",
+      "docs/evidence/inputs/controlled_summary_input.txt",
+      "docs/evidence/a1_trace_log.txt",
+      "docs/evidence/git_history.txt"
+    ],
+    "missing_files": [],
+    "attempts": 1,
+    "status": "warn",
+    "reason": "顺序编排实现、ToolRegistry 注册契约、外层重试与 Harness 单次尝试的分层、降级与 SemanticLoss 中止、以及六场景受控故障注入轨迹均有代码与可追溯文档支撑。但证据要求中的“commit message 中至少一条‘为什么选 X 而不是 Y’的编排决策”未满足：git_history.txt 中 A1 相关提交信息（如 fix(A1/A2): add reproducible controlled evidence audits）均为结果性描述，未承载顺序 vs 路由/并行的编排决策理由；该决策理由仅存在于 docs/a1-orchestration-design.md。此外 README 层面的编排策略声明未在提交中提供。",
+    "missing_signals": [
+      "git commit message 中缺少“为什么选顺序编排而不是路由/并行”的编排决策原句（决策仅在 docs/a1-orchestration-design.md，未进入 commit message）",
+      "未提交 README 中关于编排策略（顺序/路由/并行）的显式声明"
+    ],
+    "evidence_anchors": [
+      "class ToolRegistry:",
+      "self.registry.register(\"read_file\", self._tool_read_file)",
+      "except SemanticLossError as exc:",
+      "trace.append(\"[DEGRADED] 降级至 Claude 成功\")",
+      "return self._finish(\"safe_mode\", started_at, trace, safe_text)",
+      "当前任务链路是“读取文件 → 构造总结 Prompt → 调用模型”。后一步依赖前一步输出，存在明确的数据屏障，因此使用顺序编排。",
+      "fix(A1/A2): add reproducible controlled evidence audits",
+      "全部场景及组件级断言：PASS",
+      "证据范围：离线故障注入；不代表模型质量或生产可用性。"
+    ],
+    "experience_vector": {
+      "complexity": 3.0,
+      "scale": 2.0,
+      "uncertainty": 3.0,
+      "autonomy": 3.0,
+      "evidence_strength": 3.0
+    }
+  },
+  {
+    "node": "A2",
+    "artifacts": [
+      "scripts/agent_workflow.py",
+      "scripts/audit_scenarios.py",
+      "scripts/run_a2_audit.py",
+      "docs/a2-evaluation-report.md",
+      "docs/a2-reliability-matrix.md",
+      "docs/evidence/inputs/controlled_summary_input.txt",
+      "docs/evidence/a2_fault_injection_audit.json"
+    ],
+    "missing_files": [],
+    "attempts": 1,
+    "status": "verified",
+    "reason": "提交提供了组件级指标定义（calls/successes/failures/retries、degradation_rate、primary_failure_rate、tool 指标）、失败样本分类表（RateLimitError/ServerError/SemanticLossError/ToolUnavailable/AllModelsFailed 及对应场景），以及至少两条约束变化下的行为对比记录（token budget 触发 success→abort，工具不可用触发 success→safe_mode，主模型失败触发 success→degraded_success）。结构化报告中六场景断言全部通过，且明确标注为离线受控故障注入、Token 为脚本化测试值，边界声明充分。",
+    "missing_signals": [],
+    "evidence_anchors": [
+      "\"expected_behavior_change\": \"success -> abort，且不调用备用模型\"",
+      "\"expected_behavior_change\": \"success -> safe_mode，且不调用主模型\"",
+      "\"degradation_rate\": 1.0",
+      "\"error_type\": \"AllModelsFailed\"",
+      "\"component_level_metrics\":",
+      "\"all_assertions_passed\": true",
+      "\"evidence_scope\": \"offline_controlled_fault_injection\""
+    ],
+    "experience_vector": {
+      "complexity": 3.0,
+      "scale": 2.0,
+      "uncertainty": 3.0,
+      "autonomy": 3.0,
+      "evidence_strength": 4.0
+    }
+  },
+  {
+    "node": "A3",
+    "artifacts": [
+      "scripts/multi_agent_protocol.py",
+      "scripts/run_a3_audit.py",
+      "tests/test_a3_collaboration.py",
+      "tests/test_a3_conflict.py",
+      "docs/a3-multi-agent-protocol.md",
+      "docs/evidence/a3_collab_log.txt",
+      "docs/evidence/a3_collab_fail_log.txt"
+    ],
+    "missing_files": [],
+    "attempts": 2,
+    "status": "verified",
+    "reason": "协议文档给出完整消息信封与 payload Schema、Parser/Critic 职责边界及有限重解析/人工复核的冲突消解规则；两份运行日志记录了成功与失败两次完整双 Agent 协作消息链，且包含来源提交、SHA256 与断言结果。",
+    "missing_signals": [],
+    "evidence_anchors": [
+      "| `ParserAgent` | JD 原文、补充上下文、受控技能词表 | 生成 `review_skills`，报告字面提取结果与尝试次数 | 不判断技能是否满足岗位要求 |",
+      "| `CriticAgent` | `review_skills`、显式必需技能集合 | 检测缺失技能，返回 `request_reparse` 或 `accept`；无法满足时生成 `human_review` | 不修改 Parser 的文本或伪造提取结果 |",
+      "所有消息必须且只能包含以下七个顶层字段：",
+      "\"schema_version\": \"a3-controlled-collaboration-v1\"",
+      "\"status\": \"human_review\"",
+      "\"action\": \"request_reparse\"",
+      "\"action\": \"accept\"",
+      "\"all_assertions_passed\": true"
+    ],
+    "experience_vector": {
+      "complexity": 4.0,
+      "scale": 3.0,
+      "uncertainty": 2.0,
+      "autonomy": 3.0,
+      "evidence_strength": 4.0
+    }
+  },
+  {
+    "node": "S1",
+    "artifacts": [
+      "evaluation/s1_eval_dataset.json",
+      "scripts/rag_evaluator.py",
+      "scripts/s1_rag_pipeline.py",
+      "scripts/plot_retrieval.py",
+      "docs/s1-retrieval-tuning-log.md",
+      "docs/s1-generation-metrics.md",
+      "docs/evidence/s1_eval_report.json",
+      "docs/evidence/s1_generation_eval.json"
+    ],
+    "missing_files": [],
+    "attempts": 1,
+    "status": "verified",
+    "reason": "提交物覆盖 S1 三项证据要求：evaluation/s1_eval_dataset.json 固定六查询与逐查询 relevant_docs／required_facts，scripts/rag_evaluator.py 与 scripts/s1_rag_pipeline.py 实现召回侧（Recall@K、MRR@K）与生成侧（Faithfulness、Answer Relevance、Required Fact Coverage）指标并输出带时间戳、提交哈希、数据集 SHA256、模型名和真实 Token usage 的报告，可复现且未内置答案；collect_failure_samples 对检索未召回、生成／评分失败、事实缺失和低分样本打标签，报告 failure_samples 保留 Q01 的 required_fact_missing 且 docs/s1-generation-metrics.md 说明其为字面指标误报而非删改；docs/s1-retrieval-tuning-log.md 与 METRIC_RATIONALE 明确记录“为什么不是 NDCG”（二元相关标签）以及 LLM-as-a-Judge 主观性、六样本不可外推等局限。仅属小样本冒烟验证，不代表大规模泛化能力。",
+    "missing_signals": [],
+    "evidence_anchors": [
+      "\"description\": \"基于仓库真实图谱与可靠性文档的六样本冒烟评估集；用于验证流水线，不代表大规模泛化能力。\"",
+      "Recall@K 检查正确文档是否进入候选池，MRR@K 检查首个正确文档的位置；当前标签是二元相关，不采用 NDCG。",
+      "**为什么不是 NDCG**：当前标签只有相关／不相关，没有多级相关性，NDCG 不会增加有效信息。",
+      "生成失败和评分失败保留在分母中，按 0 分计入，避免隐藏失败样本。",
+      "\"labels\": [\n        \"required_fact_missing\"\n      ]",
+      "Q01 被标记为 `required_fact_missing`，但人工复核判定为**字面指标误报**：答案已经表达“A2 的组件级指标设计环节”，只是没有逐字出现标签 `A2 / 组件级指标设计`。",
+      "\"limitations\": \"六个仓库冒烟样本只验证评估流水线，不能外推为大规模 RAG 质量；LLM 评分存在主观性，需结合逐字事实覆盖率和人工抽检。\"",
+      "\"dataset_sha256\": \"182d3c9b9209e75d638d3d1e0fedcea76cddf2cf0c37351b27254c5cd076d36c\"",
+      "\"source_commit\": \"c3536488e746be39a024dad0eee7a537a72d0e8f\""
+    ],
+    "experience_vector": {
+      "complexity": 2.0,
+      "scale": 1.0,
+      "uncertainty": 3.0,
+      "autonomy": 2.0,
+      "evidence_strength": 3.0
+    }
+  },
+  {
+    "node": "S2",
+    "artifacts": [
+      "experiments/run_s2_jd_experiment.py",
+      "scripts/s2_statistics.py",
+      "evaluation/s2_experiment_config.json",
+      "evaluation/s2_jds/nvidia_fde.txt",
+      "evaluation/s2_jds/huawei_agent.txt",
+      "evaluation/s2_jds/siemens_scientist.txt",
+      "evaluation/s2_jds/transsion_fde.txt",
+      "evaluation/s2_jds/nvidia_code_agent.txt",
+      "evaluation/s2_jds/sany_agent.txt",
+      "evaluation/s2_jds/insta360_expert.txt",
+      "tests/test_s2_experiment.py",
+      "tests/test_s2_statistics.py",
+      "docs/s2_jd_experiment_design.md",
+      "docs/evidence/s2_experiment_raw.json",
+      "docs/evidence/s2_final_report.md"
+    ],
+    "missing_files": [],
+    "attempts": 2,
+    "status": "verified",
+    "reason": "提交包含完整实验设计文档（说明独立单位为7份JD、每份JD每个变体重复3次、按JD×repetition随机打乱A/B顺序并记录执行顺序，并给出主指标match_rate的定义与效度边界），统计检验代码（对JD级均值执行双侧配对t检验，报告p值、95% t置信区间和有符号Cohen's dz），以及明确的局限性与替代解释段落（指出不显著不代表等效、未执行等效性检验、样本量小与选择偏差、B同时改变长度与角色因此不能单独归因）。原始JSON显示42次请求全部成功且统计结果与代码一致，测试也覆盖失败不记0分、不完整不输出推断统计等规则。",
+    "missing_signals": [],
+    "evidence_anchors": [
+      "独立实验单位是 **7 份 JD**，不是 42 次 API 调用。",
+      "每份 JD 的 A、B 各执行 3 次，共 `7 × 2 × 3 = 42` 次计划请求。",
+      "使用局部 `random.Random(20261225)`，在每个“JD × repetition”内独立打乱 A/B 顺序。",
+      "主指标 `match_rate` 是模型按照同一 JSON 契约给出的 **0—100 自评匹配分**。",
+      "B 同时改变了 Prompt 长度、角色设定和约束措辞，因此本实验不能把任何差异单独归因于“角色设定”或“长度”。",
+      "对 7 个 JD 级均值执行双侧配对 t 检验。",
+      "报告 B−A 均值差、95% t 置信区间、p 值和有符号 Cohen's dz。",
+      "`p >= 0.05`：当前样本未检出差异，**不代表 A、B 等效**。",
+      "7 份主观选择的 JD 存在选择偏差和较低统计功效；重复采样不能替代更多独立 JD。",
+      "显著性结果只适用于当前 JD 样本和模型自评分；不显著不代表等效，显著也不证明生产质量提升。"
+    ],
+    "experience_vector": {
+      "complexity": 4.0,
+      "scale": 3.0,
+      "uncertainty": 3.0,
+      "autonomy": 4.0,
+      "evidence_strength": 4.0
+    }
+  },
+  {
+    "node": "S3",
+    "artifacts": [
+      "experiments/run_s2_jd_experiment.py",
+      "scripts/s2_statistics.py",
+      "docs/s3_business_memo.md",
+      "docs/evidence/s2_experiment_raw.json"
+    ],
+    "missing_files": [],
+    "attempts": 1,
+    "status": "verified",
+    "reason": "提交构成可复现的端到端建模链路：版本化的实验配置与七份 JD、随机化真实 DeepSeek 调用与原始响应/usage 采集、JD 级配对统计（p=0.8932479463，95% CI [-4.399765，3.923575]）、离线复核入口（--verify 不调用 API，校验计划、数据与 Prompt 哈希并复算统计），并配有明确决策叙事备忘录，指明呈报对象（技术总监／CTO）、业务使用者（未来求职者技能定位）、决策场景（是否将 A/B 离线比较用于生产选型）及建议动作（A 作为下一轮人工效度验证的低成本候选基线，B 保留对照，不请求生产上线）。证据边界声明充分。",
+    "missing_signals": [],
+    "evidence_anchors": [
+      "- **呈报对象**：技术总监／CTO。",
+      "- **业务使用者假设**：未来求职者使用技能缺口结果安排学习优先级；当前实验没有真实求职者或生产流量。",
+      "- **本次决策场景**：是否把 A／B 两种 Prompt 的离线比较用于生产选型，以及下一步应补什么证据。",
+      "**建议把 A（短 Prompt）作为下一轮人工效度验证的低成本候选基线，同时保留 B 作为对照；本次不据此作生产全量采用决策。**",
+      "本次决策请求是：**批准补充独立 JD、人工盲评和等效性设计；不请求基于当前结果直接生产上线。**",
+      "该命令不调用 API，会核对计划、数据与 Prompt 哈希，并重新计算统计结果。",
+      "实验配置为 7 份 JD，A／B 各重复 3 次，共 42 次真实 DeepSeek 调用。42 次均为 `success`，`finish_reason=stop`。独立统计单位是 7 份 JD，而不是 42 次请求。",
+      "| 均值差 B−A | −0.238095 |",
+      "| p | 0.8932479463 |",
+      "| 95% CI | [−4.399765，3.923575] |",
+      "当前样本没有提供“B 的角色与约束措辞能提高模型自评分”的证据，也没有提供足以证明“A 与 B 效果相当”的等效性证据。",
+      "- **用户与决策**：服务未来的求职者技能定位；当前管理者要决定是否投入下一轮验证，而不是是否立即全量上线。"
+    ],
+    "experience_vector": {
+      "complexity": 3.0,
+      "scale": 2.0,
+      "uncertainty": 4.0,
+      "autonomy": 4.0,
+      "evidence_strength": 4.0
+    }
+  }
+]

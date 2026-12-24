@@ -57,13 +57,19 @@ def test_manifest_paths_cannot_escape_or_point_into_quarantine_replacements():
 
 
 def test_outdated_original_paths_are_absent_or_replaced_by_new_content():
-    assert not (PROJECT_ROOT / "docs/acceptance/report.json").exists()
-    assert not (PROJECT_ROOT / "docs/evidence/a2_production_audit.json").exists()
-
     old_hashes = {
         item["original_path"]: item["sha256"]
         for item in load_manifest()["items"]
     }
+
+    # A real first-round report now occupies this path; it must not match quarantine.
+    current_report = PROJECT_ROOT / "docs/acceptance/report.json"
+    assert current_report.is_file()
+    assert hashlib.sha256(current_report.read_bytes()).hexdigest() != old_hashes[
+        "docs/acceptance/report.json"
+    ]
+    assert not (PROJECT_ROOT / "docs/evidence/a2_production_audit.json").exists()
+
     for relative_path in ("docs/evidence/s2_final_report.md", "docs/s3_business_memo.md"):
         current = PROJECT_ROOT / relative_path
         if current.exists():

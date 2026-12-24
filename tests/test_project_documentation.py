@@ -129,4 +129,6 @@ def test_limitations_no_longer_describe_harness_fix_as_pending():
 
     assert "旧 `AIHarness` 仍存在" not in limitations
     assert "response.usage.total_tokens" in limitations
-    assert "真实六节点 `run_acceptance.py` 尚未在本阶段执行" in limitations
+    assert "首轮真实六节点验收已执行" in limitations
+    assert "A1 为 WARN" in limitations
+    assert "首轮报告不得覆盖" in limitations

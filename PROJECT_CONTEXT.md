@@ -4,7 +4,7 @@
 
 AI Career Graph 是以 GitHub 为原生证据载体的 AI 职业岗位图谱与自动化能力审查引擎。能力声称必须能回溯到代码、日志、实验、原始响应、统计结果和工程决策，不能用课程证书、静态 README、随机分数或不可复现结果替代。
 
-当前工作分支：`evidence-v0.1.1`。六节点均为 **EVIDENCE_READY**，不是 VERIFIED；最终六节点验收尚未实际执行，禁止描述为“6/6 通关”或“全图完成”。文档对齐基线为 `5388962`，后续提交身份以 Git 历史为准。
+当前工作分支：`evidence-v0.1.1`。首轮真实六节点验收已执行：A2、A3、S1、S2、S3 为 **VERIFIED**，A1 为 **WARN**，禁止描述为“6/6 通关”或“全图完成”。首轮报告提交为 `0ea2c36`，来源 HEAD 为 `7550c30`；后续提交身份以 Git 历史为准。
 
 ## 2. 当前技术架构
 
@@ -23,18 +23,20 @@ AI Career Graph 是以 GitHub 为原生证据载体的 AI 职业岗位图谱与�
 
 | 节点 | 状态 | 当前证据 | 来源 |
 |---|---|---|---|
-| A1 | EVIDENCE_READY | `docs/evidence/a1_trace_log.txt` | 证据提交 `e26fb77` |
-| A2 | EVIDENCE_READY | `docs/evidence/a2_fault_injection_audit.json` | 证据提交 `e26fb77` |
-| A3 | EVIDENCE_READY | `docs/evidence/a3_collab_log.txt`、`a3_collab_fail_log.txt` | 证据提交 `beb95bc` |
-| S1 | EVIDENCE_READY | `docs/evidence/s1_eval_report.json`、`s1_generation_eval.json` | 证据提交 `f8c85b8` |
-| S2 | EVIDENCE_READY | `docs/evidence/s2_experiment_raw.json`、`s2_final_report.md` | 证据提交 `5e5c15f` |
-| S3 | EVIDENCE_READY | `docs/s3_business_memo.md` | 决策提交 `5388962`，依据 `5e5c15f` |
+| A1 | WARN | `docs/evidence/a1_trace_log.txt`；`docs/acceptance/report.json` A1 项 | 证据 `e26fb77`；审查 `0ea2c36`；需补齐 README 与历史决策提交的呈现 |
+| A2 | VERIFIED | `docs/evidence/a2_fault_injection_audit.json`；首轮报告 A2 项 | 证据 `e26fb77`；审查 `0ea2c36` |
+| A3 | VERIFIED（第 2 次尝试） | `docs/evidence/a3_collab_log.txt`、`a3_collab_fail_log.txt`；首轮报告 A3 项 | 证据 `beb95bc`；审查 `0ea2c36` |
+| S1 | VERIFIED | `docs/evidence/s1_eval_report.json`、`s1_generation_eval.json`；首轮报告 S1 项 | 证据 `f8c85b8`；审查 `0ea2c36` |
+| S2 | VERIFIED（第 2 次尝试） | `docs/evidence/s2_experiment_raw.json`、`s2_final_report.md`；首轮报告 S2 项 | 证据 `5e5c15f`；审查 `0ea2c36` |
+| S3 | VERIFIED | `docs/s3_business_memo.md`；首轮报告 S3 项 | 决策 `5388962`，依据 `5e5c15f`；审查 `0ea2c36` |
 
 详细限制见 `docs/acceptance/limitations.md`，失效材料见 `docs/review-quarantine/`。隔离区文件不得用于通关或简历量化声称。
 
 ## 4. 已测结果及其边界
 
 ### A1／A2
+
+A1 选择顺序编排而不是路由或并行：读取文件、构造 Prompt 和调用模型存在严格数据依赖，没有独立分支；路由会增加不必要的策略复杂度，并行不能满足下游输入依赖。该决策同时见 README、`docs/a1-orchestration-design.md` 与历史提交 `cd272a207d4e926f898e59725e627de6c8bbb303`。
 
 六个离线确定性故障场景覆盖工具失败、Token 预算、重试、备用模型接管和双模型失败。场景 Token 是脚本化测试值，不是 API usage，不证明生产可用性、模型质量、并发性能或云服务 SLA。
 
@@ -71,4 +73,4 @@ Dify＋Ollama、Qwen2.5、AutoDL 云边链路和旧“混合检索区分度 0.01
 
 ## 7. 当前操作约束
 
-先完成代码、测试、依赖和总览文档的一致性提交，再考虑真实六节点验收。`scripts/run_acceptance.py` 的真实执行会调用 DeepSeek 并覆盖 `docs/acceptance/report.json`，必须在明确授权后运行。验收结果是什么样就保存什么样；只有真实报告支持时，才可把对应节点升级为 VERIFIED。最终只推送 `evidence-v0.1.1`，不直接推送 `main`。
+首轮真实验收报告已冻结在 `0ea2c36`，不得覆盖或修改。A1 当前保持 WARN；补齐 README 编排声明和历史提交证据后，单独复核必须写入 `docs/acceptance/a1_rerun.json`，并再次获得 1—3 次 DeepSeek 调用的明确授权。A3 与 S2 首轮均为第二次尝试通过，第一次 error 详情未保存，不能声称一次通过。后续运行器保存逐次状态与脱敏原因。最终只推送 `evidence-v0.1.1`，不直接推送 `main`。

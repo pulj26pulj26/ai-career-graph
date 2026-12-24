@@ -2,18 +2,20 @@
 
 以 GitHub 为原生证据载体的 AI 职业岗位图谱与自动化能力审查引擎：用真实代码、日志、实验、原始响应和工程决策证明能力，而不是用课程证书、静态 README 或不可复现指标包装能力。
 
-当前分支为 `evidence-v0.1.1`。六个节点均处于 **EVIDENCE_READY**：已有可复核代码与证据，但最终六节点验收尚未执行，不能写成“6/6 通关”或“全图完成”。
+当前分支为 `evidence-v0.1.1`。首轮真实六节点验收已执行并保存：A2、A3、S1、S2、S3 为 **VERIFIED**，A1 为 **WARN**。这不是“6/6 通关”或“全图完成”；EVIDENCE_READY 是验收前状态，现已被实际审查结果替换。
+
+首轮报告：`docs/acceptance/report.json`，提交 `0ea2c36c2c4adc836c233428fc0efbdb0ba7df2c`，SHA256 `aac86526a64340c56c53cc783dd4a8d821d2ee6a85d6c9fe018442abe374e044`。A3 和 S2 在第二次尝试后通过，首轮报告未保存第一次 error 的详情，因此不声称一次通过。
 
 ## 1. 当前证据状态
 
 | 节点 | 当前状态 | 主要证据 | 代码／证据来源 | 能证明什么，不能证明什么 |
 |---|---|---|---|---|
-| A1 Agent 任务编排与工具调用 | EVIDENCE_READY | `docs/evidence/a1_trace_log.txt` | 代码 `2b55565`；证据 `e26fb77` | 证明离线受控编排与失败路径；不证明生产可用性 |
-| A2 Agent 可靠性设计与评估 | EVIDENCE_READY | `docs/evidence/a2_fault_injection_audit.json` | 代码 `2b55565`、`666f425`；证据 `e26fb77` | 证明六场景故障注入；Token 是测试值，不是 API usage |
-| A3 多 Agent 协作与协议设计 | EVIDENCE_READY | `docs/evidence/a3_collab_log.txt`、`docs/evidence/a3_collab_fail_log.txt` | 代码 `6a0e18f`；证据 `beb95bc` | 证明严格消息契约、冲突恢复和人工复核退出；不证明 LLM 语义质量 |
-| S1 RAG 与 LLM 应用评估 | EVIDENCE_READY | `docs/evidence/s1_eval_report.json`、`docs/evidence/s1_generation_eval.json` | 代码 `c353648`；证据 `f8c85b8` | 证明六样本真实评估流水线；不能外推为开放领域质量 |
-| S2 实验设计与因果推断 | EVIDENCE_READY | `docs/evidence/s2_experiment_raw.json`、`docs/evidence/s2_final_report.md` | 代码 `e4770bd`；证据 `5e5c15f` | 证明 42 次完整真实调用与配对统计；未检出差异不代表等效 |
-| S3 面向业务决策的建模与沟通 | EVIDENCE_READY | `docs/s3_business_memo.md` | 决策提交 `5388962`；依据 `5e5c15f` | 证明数据到决策建议的可追溯链路；不证明生产收益 |
+| A1 Agent 任务编排与工具调用 | WARN | `docs/evidence/a1_trace_log.txt`；首轮报告 A1 项 | 代码 `2b55565`；证据 `e26fb77`；审查 `0ea2c36` | 实现与故障路径有证据，但首轮未完整呈现编排决策链；不证明生产可用性 |
+| A2 Agent 可靠性设计与评估 | VERIFIED | `docs/evidence/a2_fault_injection_audit.json`；首轮报告 A2 项 | 代码 `2b55565`、`666f425`；证据 `e26fb77`；审查 `0ea2c36` | 六场景故障注入通过最终复核；Token 是测试值，不是 API usage |
+| A3 多 Agent 协作与协议设计 | VERIFIED（第 2 次尝试） | `docs/evidence/a3_collab_log.txt`、`docs/evidence/a3_collab_fail_log.txt`；首轮报告 A3 项 | 代码 `6a0e18f`；证据 `beb95bc`；审查 `0ea2c36` | 严格消息契约、冲突恢复和人工复核退出通过最终复核；不证明 LLM 语义质量 |
+| S1 RAG 与 LLM 应用评估 | VERIFIED | `docs/evidence/s1_eval_report.json`、`docs/evidence/s1_generation_eval.json`；首轮报告 S1 项 | 代码 `c353648`；证据 `f8c85b8`；审查 `0ea2c36` | 六样本真实评估流水线通过复核；不能外推为开放领域质量 |
+| S2 实验设计与因果推断 | VERIFIED（第 2 次尝试） | `docs/evidence/s2_experiment_raw.json`、`docs/evidence/s2_final_report.md`；首轮报告 S2 项 | 代码 `e4770bd`；证据 `5e5c15f`；审查 `0ea2c36` | 42 次完整真实调用与配对统计通过最终复核；未检出差异不代表等效 |
+| S3 面向业务决策的建模与沟通 | VERIFIED | `docs/s3_business_memo.md`；首轮报告 S3 项 | 决策 `5388962`；依据 `5e5c15f`；审查 `0ea2c36` | 数据到决策建议的可追溯链路通过复核；不证明生产收益 |
 
 状态定义和未实现能力见 [`evidence-status.md`](evidence-status.md)，完整证据矩阵见 [`PROOF_OF_WORK.md`](PROOF_OF_WORK.md)，限制声明见 [`docs/acceptance/limitations.md`](docs/acceptance/limitations.md)。
 
@@ -54,6 +56,12 @@ flowchart LR
 | S2 实验 | `experiments/run_s2_jd_experiment.py`、`scripts/s2_statistics.py` | 固定种子、逐 JD 与 repetition 打乱 A/B、原始响应、配对统计、离线复核 |
 | 控制台 | `web_console.py` | 所有门禁通过后写入真实 `st.session_state.active_nodes` |
 
+### A1 编排策略：顺序，而非路由或并行
+
+当前任务链路是“读取文件 → 构造总结 Prompt → 调用模型”。后一步依赖前一步输出，存在严格的数据依赖屏障，因此选择**顺序编排**。当前没有需要分类到不同执行链的分支，路由只会增加不必要的策略复杂度；也没有可以独立执行的模型任务，并行无法消除下游对上游输入的依赖。
+
+该取舍同时存在于 `docs/a1-orchestration-design.md` 和历史提交 `cd272a207d4e926f898e59725e627de6c8bbb303`。验收时通过 `README.md` 与 `docs/evidence/git_history.txt` 同时挂载代码说明和真实 commit message，避免只提交结果性提交描述。
+
 ### Harness 调用边界
 
 - `AIHarness()` 初始化不读取或打印 Key，也不创建客户端；只有实际调用对应提供方时才检查凭据并创建客户端。
@@ -80,7 +88,7 @@ python scripts/s1_rag_pipeline.py --validate-data
 
 `pytest.ini` 将默认收集范围限制为 `tests/`，并排除 `docs/review-quarantine/`。隔离区保存的是仅供审计的历史材料，其中旧测试可能写入原证据路径，绝不能被全量回归执行。复核时可先运行 `python -m pytest --collect-only -q`，确认收集输出不包含隔离区路径。
 
-六节点 `scripts/run_acceptance.py` 的真实执行不属于离线复核：它会调用 DeepSeek，并覆盖写入 `docs/acceptance/report.json`。在代码、文档和证据清单最终确认前，不执行该命令，也不把 EVIDENCE_READY 自行升级为 VERIFIED。
+六节点 `scripts/run_acceptance.py` 的真实执行不属于离线复核：它会调用 DeepSeek，并覆盖写入 `docs/acceptance/report.json`。首轮报告已经冻结提交；后续 A1 单独复核必须写入独立报告，不能覆盖首轮结果。任何 VERIFIED 升级都必须由对应真实报告支持。
 
 ## 5. 当前真实结果
 

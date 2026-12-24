@@ -71,6 +71,8 @@ def test_default_acceptance_set_covers_six_nodes_with_correct_sources():
     assert "docs/evidence/a2_fault_injection_audit.json" in by_node["A2"]
     assert "docs/evidence/a2_production_audit.json" not in by_node["A2"]
     assert "scripts/run_a1_audit.py" in by_node["A1"]
+    assert "README.md" in by_node["A1"]
+    assert "docs/evidence/git_history.txt" in by_node["A1"]
     assert "scripts/audit_scenarios.py" in by_node["A2"]
     assert all(
         "review-quarantine" not in path
@@ -95,6 +97,7 @@ def test_missing_file_short_circuits_without_model_call(tmp_path):
     assert report[0]["status"] == "missing_file"
     assert report[0]["missing_files"] == ["missing.log"]
     assert report[0]["attempts"] == 0
+    assert report[0]["attempt_history"] == []
     assert not (tmp_path / "out" / "report.json.tmp").exists()
 
 
@@ -138,6 +141,11 @@ def test_error_is_retried_up_to_three_attempts(tmp_path):
     assert len(checker.calls) == 3
     assert report[0]["status"] == "verified"
     assert report[0]["attempts"] == 3
+    assert report[0]["attempt_history"] == [
+        {"attempt": 1, "status": "error", "reason": "离线验收测试。"},
+        {"attempt": 2, "status": "error", "reason": "离线验收测试。"},
+        {"attempt": 3, "status": "verified", "reason": "离线验收测试。"},
+    ]
 
 
 def test_non_error_status_is_not_retried(tmp_path):
@@ -156,6 +164,9 @@ def test_non_error_status_is_not_retried(tmp_path):
     assert len(checker.calls) == 1
     assert report[0]["status"] == "warn"
     assert report[0]["attempts"] == 1
+    assert report[0]["attempt_history"] == [
+        {"attempt": 1, "status": "warn", "reason": "离线验收测试。"}
+    ]
 
 
 def test_error_stops_at_configured_attempt_limit(tmp_path):

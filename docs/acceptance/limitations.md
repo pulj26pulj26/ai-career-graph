@@ -45,8 +45,9 @@
 
 ## 验收状态
 
-- A1／A2／A3 已有离线受控证据，S1 已有小样本真实评估，S2 已有完整真实配对实验，S3 已按新证据重写决策备忘录。
-- “证据已重建”不等于“六节点已通过”。旧 `docs/acceptance/report.json` 已隔离，不能作为当前结果。
-- 06 收尾已覆盖 Harness、命令行返回值、依赖声明和 README／PROJECT_CONTEXT／PROOF_OF_WORK 一致性；这些修改仍须先完成离线回归与 Git 提交。
-- 06B 增加 pytest 收集边界：隔离区旧测试只作为审计副本保存，不得被执行。全量回归前后应比较 `docs/evidence/` 哈希，防止测试改写正式证据。
-- 真实六节点 `run_acceptance.py` 尚未在本阶段执行。只有明确授权后才能运行；该操作会调用 DeepSeek 并覆盖 `docs/acceptance/report.json`，结果必须原样保存，再据此更新节点状态。
+- 首轮真实六节点验收已执行，报告原样保存在 `docs/acceptance/report.json`，提交为 `0ea2c36`，SHA256 为 `aac86526a64340c56c53cc783dd4a8d821d2ee6a85d6c9fe018442abe374e044`。
+- A2、A3、S1、S2、S3 为 VERIFIED；A1 为 WARN。当前不能描述为“全图通过”。
+- A1 的 WARN 来自证据呈现缺口：最近 20 条 Git 日志截掉了历史编排决策提交 `cd272a207d4e926f898e59725e627de6c8bbb303`，且 A1 清单未挂载 README。补齐后仍需真实单独复核，不能由文档作者直接改成 VERIFIED。
+- A3 和 S2 在第二次尝试后通过；首轮运行器只保存最终响应，没有保存第一次 error 的详情，因此只能声称最终通过。07 之后的运行器新增逐次状态与脱敏原因记录，但不追溯补写首轮未知详情。
+- 06B 已增加 pytest 收集边界：隔离区旧测试只作为审计副本保存，不得被执行。全量回归前后应比较 `docs/evidence/` 哈希，防止测试改写正式证据。
+- 首轮报告不得覆盖。A1 后续复核使用 `docs/acceptance/a1_rerun.json`，真实运行前仍需明确授权 1—3 次 DeepSeek 调用；结果无论是什么都原样保存。

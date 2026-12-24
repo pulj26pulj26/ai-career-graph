@@ -15,6 +15,7 @@ ACCEPTANCE_SET = [
     {
         "node": "A1",
         "artifacts": [
+            "README.md",
             "scripts/agent_workflow.py",
             "scripts/audit_scenarios.py",
             "scripts/run_a1_audit.py",
@@ -190,6 +191,7 @@ def run_acceptance(
             "artifacts": list(artifacts),
             "missing_files": missing_files,
             "attempts": 0,
+            "attempt_history": [],
         }
 
         print(f"\n▶ 正在验收节点：{node}")
@@ -221,9 +223,16 @@ def run_acceptance(
             continue
 
         result = None
+        attempt_history = []
         for attempt in range(1, max_attempts + 1):
             result = checker.review_evidence(node, submission)
             status = result.get("status")
+            attempt_history.append({
+                "attempt": attempt,
+                "status": status,
+                # Preserve the sanitized failure reason, not raw provider responses.
+                "reason": str(result.get("reason", ""))[:1000],
+            })
             if status != "error" or attempt == max_attempts:
                 break
             if retry_delay:
@@ -233,6 +242,7 @@ def run_acceptance(
             **base_result,
             **result,
             "attempts": attempt,
+            "attempt_history": attempt_history,
         }
         report.append(result)
         print(f"  判定结果：{result.get('status')}；尝试次数：{attempt}")

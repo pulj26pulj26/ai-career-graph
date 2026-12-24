@@ -1,3 +1,5 @@
+829dd011d113c88d0196eeb547b41853f4c399cc	2026-12-25T06:43:16+08:00	test(quarantine): prevent archived tests from overwriting evidence
+c2b04f77d4a08d4963f9f528566d63d93d8b1b4e	2026-12-25T06:14:53+08:00	docs(evidence): refresh final review navigation
 9e755c7f258872984c5bafcca18502a1072db24c	2026-12-25T06:14:38+08:00	fix(reliability): align model gateway and evidence documentation
 5388962b2be91f467bc8f31fee3a4897f4b0f84d	2026-12-25T05:47:04+08:00	docs(S3): align decisions with measured prompt evidence
 5e5c15fafd5f81536f582f55e319041f80d1f8be	2026-12-25T05:25:15+08:00	test(S2): record reproducible DeepSeek paired experiment
@@ -16,5 +18,3 @@ b874cb4df1fff714204a488de36610a0c3395cc7	2026-12-24T19:51:12+08:00	fix(graph): a
 2b55565c09810454d4b3d30adfd310ea077a8bcc	2026-12-24T17:57:45+08:00	fix(A1/A2): isolate retry control and verify fallback paths
 d03c220f4046c193970ed2d71f0862ea01d278ca	2026-12-09T18:04:12+08:00	chore: execute methodology v0.1 acceptance review. Real audit reveals early nodes (A1/A2/S1) lack structured logs, proving system objectivity.
 bc765cd4427050c42fa0246c3d8c2519700d7527	2026-12-09T17:55:08+08:00	fix(A1): 修复 query_db 工具调用逻辑，对齐代码与架构文档
-d91813df3b8eac6d225c8b25293cd300f4e80d9b	2026-12-09T17:08:25+08:00	fix(A1): 实现 _fallback 方法返回真实安全文本 —— 选择安全模式(Safe Mode) 而非抛出异常，是为了保证上游业务流的连贯性。
-08256449c8682585ada020373e55fd057a52edd9	2026-12-09T15:09:44+08:00	docs: standardize ADR file naming sequence and resolve missing ADR-006

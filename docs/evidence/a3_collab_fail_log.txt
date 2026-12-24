@@ -1,0 +1,148 @@
+{
+  "title": "A3 双 Agent 未解决冲突与人工复核记录",
+  "schema_version": "a3-controlled-collaboration-v1",
+  "generated_at_utc": "2026-12-24T20:22:03.902337+00:00",
+  "source_commit": "6a0e18f9335e09cf7d237d44a392fc05817acb73",
+  "source_sha256": {
+    "scripts/multi_agent_protocol.py": "e61e87ebc75effc17cffd75cdb31920b1a28d1a1b96f623b8580c809614cf2ba",
+    "scripts/run_a3_audit.py": "02e5b3fd22621ffc04ddf207cf5d3da4adf0cd3ede454250b370a5e73f7f9257",
+    "tests/test_a3_collaboration.py": "20e6ba9b66072cb0351ae4e3551ab15fe78aa15cc1c07a5411fac1ea0ff6d817",
+    "tests/test_a3_conflict.py": "f23ecaff7685e34b64ee4e7b94703ab6295556707547013f06e64e4c0a191dca",
+    "docs/a3-multi-agent-protocol.md": "763dd89b32ede5d0b3ff2b235b67616c3a82e97e4fa850c0c4a35f46bd83505a"
+  },
+  "evidence_scope": "offline_deterministic_two_agent_protocol",
+  "external_api_calls": 0,
+  "model_quality_evaluated": false,
+  "production_availability_evaluated": false,
+  "parser_implementation": "controlled_casefold_keyword_extraction_not_rag",
+  "scenario_order": [
+    "conflict_unresolved"
+  ],
+  "scenarios": {
+    "conflict_unresolved": {
+      "status": "human_review",
+      "trace_id": "7eac1d99-627d-4a7c-86d9-5e02e65261eb",
+      "jd_id": "controlled-conflict-unresolved",
+      "reparse_count": 1,
+      "validated_skills": [],
+      "missing_skills": [
+        "Foundry"
+      ],
+      "reason": "重解析后仍存在冲突或没有补充上下文，转人工复核。",
+      "message_count": 5,
+      "messages": [
+        {
+          "trace_id": "7eac1d99-627d-4a7c-86d9-5e02e65261eb",
+          "message_id": "0b1d6c5f-a78d-4449-ad7c-4b559897ef53",
+          "sender": "ParserAgent",
+          "receiver": "CriticAgent",
+          "action": "review_skills",
+          "payload": {
+            "jd_id": "controlled-conflict-unresolved",
+            "extracted_skills": [
+              "Python"
+            ],
+            "attempt": 0
+          },
+          "timestamp_utc": "2026-12-24T20:22:03.692394+00:00"
+        },
+        {
+          "trace_id": "7eac1d99-627d-4a7c-86d9-5e02e65261eb",
+          "message_id": "aa920ef0-0af4-48f5-8a66-e668b89d8882",
+          "sender": "CriticAgent",
+          "receiver": "ParserAgent",
+          "action": "request_reparse",
+          "payload": {
+            "jd_id": "controlled-conflict-unresolved",
+            "missing_skills": [
+              "Agent",
+              "Foundry"
+            ],
+            "reason": "必需技能缺失，需要补充上下文后重解析。",
+            "attempt": 0
+          },
+          "timestamp_utc": "2026-12-24T20:22:03.692521+00:00"
+        },
+        {
+          "trace_id": "7eac1d99-627d-4a7c-86d9-5e02e65261eb",
+          "message_id": "a867eb26-463c-4db8-9434-0b47558d1ac9",
+          "sender": "ParserAgent",
+          "receiver": "CriticAgent",
+          "action": "review_skills",
+          "payload": {
+            "jd_id": "controlled-conflict-unresolved",
+            "extracted_skills": [
+              "Python",
+              "Agent"
+            ],
+            "attempt": 1
+          },
+          "timestamp_utc": "2026-12-24T20:22:03.692662+00:00"
+        },
+        {
+          "trace_id": "7eac1d99-627d-4a7c-86d9-5e02e65261eb",
+          "message_id": "922151b1-e6df-4eed-ab27-5fbcd4cc9f4f",
+          "sender": "CriticAgent",
+          "receiver": "ParserAgent",
+          "action": "request_reparse",
+          "payload": {
+            "jd_id": "controlled-conflict-unresolved",
+            "missing_skills": [
+              "Foundry"
+            ],
+            "reason": "必需技能缺失，需要补充上下文后重解析。",
+            "attempt": 1
+          },
+          "timestamp_utc": "2026-12-24T20:22:03.692774+00:00"
+        },
+        {
+          "trace_id": "7eac1d99-627d-4a7c-86d9-5e02e65261eb",
+          "message_id": "5de71a70-a92c-4f15-856f-51462d9ff2af",
+          "sender": "CriticAgent",
+          "receiver": "ParserAgent",
+          "action": "human_review",
+          "payload": {
+            "jd_id": "controlled-conflict-unresolved",
+            "missing_skills": [
+              "Foundry"
+            ],
+            "reason": "重解析后仍存在冲突或没有补充上下文，转人工复核。",
+            "reparse_count": 1
+          },
+          "timestamp_utc": "2026-12-24T20:22:03.692889+00:00"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "description": "三个受控场景的状态与预期完全一致",
+      "status": "PASS"
+    },
+    {
+      "description": "直接成功场景不发生重解析",
+      "status": "PASS"
+    },
+    {
+      "description": "冲突恢复场景恰好重解析一次，并由 CriticAgent 接受",
+      "status": "PASS"
+    },
+    {
+      "description": "未解决冲突恰好重解析一次，最终转人工复核而非成功",
+      "status": "PASS"
+    },
+    {
+      "description": "每条消息均可重新通过 Schema 校验",
+      "status": "PASS"
+    },
+    {
+      "description": "同一 Trace 内消息 ID 唯一，Trace ID 保持一致",
+      "status": "PASS"
+    },
+    {
+      "description": "所有消息时间均带时区，且不使用旧写死时间戳",
+      "status": "PASS"
+    }
+  ],
+  "all_assertions_passed": true
+}

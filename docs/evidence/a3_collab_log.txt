@@ -1,0 +1,184 @@
+{
+  "title": "A3 双 Agent 协作成功与冲突恢复记录",
+  "schema_version": "a3-controlled-collaboration-v1",
+  "generated_at_utc": "2026-12-24T20:22:03.902337+00:00",
+  "source_commit": "6a0e18f9335e09cf7d237d44a392fc05817acb73",
+  "source_sha256": {
+    "scripts/multi_agent_protocol.py": "e61e87ebc75effc17cffd75cdb31920b1a28d1a1b96f623b8580c809614cf2ba",
+    "scripts/run_a3_audit.py": "02e5b3fd22621ffc04ddf207cf5d3da4adf0cd3ede454250b370a5e73f7f9257",
+    "tests/test_a3_collaboration.py": "20e6ba9b66072cb0351ae4e3551ab15fe78aa15cc1c07a5411fac1ea0ff6d817",
+    "tests/test_a3_conflict.py": "f23ecaff7685e34b64ee4e7b94703ab6295556707547013f06e64e4c0a191dca",
+    "docs/a3-multi-agent-protocol.md": "763dd89b32ede5d0b3ff2b235b67616c3a82e97e4fa850c0c4a35f46bd83505a"
+  },
+  "evidence_scope": "offline_deterministic_two_agent_protocol",
+  "external_api_calls": 0,
+  "model_quality_evaluated": false,
+  "production_availability_evaluated": false,
+  "parser_implementation": "controlled_casefold_keyword_extraction_not_rag",
+  "scenario_order": [
+    "direct_success",
+    "conflict_resolved"
+  ],
+  "scenarios": {
+    "direct_success": {
+      "status": "success",
+      "trace_id": "771d932f-2836-4539-b676-b72401491448",
+      "jd_id": "controlled-direct-success",
+      "reparse_count": 0,
+      "validated_skills": [
+        "Python",
+        "Ontology"
+      ],
+      "missing_skills": [],
+      "reason": "全部必需技能通过审查。",
+      "message_count": 2,
+      "messages": [
+        {
+          "trace_id": "771d932f-2836-4539-b676-b72401491448",
+          "message_id": "3c4d88be-16a7-45df-9447-8db8301c1459",
+          "sender": "ParserAgent",
+          "receiver": "CriticAgent",
+          "action": "review_skills",
+          "payload": {
+            "jd_id": "controlled-direct-success",
+            "extracted_skills": [
+              "Python",
+              "Ontology"
+            ],
+            "attempt": 0
+          },
+          "timestamp_utc": "2026-12-24T20:22:03.690982+00:00"
+        },
+        {
+          "trace_id": "771d932f-2836-4539-b676-b72401491448",
+          "message_id": "526db158-c47d-4cc3-bfc4-9446e7b464eb",
+          "sender": "CriticAgent",
+          "receiver": "ParserAgent",
+          "action": "accept",
+          "payload": {
+            "jd_id": "controlled-direct-success",
+            "validated_skills": [
+              "Python",
+              "Ontology"
+            ],
+            "reparse_count": 0
+          },
+          "timestamp_utc": "2026-12-24T20:22:03.691297+00:00"
+        }
+      ]
+    },
+    "conflict_resolved": {
+      "status": "success",
+      "trace_id": "6eb5d416-a881-4dd3-8ba2-4c7999b4dabf",
+      "jd_id": "controlled-conflict-resolved",
+      "reparse_count": 1,
+      "validated_skills": [
+        "Python",
+        "Agent",
+        "Foundry"
+      ],
+      "missing_skills": [],
+      "reason": "全部必需技能通过审查。",
+      "message_count": 4,
+      "messages": [
+        {
+          "trace_id": "6eb5d416-a881-4dd3-8ba2-4c7999b4dabf",
+          "message_id": "23a1cbb7-9121-44a7-a995-3bca847acfaa",
+          "sender": "ParserAgent",
+          "receiver": "CriticAgent",
+          "action": "review_skills",
+          "payload": {
+            "jd_id": "controlled-conflict-resolved",
+            "extracted_skills": [
+              "Python",
+              "Agent"
+            ],
+            "attempt": 0
+          },
+          "timestamp_utc": "2026-12-24T20:22:03.691627+00:00"
+        },
+        {
+          "trace_id": "6eb5d416-a881-4dd3-8ba2-4c7999b4dabf",
+          "message_id": "de200c8a-96c2-4357-b3c8-dd565f438286",
+          "sender": "CriticAgent",
+          "receiver": "ParserAgent",
+          "action": "request_reparse",
+          "payload": {
+            "jd_id": "controlled-conflict-resolved",
+            "missing_skills": [
+              "Foundry"
+            ],
+            "reason": "必需技能缺失，需要补充上下文后重解析。",
+            "attempt": 0
+          },
+          "timestamp_utc": "2026-12-24T20:22:03.691780+00:00"
+        },
+        {
+          "trace_id": "6eb5d416-a881-4dd3-8ba2-4c7999b4dabf",
+          "message_id": "7100dfc0-835e-4796-a8bd-23f94d82a6bd",
+          "sender": "ParserAgent",
+          "receiver": "CriticAgent",
+          "action": "review_skills",
+          "payload": {
+            "jd_id": "controlled-conflict-resolved",
+            "extracted_skills": [
+              "Python",
+              "Agent",
+              "Foundry"
+            ],
+            "attempt": 1
+          },
+          "timestamp_utc": "2026-12-24T20:22:03.691929+00:00"
+        },
+        {
+          "trace_id": "6eb5d416-a881-4dd3-8ba2-4c7999b4dabf",
+          "message_id": "1f4c8cdd-d932-4df1-b28d-bb055afddfcb",
+          "sender": "CriticAgent",
+          "receiver": "ParserAgent",
+          "action": "accept",
+          "payload": {
+            "jd_id": "controlled-conflict-resolved",
+            "validated_skills": [
+              "Python",
+              "Agent",
+              "Foundry"
+            ],
+            "reparse_count": 1
+          },
+          "timestamp_utc": "2026-12-24T20:22:03.692063+00:00"
+        }
+      ]
+    }
+  },
+  "assertions": [
+    {
+      "description": "三个受控场景的状态与预期完全一致",
+      "status": "PASS"
+    },
+    {
+      "description": "直接成功场景不发生重解析",
+      "status": "PASS"
+    },
+    {
+      "description": "冲突恢复场景恰好重解析一次，并由 CriticAgent 接受",
+      "status": "PASS"
+    },
+    {
+      "description": "未解决冲突恰好重解析一次，最终转人工复核而非成功",
+      "status": "PASS"
+    },
+    {
+      "description": "每条消息均可重新通过 Schema 校验",
+      "status": "PASS"
+    },
+    {
+      "description": "同一 Trace 内消息 ID 唯一，Trace ID 保持一致",
+      "status": "PASS"
+    },
+    {
+      "description": "所有消息时间均带时区，且不使用旧写死时间戳",
+      "status": "PASS"
+    }
+  ],
+  "all_assertions_passed": true
+}

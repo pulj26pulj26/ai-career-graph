@@ -1,3 +1,6 @@
+d55b6b0d45d3364915bd06c577030ef7aca4aaf6	2026-12-25T07:21:57+08:00	fix(A1): expose sequential orchestration decision evidence
+0ea2c36c2c4adc836c233428fc0efbdb0ba7df2c	2026-12-25T07:03:00+08:00	test(acceptance): record five verified nodes and A1 warning
+7550c303c7975281008a1abce47a3f79853b9deb	2026-12-25T06:43:24+08:00	docs(evidence): record quarantine collection safeguard
 829dd011d113c88d0196eeb547b41853f4c399cc	2026-12-25T06:43:16+08:00	test(quarantine): prevent archived tests from overwriting evidence
 c2b04f77d4a08d4963f9f528566d63d93d8b1b4e	2026-12-25T06:14:53+08:00	docs(evidence): refresh final review navigation
 9e755c7f258872984c5bafcca18502a1072db24c	2026-12-25T06:14:38+08:00	fix(reliability): align model gateway and evidence documentation
@@ -18,3 +21,63 @@ b874cb4df1fff714204a488de36610a0c3395cc7	2026-12-24T19:51:12+08:00	fix(graph): a
 2b55565c09810454d4b3d30adfd310ea077a8bcc	2026-12-24T17:57:45+08:00	fix(A1/A2): isolate retry control and verify fallback paths
 d03c220f4046c193970ed2d71f0862ea01d278ca	2026-12-09T18:04:12+08:00	chore: execute methodology v0.1 acceptance review. Real audit reveals early nodes (A1/A2/S1) lack structured logs, proving system objectivity.
 bc765cd4427050c42fa0246c3d8c2519700d7527	2026-12-09T17:55:08+08:00	fix(A1): 修复 query_db 工具调用逻辑，对齐代码与架构文档
+d91813df3b8eac6d225c8b25293cd300f4e80d9b	2026-12-09T17:08:25+08:00	fix(A1): 实现 _fallback 方法返回真实安全文本 —— 选择安全模式(Safe Mode) 而非抛出异常，是为了保证上游业务流的连贯性。
+08256449c8682585ada020373e55fd057a52edd9	2026-12-09T15:09:44+08:00	docs: standardize ADR file naming sequence and resolve missing ADR-006
+a7341baaa57b1fa4a25d8df7f70b2cd251caf1c3	2026-12-07T17:14:15+08:00	feat(S3): 完成基于 S2 真实数据支撑的 ROI 决策备忘录，指导生产环境采用短 Prompt 降本增效。
+53b38ab15795ec4d4d273cdb01cfefae0e28d3c4	2026-12-07T17:11:13+08:00	chore: remove jupyter checkpoints and update gitignore
+68f3e32112780870cf863c6e539daa17d49e88a2	2026-12-07T17:06:17+08:00	feat(S2): 通关 S2 节点 - 完成真实 A/B 实验与统计学检验，补全 SRE 指标
+d8f78fdb296d7e914dfaccb4bc4cb5671ee6e5af	2026-12-07T17:00:28+08:00	feat(S2): 实现随机化交叉设计与 Monte Carlo 采样的 A/B 测试
+a7bc24d84c585d2d678c90154d9a183052f1eb64	2026-12-07T15:36:44+08:00	feat(S2): 补充统计功效分析，针对不显著结果提供学术解读与工程 ROI 决策依据。
+ca451d3ebb4e8faaf0712b05891367c261ceb0c2	2026-12-07T15:30:28+08:00	feat(S2): 实现基于真实 JD 的 A/B 对照实验，加入配对 T 检验与置信区间计算，并输出局限性声明。
+aeb4a12728b57eb65c129a4ea7fa05cf21e21149	2026-12-07T15:22:43+08:00	feat(S2): 构建包含 7 份真实高薪 JD 的岗位评估数据集，实现基于大模型的技能覆盖率与 Gap 自动化量化分析。
+00533f2da8cc0b92663bc1b11ae8afd7b00b20c7	2026-12-07T11:00:52+08:00	feat(S2): 完成真实大模型长文本延迟 A/B 测试 —— 使用真实 API 调用与 T 检验分析，P-value 证实存在显著差异。
+d74710fc8aa745966ebdb9d92d9e60f7c80d51f4	2026-12-07T10:04:42+08:00	feat(A2): 选用主备降级(Fallback)而非无限重试。针对 ServerError 等不可恢复故障，无限重试会耗尽资源，必须通过 harness 降级到 Claude 备用模型。引入 SemanticLossError 中断长文本，并补充了包含 replay_input 的审计级失败样本表。
+99dd45c3742cee767b0a050e80a10d8a8ff581c9	2026-12-05T20:24:26+08:00	refactor(A2): move audit taxonomy from test to production workflow
+26d6b96c96dd54782f6362f01b0f31244fd4bfb9	2026-12-05T06:36:08+08:00	refactor(A2): fix tuple unpacking and implement production-level A/B test workflow
+a04503c7abaab2d77d227010befb0ee8d5344cc0	2026-12-05T06:32:27+08:00	refactor(A2): remove global metrics singleton, implement real tool invocation and isolated A/B scenarios with output quality comparison
+d1f345e40386bd59746f2e992b40de8e05cc3e5c	2026-12-05T06:23:34+08:00	refactor(A2): aligned production code with SRE metrics and fixed parameter mismatch
+9499849bfa5ef2076be77ec8898393a768100a60	2026-12-05T06:03:59+08:00	refactor(A2): aligned production code with SRE metrics and fixed parameter mismatch
+c2da4f1e6288f32909489990d3451598e91f20a5	2026-12-05T05:43:02+08:00	feat(A2): integrate real production SRE metrics and A/B testing
+70874e7a2081eac218408efae2395d61a6872b2c	2026-12-05T05:26:12+08:00	refactor(A2): inject real fault modes and SRE audit into production code
+914da745b9d6bd5bbbe01499d782ef9a597230fa	2026-12-05T05:10:55+08:00	test(A2): chaos engineering with statistical distribution
+be20177bccf6ae50609e034f1a8288340cc21098	2026-12-05T05:03:30+08:00	test(A2): isolated A/B scenarios with sample-level SRE audit
+09d79b014e4367a59b53c9931b45a262b9269cb8	2026-12-04T17:34:29+08:00	test: move a2_sre_v8 into tests/
+8e257b30b6712bf466413334de10adc1e86687fe	2026-12-04T17:34:23+08:00	feat: dynamic context injection and experience_vector in evidence review
+ea3e0a9e1e45d1dc4a791f0ee41806d03b73db09	2026-12-04T17:33:19+08:00	fix: unify evidence_strength key and load NODE_REQS from YAML
+0f0e3c9e02ed1c11f50519bf8fd50e62b3f2b02e	2026-12-04T17:28:53+08:00	chore: untrack .ipynb_checkpoints and ignore them globally
+808856bfd5f5fb25bcbc9f4f565ee5f273f20efd	2026-12-04T15:04:25+08:00	feat: introduce experience-vector based rule engine with gap analysis
+af02939327b562fdfe2e7089f370b845d36d3cb3	2026-12-04T14:04:18+08:00	docs: update README
+301322ba75fbf825889929d507494426f5cf285d	2026-12-04T14:04:18+08:00	docs: update README
+b42045eea142dd7e389d4fa8b8a06a9fe215e7ad	2026-12-03T23:14:47+08:00	Merge branch 'reliability-lab': A-line MVP complete
+958241722b87bb6b69287ac8ec7d81bd57373904	2026-12-03T22:49:16+08:00	chore: clean up iteratives, add ADR-005 and .gitignore
+d8fe31d3d840bed42b2647557e710ef5ec6543ae	2026-12-03T17:22:23+08:00	feat(A2): refactor real harness metrics & structure failure taxonomy. Node A2 passed AI gate.
+2fa4387f8c98ea61e03bfbc586a8fe4048586c6c	2026-12-02T05:29:05+08:00	test(A2): add failure classification stats and token budget behavior constraints
+6a79a07b799efe238c50d8b68a8dfcce69a27b10	2026-12-02T04:50:36+08:00	pin anthropic==0.125.0 (old httpx stack), future claude api ready
+3e97d54ca4f954630e50fb4e89e19cce1dd0e0b1	2026-11-30T21:32:44+08:00	feat: complete streamlit web console with dynamic context injection
+b679956aa2959ef680842d6d1f768685597d9e34	2026-11-30T17:54:42+08:00	docs: add visual guide for A1 node evaluation process
+ba4d84b2386fe3526e023b652c689946f344fbf9	2026-11-30T17:06:19+08:00	docs: add Ontology meta-model class diagram to README
+06574a21363b0430eb096c05d37febcc29c1bbe6	2026-11-30T16:40:43+08:00	feat(A1): node A1 passed the AI evidence gate. System verified.
+d582dd2ff0c3f56009fc408abb8213820d360150	2026-11-30T16:39:23+08:00	fix(test): read git history from file and add env metadata to trace log
+72bcb52388ad620c44f76737248549b823634ce9	2026-11-30T16:34:25+08:00	fix(harness): raise exception on max retries to make agent fallback reachable
+c12056af063483a98357e2a0771175206718ec67	2026-11-30T16:31:52+08:00	fix(harness): raise exception on max retries to make agent fallback reachable
+cd272a207d4e926f898e59725e627de6c8bbb303	2026-11-30T16:23:45+08:00	arch(A1): decision to use sequential over routing (no branching needed) and parallel (strict data dependency barrier exists)
+66c2b318de33e01d3512fc333a378c15171730a7	2026-11-30T16:23:45+08:00	docs(A1): update architecture note and pipeline test structure
+2f372913f7109b7327c661af3995352d5db1d7dc	2026-11-30T16:11:10+08:00	docs(A1): add LLM-total-failure trace. Decision: chose sequential over routing because strict dependency exists; chose static methods for tools to avoid state pollution.
+0cf2cdc0eeb1058f8c447821382fc8f916faa992	2026-11-30T16:09:17+08:00	docs(A1): add retry boundaries and fallback impact. Chose stateless static methods for Tool registration to avoid context pollution.
+454e400e5611b6cb23bffd636086da2226c4bdd2	2026-11-30T15:42:42+08:00	feat(A1): implement sequential agent workflow with fallback strategy. Chose sequential over routing due to strict step dependencies.
+ae66070320c2716f687b5cf8b7639bad1a732d57	2026-11-30T15:37:27+08:00	feat: complete AI-driven evidence review and rule gate pipeline
+cde752f72c5b88b0fe65b8ccda59c7c643a320a2	2026-11-30T15:27:00+08:00	feat: implement lightweight ontology rule engine and cli tools
+973969d17e0134e5970cb68f44a7d391df078ded	2026-11-30T15:21:24+08:00	feat: implement lightweight ontology rule engine with parallel limits and evidence gates
+b0a709522dffa990338817a76ece516e76592725	2026-11-30T09:51:13+08:00	feat: multi-LLM harness (DeepSeek + Claude via Atoms), pin httpx==0.27.2 for compat
+b9ee9b9c568d2ab92863550b63825b38afc214a6	2026-11-27T17:55:19+08:00	docs: record two-server runtime topology
+c377be304684051ea14449d420fee07dc030fb7b	2026-11-27T17:35:56+08:00	fix(evidence): capture remote ollama inventory, remove empty placeholder files
+ccd1f8fb47a6a5f8b4649c4ac7744b5bffd271af	2026-11-27T17:11:00+08:00	chore: freeze verified RAG baseline
+255f8bc65aa0200b55ba6131c05a09f4f51b03fc	2026-11-23T16:24:29+08:00	docs: ParamMiner README 增加在线体验与复现指引
+02e49ab6b69ed8adb7816648094837b98e892b9c	2026-11-23T10:38:05+08:00	feat: add Dify app evidence and update capability graph
+6d54279d5786fc9ca98939fe4586a869cd3ab0b8	2026-11-19T17:05:50+08:00	docs: lead with mermaid arch and competency graph, keep framework png as collapsible supplement
+1d8b8711831ffa8ec5198486adba3e88fc5bcf8a	2026-11-19T15:56:32+08:00	docs: add README as project entry with S1 evidence summary
+ae45995f2da8d95bf47281b01e0f08c9724bc03d	2026-11-19T15:27:59+08:00	chore: track graph source files and framework assets, ignore jupyter checkpoints
+a0734818bc2afc08990ab073f4abe7df3b130d6c	2026-11-19T15:15:10+08:00	docs: add S1 retrieval tuning log with failure sample and metric rationale
+8c66861268a1309541a78bbfced248fa7e5fcd19	2026-11-18T16:33:26+08:00	docs: add ADR-001~004 and Proof-of-Work entry
+5bfce2afc1c7825111e12bce7441d745c37a1e88	2026-11-17T17:55:22+08:00	chore: ignore Vim swap files and remove stray .swp
+612ac9ad64f6bb4f54e4da726258f5e62342ab30	2026-11-17T16:43:11+08:00	chore: initialize AI career graph MVP repo

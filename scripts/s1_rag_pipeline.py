@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 
+from dotenv import load_dotenv
 from openai import OpenAI
 
 from rag_evaluator import (
@@ -20,8 +21,10 @@ from rag_evaluator import (
     retrieval_metrics,
 )
 
+load_dotenv()
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-DATASET_PATH = Path("data/s1_eval_dataset.json")
+DATASET_PATH = Path("evaluation/s1_eval_dataset.json")
 
 
 def load_dataset(project_root):
@@ -62,36 +65,53 @@ def _usage_dict(response):
     }
 
 
-class OllamaOpenAIClient:
-    """Ollama 的 OpenAI 兼容客户端；只使用本地服务，不读取云端密钥。"""
+class DeepSeekSiliconFlowClient:
+    """DeepSeek 负责生成／评审，硅基流动负责 bge-m3 Embedding。"""
 
-    def __init__(self, base_url=None, llm_model=None, embedding_model=None):
-        base_url = base_url or os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
-        base_url = base_url.rstrip("/")
-        if not base_url.endswith("/v1"):
-            base_url += "/v1"
-        self.llm_model = llm_model or os.getenv(
-            "OLLAMA_LLM_MODEL", "qwen2.5:7b-instruct-q4_K_M"
-        )
+    def __init__(self, llm_model=None, embedding_model=None):
+        deepseek_key = os.getenv("DEEPSEEK_API_KEY")
+        siliconflow_key = os.getenv("SILICONFLOW_API_KEY")
+        missing = [
+            name
+            for name, value in (
+                ("DEEPSEEK_API_KEY", deepseek_key),
+                ("SILICONFLOW_API_KEY", siliconflow_key),
+            )
+            if not value
+        ]
+        if missing:
+            raise ValueError(f"缺少环境变量: {', '.join(missing)}")
+
+        self.llm_model = llm_model or os.getenv("DEEPSEEK_MODEL", "deepseek-chat")
         self.embedding_model = embedding_model or os.getenv(
-            "OLLAMA_EMBED_MODEL", "bge-m3:latest"
+            "SILICONFLOW_EMBED_MODEL", "BAAI/bge-m3"
         )
-        self.client = OpenAI(
-            base_url=base_url,
-            api_key="ollama",
+        self.llm_provider = "deepseek_api"
+        self.embedding_provider = "siliconflow_api"
+        self.llm_client = OpenAI(
+            base_url=os.getenv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
+            api_key=deepseek_key,
+            timeout=180,
+            max_retries=0,
+        )
+        self.embedding_client = OpenAI(
+            base_url=os.getenv(
+                "SILICONFLOW_BASE_URL", "https://api.siliconflow.cn/v1"
+            ),
+            api_key=siliconflow_key,
             timeout=180,
             max_retries=0,
         )
 
     def embed(self, texts):
-        response = self.client.embeddings.create(
+        response = self.embedding_client.embeddings.create(
             model=self.embedding_model,
             input=texts,
         )
         return [item.embedding for item in response.data]
 
     def chat(self, system_prompt, user_prompt, max_tokens=500):
-        response = self.client.chat.completions.create(
+        response = self.llm_client.chat.completions.create(
             model=self.llm_model,
             messages=[
                 {"role": "system", "content": system_prompt},
@@ -367,7 +387,9 @@ def run_evaluation(project_root, client, output_dir=None):
         "query_count": len(dataset["queries"]),
         "llm_model": getattr(client, "llm_model", "test-double"),
         "embedding_model": getattr(client, "embedding_model", "test-double"),
-        "usage_source": "ollama_openai_response_usage",
+        "llm_provider": getattr(client, "llm_provider", "test-double"),
+        "embedding_provider": getattr(client, "embedding_provider", "test-double"),
+        "usage_source": "deepseek_and_siliconflow_openai_response_usage",
     }
     report = {
         "schema_version": "s1-real-rag-evaluation-v1",
@@ -407,7 +429,6 @@ def run_evaluation(project_root, client, output_dir=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--validate-data", action="store_true", help="只校验评估集，不调用模型")
-    parser.add_argument("--base-url")
     parser.add_argument("--llm-model")
     parser.add_argument("--embed-model")
     parser.add_argument("--output-dir")
@@ -421,8 +442,7 @@ def main():
         )
         return 0
 
-    client = OllamaOpenAIClient(
-        base_url=args.base_url,
+    client = DeepSeekSiliconFlowClient(
         llm_model=args.llm_model,
         embedding_model=args.embed_model,
     )

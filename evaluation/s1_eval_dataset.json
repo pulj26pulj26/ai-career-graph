@@ -1,0 +1,55 @@
+{
+  "schema_version": "s1-eval-dataset-v1",
+  "description": "基于仓库真实图谱与可靠性文档的六样本冒烟评估集；用于验证流水线，不代表大规模泛化能力。",
+  "top_k": 3,
+  "hybrid_weights": {
+    "semantic": 0.7,
+    "keyword": 0.3
+  },
+  "documents": [
+    "graph/edges.yaml",
+    "graph/nodes.yaml",
+    "graph/rules.yaml",
+    "graph/experience_vector.yaml",
+    "docs/a1-orchestration-design.md",
+    "docs/a2-reliability-matrix.md"
+  ],
+  "queries": [
+    {
+      "id": "Q01",
+      "query": "M1 迁移边携带什么工件，并在 A2 的哪个环节被消费？",
+      "relevant_docs": ["graph/edges.yaml"],
+      "required_facts": ["评估指标定义 + 失败样本分类表", "A2 / 组件级指标设计"]
+    },
+    {
+      "id": "Q02",
+      "query": "A2 节点声明的 strong 前置节点是哪一个？",
+      "relevant_docs": ["graph/nodes.yaml"],
+      "required_facts": ["A1"]
+    },
+    {
+      "id": "Q03",
+      "query": "图谱最多允许同时激活几个节点？",
+      "relevant_docs": ["graph/rules.yaml"],
+      "required_facts": ["2"]
+    },
+    {
+      "id": "Q04",
+      "query": "strong 前置依赖采用什么策略，是否直接阻断？",
+      "relevant_docs": ["graph/rules.yaml"],
+      "required_facts": ["warn_and_allow", "允许进入"]
+    },
+    {
+      "id": "Q05",
+      "query": "S2 节点的 evidence_strength 目标评分是多少？",
+      "relevant_docs": ["graph/experience_vector.yaml"],
+      "required_facts": ["4"]
+    },
+    {
+      "id": "Q06",
+      "query": "SemanticLossError 触发时系统应返回什么状态，是否切换备用模型？",
+      "relevant_docs": ["docs/a2-reliability-matrix.md", "docs/a1-orchestration-design.md"],
+      "required_facts": ["abort", "不"]
+    }
+  ]
+}

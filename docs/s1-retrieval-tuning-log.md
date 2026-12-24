@@ -17,15 +17,18 @@
 
 ## 2. 当前可复现评估：仓库六样本流水线
 
-当前实现不再把上述三个分数写入绘图代码，而是使用 `data/s1_eval_dataset.json` 中的六个固定查询、六个真实仓库文档和逐查询相关标签：
+当前实现不再把上述三个分数写入绘图代码，而是使用 `evaluation/s1_eval_dataset.json` 中的六个固定查询、六个真实仓库文档和逐查询相关标签：
 
 ```bash
 # 只校验数据，不调用模型
 python scripts/s1_rag_pipeline.py --validate-data
 
-# 本地 Ollama 实际评估；模型名可通过参数覆盖
+# DeepSeek API 生成与评审，硅基流动 API 提供 bge-m3 Embedding
+# 密钥只从 DEEPSEEK_API_KEY、SILICONFLOW_API_KEY 环境变量读取
 python scripts/s1_rag_pipeline.py
 ```
+
+默认模型为 `deepseek-chat` 与 `BAAI/bge-m3`，可分别用 `--llm-model`、`--embed-model` 或对应环境变量覆盖。Base URL 也只从环境变量读取；密钥不得写入评估集、报告、命令行或 Git。
 
 流水线使用同一文档版本和 Top-3，分别运行纯向量与混合检索；只有混合检索进入生成和评审，避免重复生成。这里的混合检索是仓库内独立实现，分数不与 Dify 的历史融合分数混用。
 

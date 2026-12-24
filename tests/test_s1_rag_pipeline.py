@@ -1,4 +1,4 @@
-"""S1 真实流水线的离线测试；FakeClient 不访问 Ollama。"""
+"""S1 真实流水线的离线测试；FakeClient 不访问任何外部 API。"""
 
 import hashlib
 import json
@@ -11,7 +11,9 @@ import pytest
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
+import s1_rag_pipeline as pipeline_module
 from s1_rag_pipeline import (
+    DeepSeekSiliconFlowClient,
     HybridRetriever,
     _cosine_similarity,
     load_dataset,
@@ -77,7 +79,7 @@ class FakeClient:
 
 
 def copy_evaluation_inputs(tmp_path):
-    dataset_path = Path("data/s1_eval_dataset.json")
+    dataset_path = Path("evaluation/s1_eval_dataset.json")
     target = tmp_path / dataset_path
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy(PROJECT_ROOT / dataset_path, target)
@@ -218,7 +220,7 @@ def test_zero_vector_is_rejected():
 
 def test_dataset_rejects_unknown_relevant_document(tmp_path):
     copy_evaluation_inputs(tmp_path)
-    path = tmp_path / "data" / "s1_eval_dataset.json"
+    path = tmp_path / "evaluation" / "s1_eval_dataset.json"
     dataset = json.loads(path.read_text(encoding="utf-8"))
     dataset["queries"][0]["relevant_docs"] = ["not-in-corpus.md"]
     path.write_text(json.dumps(dataset), encoding="utf-8")
@@ -232,3 +234,40 @@ def test_pipeline_contains_no_random_score_generation():
 
     assert "random.uniform" not in source
     assert "eval_script.py" not in source
+
+
+def test_provider_client_requires_both_keys_without_printing_them(monkeypatch):
+    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.delenv("SILICONFLOW_API_KEY", raising=False)
+
+    with pytest.raises(ValueError) as error:
+        DeepSeekSiliconFlowClient()
+
+    assert "DEEPSEEK_API_KEY" in str(error.value)
+    assert "SILICONFLOW_API_KEY" in str(error.value)
+
+
+def test_provider_client_separates_deepseek_and_siliconflow(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "test-deepseek-key")
+    monkeypatch.setenv("SILICONFLOW_API_KEY", "test-siliconflow-key")
+    created = []
+
+    class FakeOpenAI:
+        def __init__(self, **kwargs):
+            created.append(kwargs)
+
+    monkeypatch.setattr(pipeline_module, "OpenAI", FakeOpenAI)
+    client = DeepSeekSiliconFlowClient()
+
+    assert client.llm_provider == "deepseek_api"
+    assert client.embedding_provider == "siliconflow_api"
+    assert client.llm_model == "deepseek-chat"
+    assert client.embedding_model == "BAAI/bge-m3"
+    assert created[0]["base_url"] == "https://api.deepseek.com"
+    assert created[1]["base_url"] == "https://api.siliconflow.cn/v1"
+    assert created[0]["api_key"] != created[1]["api_key"]
+
+
+def test_dataset_is_versioned_outside_ignored_data_directory():
+    assert pipeline_module.DATASET_PATH.parts[0] == "evaluation"
+    assert (PROJECT_ROOT / pipeline_module.DATASET_PATH).is_file()

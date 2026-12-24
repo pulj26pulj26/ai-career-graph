@@ -67,7 +67,7 @@ def test_default_acceptance_set_covers_six_nodes_with_correct_sources():
     assert "scripts/multi_agent_protocol.py" in by_node["A3"]
     assert "docs/evidence/s1_generation_eval.json" in by_node["S1"]
     assert "scripts/s1_rag_pipeline.py" in by_node["S1"]
-    assert "data/s1_eval_dataset.json" in by_node["S1"]
+    assert "evaluation/s1_eval_dataset.json" in by_node["S1"]
     assert "docs/evidence/a2_fault_injection_audit.json" in by_node["A2"]
     assert "docs/evidence/a2_production_audit.json" not in by_node["A2"]
     assert "scripts/run_a1_audit.py" in by_node["A1"]

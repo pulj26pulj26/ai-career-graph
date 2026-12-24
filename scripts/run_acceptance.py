@@ -51,7 +51,7 @@ ACCEPTANCE_SET = [
     {
         "node": "S1",
         "artifacts": [
-            "data/s1_eval_dataset.json",
+            "evaluation/s1_eval_dataset.json",
             "scripts/rag_evaluator.py",
             "scripts/s1_rag_pipeline.py",
             "scripts/plot_retrieval.py",

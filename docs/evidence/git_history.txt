@@ -1,12 +1,20 @@
-c353648	2026-12-24	fix(S1): load dotenv from explicit project path
-0024a25	2026-12-24	fix(S1): version evaluation data and declare actual providers
-2480b73	2026-12-24	fix(S1): replace synthetic scores with reproducible RAG evaluation
-e26fb77	2026-12-24	test(A1/A2): regenerate controlled reliability evidence
-666f425	2026-12-24	fix(A1/A2): add reproducible controlled evidence audits
-ce7acdd	2026-12-24	fix(evidence): validate review contract and acceptance inputs
-b874cb4	2026-12-24	fix(graph): align rule gates and console activation state
-2b55565	2026-12-24	fix(A1/A2): isolate retry control and verify fallback paths
-d03c220	2026-12-09	chore: execute methodology v0.1 acceptance review. Real audit reveals early nodes (A1/A2/S1) lack structured logs, proving system objectivity.
-bc765cd	2026-12-09	fix(A1): 修复 query_db 工具调用逻辑，对齐代码与架构文档
-d91813d	2026-12-09	fix(A1): 实现 _fallback 方法返回真实安全文本 —— 选择安全模式(Safe Mode) 而非抛出异常，是为了保证上游业务流的连贯性。
-0825644	2026-12-09	docs: standardize ADR file naming sequence and resolve missing ADR-006
+9e755c7f258872984c5bafcca18502a1072db24c	2026-12-25T06:14:38+08:00	fix(reliability): align model gateway and evidence documentation
+5388962b2be91f467bc8f31fee3a4897f4b0f84d	2026-12-25T05:47:04+08:00	docs(S3): align decisions with measured prompt evidence
+5e5c15fafd5f81536f582f55e319041f80d1f8be	2026-12-25T05:25:15+08:00	test(S2): record reproducible DeepSeek paired experiment
+e4770bdd7400dcbaed0fa911b46a562ef4d68abd	2026-12-25T05:23:12+08:00	fix(S2): add replayable paired experiment and isolate overclaims
+bb541a2b6ac7cdbba9b726d25ff81b15218fd504	2026-12-25T04:50:40+08:00	chore(evidence): preserve quarantine provenance and correct limitations
+beb95bc2388b21e9ee6e6be3d239cbfeafab900d	2026-12-25T04:24:37+08:00	test(A3): record controlled collaboration and conflict evidence
+6a0e18f9335e09cf7d237d44a392fc05817acb73	2026-12-25T04:21:34+08:00	fix(A3): enforce protocol contracts and reproducible collaboration
+f8c85b8b1ac11e3b8ab6bc577676de4f763ee15e	2026-12-24T21:34:34+08:00	test(S1): record real API evaluation and failure analysis
+c3536488e746be39a024dad0eee7a537a72d0e8f	2026-12-24T21:13:33+08:00	fix(S1): load dotenv from explicit project path
+0024a25213d1e1989fcccd6dda7fdf1c1fdb7234	2026-12-24T21:04:19+08:00	fix(S1): version evaluation data and declare actual providers
+2480b736769763bfa7e0a807d79415be174214ba	2026-12-24T20:36:37+08:00	fix(S1): replace synthetic scores with reproducible RAG evaluation
+e26fb775c33fd05292281ea26b940988813d9e93	2026-12-24T20:24:39+08:00	test(A1/A2): regenerate controlled reliability evidence
+666f425da72ed18c211349b655024730c305e9e4	2026-12-24T20:23:24+08:00	fix(A1/A2): add reproducible controlled evidence audits
+ce7acddf5fd872ff9c91c7c3c53ff2b71eb68cb0	2026-12-24T20:09:53+08:00	fix(evidence): validate review contract and acceptance inputs
+b874cb4df1fff714204a488de36610a0c3395cc7	2026-12-24T19:51:12+08:00	fix(graph): align rule gates and console activation state
+2b55565c09810454d4b3d30adfd310ea077a8bcc	2026-12-24T17:57:45+08:00	fix(A1/A2): isolate retry control and verify fallback paths
+d03c220f4046c193970ed2d71f0862ea01d278ca	2026-12-09T18:04:12+08:00	chore: execute methodology v0.1 acceptance review. Real audit reveals early nodes (A1/A2/S1) lack structured logs, proving system objectivity.
+bc765cd4427050c42fa0246c3d8c2519700d7527	2026-12-09T17:55:08+08:00	fix(A1): 修复 query_db 工具调用逻辑，对齐代码与架构文档
+d91813df3b8eac6d225c8b25293cd300f4e80d9b	2026-12-09T17:08:25+08:00	fix(A1): 实现 _fallback 方法返回真实安全文本 —— 选择安全模式(Safe Mode) 而非抛出异常，是为了保证上游业务流的连贯性。
+08256449c8682585ada020373e55fd057a52edd9	2026-12-09T15:09:44+08:00	docs: standardize ADR file naming sequence and resolve missing ADR-006

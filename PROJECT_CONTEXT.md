@@ -4,7 +4,7 @@
 
 AI Career Graph 是以 GitHub 为原生证据载体的 AI 职业岗位图谱与自动化能力审查引擎。能力声称必须能回溯到代码、日志、实验、原始响应、统计结果和工程决策，不能用课程证书、静态 README、随机分数或不可复现结果替代。
 
-当前工作分支：`evidence-v0.1.1`。首轮真实六节点验收已执行：A2、A3、S1、S2、S3 为 **VERIFIED**，A1 为 **WARN**，禁止描述为“6/6 通关”或“全图完成”。首轮报告提交为 `0ea2c36`，来源 HEAD 为 `7550c30`；后续提交身份以 Git 历史为准。
+当前工作分支：`evidence-v0.1.1`。六节点最终均为 **VERIFIED**，其中 A1、A3、S2 在第二次尝试后通过。首轮报告提交为 `0ea2c36`，保留 5 VERIFIED＋A1 WARN；A1 单独复核报告提交为 `60180f70acbe3cdaf727895f099c4c1d7c48053c`。VERIFIED 不代表生产能力或一次审查通过。
 
 ## 2. 当前技术架构
 
@@ -23,7 +23,7 @@ AI Career Graph 是以 GitHub 为原生证据载体的 AI 职业岗位图谱与�
 
 | 节点 | 状态 | 当前证据 | 来源 |
 |---|---|---|---|
-| A1 | WARN | `docs/evidence/a1_trace_log.txt`；`docs/acceptance/report.json` A1 项 | 证据 `e26fb77`；审查 `0ea2c36`；需补齐 README 与历史决策提交的呈现 |
+| A1 | VERIFIED（第 2 次尝试） | `docs/evidence/a1_trace_log.txt`；`docs/acceptance/a1_rerun.json` | 证据 `e26fb77`；复核 `60180f7`；第一次为非法 uncertainty 评分 error |
 | A2 | VERIFIED | `docs/evidence/a2_fault_injection_audit.json`；首轮报告 A2 项 | 证据 `e26fb77`；审查 `0ea2c36` |
 | A3 | VERIFIED（第 2 次尝试） | `docs/evidence/a3_collab_log.txt`、`a3_collab_fail_log.txt`；首轮报告 A3 项 | 证据 `beb95bc`；审查 `0ea2c36` |
 | S1 | VERIFIED | `docs/evidence/s1_eval_report.json`、`s1_generation_eval.json`；首轮报告 S1 项 | 证据 `f8c85b8`；审查 `0ea2c36` |
@@ -73,4 +73,4 @@ Dify＋Ollama、Qwen2.5、AutoDL 云边链路和旧“混合检索区分度 0.01
 
 ## 7. 当前操作约束
 
-首轮真实验收报告已冻结在 `0ea2c36`，不得覆盖或修改。A1 当前保持 WARN；补齐 README 编排声明和历史提交证据后，单独复核必须写入 `docs/acceptance/a1_rerun.json`，并再次获得 1—3 次 DeepSeek 调用的明确授权。A3 与 S2 首轮均为第二次尝试通过，第一次 error 详情未保存，不能声称一次通过。后续运行器保存逐次状态与脱敏原因。最终只推送 `evidence-v0.1.1`，不直接推送 `main`。
+首轮真实验收报告冻结在 `0ea2c36`，A1 单独复核报告冻结在 `60180f7`，均不得覆盖或修改。当前六节点最终均为 VERIFIED；A1、A3、S2 为第二次尝试通过。A1 第一次 error 是非法 uncertainty 评分，已在独立报告中保存；A3 与 S2 首轮第一次 error 详情未保存，不能追溯补写。后续能力变更需要新证据和新审查。最终只推送 `evidence-v0.1.1`，不直接推送 `main`。

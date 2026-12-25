@@ -14,27 +14,37 @@ Project: AI Career Graph Reliability Lab
 - **PLANNED**：只有方案或计划。
 - **KNOWN_GAP**：明确没有亲手完成过，不得包装成已有经验。
 
-## 首轮真实验收记录
+## 冻结验收记录
 
-- 验收来源 HEAD：`7550c303c7975281008a1abce47a3f79853b9deb`。
-- 冻结报告：`docs/acceptance/report.json`。
-- 报告提交：`0ea2c36c2c4adc836c233428fc0efbdb0ba7df2c`。
-- 报告 SHA256：`aac86526a64340c56c53cc783dd4a8d821d2ee6a85d6c9fe018442abe374e044`。
-- 结果：5 个 VERIFIED＋A1 WARN，不是全图通过。
-- A3、S2 均在第二次尝试后获得 VERIFIED；首轮运行器未保存第一次 error 的详情，因此不声称一次通过。
+首轮真实验收：
+
+- 来源 HEAD：`7550c303c7975281008a1abce47a3f79853b9deb`。
+- 报告：`docs/acceptance/report.json`；提交 `0ea2c36c2c4adc836c233428fc0efbdb0ba7df2c`。
+- SHA256：`aac86526a64340c56c53cc783dd4a8d821d2ee6a85d6c9fe018442abe374e044`。
+- 原始结果：5 个 VERIFIED＋A1 WARN，该历史结果不追溯修改。
+- A3、S2 在第二次尝试后通过；首轮第一次 error 详情未保存。
+
+A1 单独复核：
+
+- 来源 HEAD：`bd55453d63459fb5a21e58a2e4f3c968162232e2`。
+- 报告：`docs/acceptance/a1_rerun.json`；提交 `60180f70acbe3cdaf727895f099c4c1d7c48053c`。
+- SHA256：`5c55e3dea3d710e3d5198d406de35141c4b6af00d418b3ae6b6b0d79efbf964f`。
+- 第一次因非法 uncertainty 评分返回 error，第二次获得 VERIFIED，8 个锚点全部匹配。
+
+综合两轮冻结报告，六节点最终均为 VERIFIED；A1、A3、S2 不是一次通过。
 
 ## 六节点当前状态
 
 | 节点 | 状态 | 当前证据与验收来源 | 使用边界 |
 |---|---|---|---|
-| A1 Agent 任务编排与工具调用 | WARN | `docs/evidence/a1_trace_log.txt`；首轮报告 A1 项；审查提交 `0ea2c36` | 离线受控编排有证据；首轮未完整呈现 README 编排策略和历史决策提交，不是生产可用性证明 |
+| A1 Agent 任务编排与工具调用 | VERIFIED（第 2 次尝试） | `docs/evidence/a1_trace_log.txt`；`docs/acceptance/a1_rerun.json`；复核提交 `60180f7` | 顺序编排与受控故障路径通过最终复核；第一次为非法 uncertainty 评分 error，不是生产可用性证明 |
 | A2 Agent 可靠性设计与评估 | VERIFIED | `docs/evidence/a2_fault_injection_audit.json`；首轮报告 A2 项；审查提交 `0ea2c36` | 六场景故障注入通过复核；Token 为测试值，不代表生产能力 |
 | A3 多 Agent 协作与协议设计 | VERIFIED（第 2 次尝试） | `docs/evidence/a3_collab_log.txt`、`a3_collab_fail_log.txt`；首轮报告 A3 项；审查提交 `0ea2c36` | 确定性双 Agent 协议通过最终复核，不是 LLM 语义质量评估 |
 | S1 RAG 与 LLM 应用评估 | VERIFIED | `docs/evidence/s1_eval_report.json`、`s1_generation_eval.json`；首轮报告 S1 项；审查提交 `0ea2c36` | 6 查询；DeepSeek＋硅基流动 bge-m3；混合检索未显示收益 |
 | S2 实验设计与因果推断 | VERIFIED（第 2 次尝试） | `docs/evidence/s2_experiment_raw.json`、`s2_final_report.md`；首轮报告 S2 项；审查提交 `0ea2c36` | 42 次完整真实调用、7 份独立 JD；未检出差异不代表等效 |
 | S3 面向业务决策的建模与沟通 | VERIFIED | `docs/s3_business_memo.md`；首轮报告 S3 项；审查提交 `0ea2c36` | A 仅为下一轮验证候选基线；13.02% 是总 Token 减少，不是年化收益 |
 
-A1 只有在其单独复核报告实际返回 VERIFIED 后才能升级。首轮报告不得覆盖；A1 复核使用独立文件 `docs/acceptance/a1_rerun.json`。
+两份报告均不得覆盖或修改。后续代码或证据变化需要新的独立审查；当前 VERIFIED 不自动延伸到未来提交。
 
 ## 历史与未实现能力
 

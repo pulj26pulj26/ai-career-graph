@@ -2,15 +2,15 @@
 
 以 GitHub 为原生证据载体的 AI 职业岗位图谱与自动化能力审查引擎：用真实代码、日志、实验、原始响应和工程决策证明能力，而不是用课程证书、静态 README 或不可复现指标包装能力。
 
-当前分支为 `evidence-v0.1.1`。首轮真实六节点验收已执行并保存：A2、A3、S1、S2、S3 为 **VERIFIED**，A1 为 **WARN**。这不是“6/6 通关”或“全图完成”；EVIDENCE_READY 是验收前状态，现已被实际审查结果替换。
+当前分支为 `evidence-v0.1.1`。六节点最终均为 **VERIFIED**：A2、S1、S3 一次审查通过；A1、A3、S2 在第二次尝试后通过。VERIFIED 只表示当前证据通过最终审查，不代表生产可用性、模型质量或一次通过。
 
-首轮报告：`docs/acceptance/report.json`，提交 `0ea2c36c2c4adc836c233428fc0efbdb0ba7df2c`，SHA256 `aac86526a64340c56c53cc783dd4a8d821d2ee6a85d6c9fe018442abe374e044`。A3 和 S2 在第二次尝试后通过，首轮报告未保存第一次 error 的详情，因此不声称一次通过。
+首轮报告：`docs/acceptance/report.json`，提交 `0ea2c36c2c4adc836c233428fc0efbdb0ba7df2c`，SHA256 `aac86526a64340c56c53cc783dd4a8d821d2ee6a85d6c9fe018442abe374e044`，原样保留 5 VERIFIED＋A1 WARN。A1 单独复核报告：`docs/acceptance/a1_rerun.json`，提交 `60180f70acbe3cdaf727895f099c4c1d7c48053c`，SHA256 `5c55e3dea3d710e3d5198d406de35141c4b6af00d418b3ae6b6b0d79efbf964f`。A1 第一次因非法 uncertainty 评分返回 error，第二次通过；A3 和 S2 的首轮第一次 error 详情未保存。
 
 ## 1. 当前证据状态
 
 | 节点 | 当前状态 | 主要证据 | 代码／证据来源 | 能证明什么，不能证明什么 |
 |---|---|---|---|---|
-| A1 Agent 任务编排与工具调用 | WARN | `docs/evidence/a1_trace_log.txt`；首轮报告 A1 项 | 代码 `2b55565`；证据 `e26fb77`；审查 `0ea2c36` | 实现与故障路径有证据，但首轮未完整呈现编排决策链；不证明生产可用性 |
+| A1 Agent 任务编排与工具调用 | VERIFIED（第 2 次尝试） | `docs/evidence/a1_trace_log.txt`；`docs/acceptance/a1_rerun.json` | 代码 `2b55565`；证据 `e26fb77`；复核 `60180f7` | 顺序编排、工具注册、重试与降级证据通过最终复核；不证明生产可用性 |
 | A2 Agent 可靠性设计与评估 | VERIFIED | `docs/evidence/a2_fault_injection_audit.json`；首轮报告 A2 项 | 代码 `2b55565`、`666f425`；证据 `e26fb77`；审查 `0ea2c36` | 六场景故障注入通过最终复核；Token 是测试值，不是 API usage |
 | A3 多 Agent 协作与协议设计 | VERIFIED（第 2 次尝试） | `docs/evidence/a3_collab_log.txt`、`docs/evidence/a3_collab_fail_log.txt`；首轮报告 A3 项 | 代码 `6a0e18f`；证据 `beb95bc`；审查 `0ea2c36` | 严格消息契约、冲突恢复和人工复核退出通过最终复核；不证明 LLM 语义质量 |
 | S1 RAG 与 LLM 应用评估 | VERIFIED | `docs/evidence/s1_eval_report.json`、`docs/evidence/s1_generation_eval.json`；首轮报告 S1 项 | 代码 `c353648`；证据 `f8c85b8`；审查 `0ea2c36` | 六样本真实评估流水线通过复核；不能外推为开放领域质量 |
@@ -164,7 +164,7 @@ experiments/              S2 真实实验执行与离线复核
 evaluation/               版本化评估集、实验配置与七份 JD
 docs/evidence/            当前证据；隔离材料不得重新挂载
 docs/review-quarantine/   可逆隔离副本及哈希清单
-docs/acceptance/          限制声明；新总验收报告尚未生成
+docs/acceptance/          两份冻结验收报告与限制声明
 tests/                    离线行为与契约回归
 PROOF_OF_WORK.md          六节点证据矩阵与可用口径
 evidence-status.md        状态定义与能力边界

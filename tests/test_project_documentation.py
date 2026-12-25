@@ -27,7 +27,8 @@ def test_overviews_do_not_restore_rejected_completion_or_provider_claims():
     ):
         assert rejected not in documents
     assert "retrieval-comparison.png" not in read("README.md")
-    assert "EVIDENCE_READY" in documents
+    assert "六节点最终均为 **VERIFIED**" in documents
+    assert "六节点均为 **EVIDENCE_READY**" not in documents
     assert "HISTORICAL_NOT_REVIEWED" in documents
 
 
@@ -129,6 +130,7 @@ def test_limitations_no_longer_describe_harness_fix_as_pending():
 
     assert "旧 `AIHarness` 仍存在" not in limitations
     assert "response.usage.total_tokens" in limitations
-    assert "首轮真实六节点验收已执行" in limitations
-    assert "A1 为 WARN" in limitations
-    assert "首轮报告不得覆盖" in limitations
+    assert "首轮真实六节点验收报告" in limitations
+    assert "其历史结果始终是 5 VERIFIED＋A1 WARN" in limitations
+    assert "六节点最终均为 VERIFIED" in limitations
+    assert "首轮报告和 A1 独立报告均不得覆盖" in limitations

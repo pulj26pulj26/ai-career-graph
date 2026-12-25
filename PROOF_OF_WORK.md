@@ -1,12 +1,12 @@
 # Proof of Work — AI Career Graph
 
-本档案把每项能力声称绑定到可复核工件、来源提交和适用边界。首轮真实验收已完成：A2、A3、S1、S2、S3 为 **VERIFIED**，A1 为 **WARN**。首轮报告位于 `docs/acceptance/report.json`，提交 `0ea2c36c2c4adc836c233428fc0efbdb0ba7df2c`，SHA256 `aac86526a64340c56c53cc783dd4a8d821d2ee6a85d6c9fe018442abe374e044`。A3 与 S2 在第二次尝试后通过，不声称一次通过。
+本档案把每项能力声称绑定到可复核工件、来源提交和适用边界。六节点最终均为 **VERIFIED**，A1、A3、S2 在第二次尝试后通过。首轮报告位于 `docs/acceptance/report.json`，提交 `0ea2c36c2c4adc836c233428fc0efbdb0ba7df2c`，SHA256 `aac86526a64340c56c53cc783dd4a8d821d2ee6a85d6c9fe018442abe374e044`，保留 5 VERIFIED＋A1 WARN。A1 独立报告位于 `docs/acceptance/a1_rerun.json`，提交 `60180f70acbe3cdaf727895f099c4c1d7c48053c`，SHA256 `5c55e3dea3d710e3d5198d406de35141c4b6af00d418b3ae6b6b0d79efbf964f`。
 
 ## 1. 六节点证据矩阵
 
 | 能力节点 | 可复核工件 | 来源提交 | 当前可支持的表述 | 明确不能声称 |
 |---|---|---|---|---|
-| A1 Agent 任务编排与工具调用 | `README.md`；`scripts/agent_workflow.py`；`scripts/audit_scenarios.py`；`scripts/run_a1_audit.py`；`docs/a1-orchestration-design.md`；`docs/evidence/a1_trace_log.txt`；`docs/evidence/git_history.txt` | 工作流 `2b55565`；审计 `666f425`；证据 `e26fb77`；编排决策 `cd272a207d4e926f898e59725e627de6c8bbb303`；首轮审查 `0ea2c36` 为 WARN | 实现了工具注册、顺序工作流、外层重试、语义损失中止和备用模型降级；顺序而非路由／并行的理由同时写入 README 和真实历史提交 | 首轮 VERIFIED、生产级 Agent、真实模型质量、生产 SLA 或真实 API Token 成本 |
+| A1 Agent 任务编排与工具调用 | `README.md`；`scripts/agent_workflow.py`；`scripts/audit_scenarios.py`；`scripts/run_a1_audit.py`；`docs/a1-orchestration-design.md`；`docs/evidence/a1_trace_log.txt`；`docs/evidence/git_history.txt`；`docs/acceptance/a1_rerun.json` | 工作流 `2b55565`；审计 `666f425`；证据 `e26fb77`；编排决策 `cd272a207d4e926f898e59725e627de6c8bbb303`；复核 `60180f7` 第 2 次尝试 VERIFIED | 实现了工具注册、顺序工作流、外层重试、语义损失中止和备用模型降级；顺序而非路由／并行的理由同时写入 README 和真实历史提交 | 一次审查通过、生产级 Agent、真实模型质量、生产 SLA 或真实 API Token 成本 |
 | A2 Agent 可靠性设计与评估 | `docs/a2-evaluation-report.md`；`docs/a2-reliability-matrix.md`；`docs/evidence/a2_fault_injection_audit.json`；`tests/test_agent_workflow.py` | 工作流 `2b55565`；审计 `666f425`；证据 `e26fb77` | 建立组件级指标、Failure Taxonomy 和六场景故障注入；降级率按 Workflow 运行数计算 | 生产监控、告警、自动回滚、并发容量或云服务可用性 |
 | A3 多 Agent 协作与协议设计 | `scripts/multi_agent_protocol.py`；`scripts/run_a3_audit.py`；`docs/a3-multi-agent-protocol.md`；`docs/evidence/a3_collab_log.txt`；`docs/evidence/a3_collab_fail_log.txt` | 代码 `6a0e18f`；证据 `beb95bc` | 实现 Parser／Critic 双 Agent、严格消息 Schema、真实 UTC／UUID、有限重解析与人工复核退出，并保存成功、冲突恢复和未解决冲突日志 | LLM 语义抽取效果、RAG 能力、分布式消息队列、网络容错或跨进程幂等 |
 | S1 RAG 与 LLM 应用评估 | `evaluation/s1_eval_dataset.json`；`scripts/s1_rag_pipeline.py`；`docs/s1-retrieval-tuning-log.md`；`docs/s1-generation-metrics.md`；`docs/evidence/s1_eval_report.json`；`docs/evidence/s1_generation_eval.json` | 流水线 `2480b73`、`0024a25`、`c353648`；证据 `f8c85b8` | 使用 DeepSeek 生成与评审、硅基流动 `BAAI/bge-m3` Embedding，完成六样本检索与生成评估，保留真实 usage 和失败标签 | 混合检索已经优于纯向量、开放领域泛化能力、LLM 评分是绝对真值 |
@@ -72,8 +72,8 @@ A 的总 Token 减少约 13.02%，只描述本次 42 次调用。货币成本必
 - A3 是严格双 Agent 协议靶子，不是多 Agent 语义质量证明。
 - S1 样本量只有 6，Q01 暴露了字面覆盖指标的误报。
 - S2 的独立样本量是 7，不是 42；当前未做等效性检验。
-- 首轮真实验收为 5 个 VERIFIED＋A1 WARN；A3／S2 是第二次尝试后通过，最终状态以冻结报告为准。
-- A1 只有在单独复核报告实际返回 VERIFIED 后才能升级，不能仅凭文档作者判断改写状态。
+- 首轮冻结报告保留 5 个 VERIFIED＋A1 WARN；A1 独立复核后，六节点最终均为 VERIFIED。
+- A1、A3、S2 都是第二次尝试后通过；A1 第一次为非法 uncertainty 评分 error，A3／S2 首轮第一次 error 详情未保存。
 
 ## 5. 历史材料与方法纪律
 

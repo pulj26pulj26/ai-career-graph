@@ -1,3 +1,6 @@
+946accc4546455609552b5354af3f53c91e6a782	2026-12-25T08:31:41+08:00	docs: synchronize final verified acceptance status
+60180f70acbe3cdaf727895f099c4c1d7c48053c	2026-12-25T08:11:42+08:00	test(A1): record verified orchestration evidence on second review
+bd55453d63459fb5a21e58a2e4f3c968162232e2	2026-12-25T07:23:26+08:00	docs(A1): retain historical orchestration decision in evidence
 d55b6b0d45d3364915bd06c577030ef7aca4aaf6	2026-12-25T07:21:57+08:00	fix(A1): expose sequential orchestration decision evidence
 0ea2c36c2c4adc836c233428fc0efbdb0ba7df2c	2026-12-25T07:03:00+08:00	test(acceptance): record five verified nodes and A1 warning
 7550c303c7975281008a1abce47a3f79853b9deb	2026-12-25T06:43:24+08:00	docs(evidence): record quarantine collection safeguard

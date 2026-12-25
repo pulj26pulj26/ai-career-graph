@@ -1,0 +1,51 @@
+[
+  {
+    "node": "A1",
+    "artifacts": [
+      "README.md",
+      "scripts/agent_workflow.py",
+      "scripts/audit_scenarios.py",
+      "scripts/run_a1_audit.py",
+      "tests/test_agent_workflow.py",
+      "docs/a1-orchestration-design.md",
+      "docs/a1-tool-registry.md",
+      "docs/evidence/inputs/controlled_summary_input.txt",
+      "docs/evidence/a1_trace_log.txt",
+      "docs/evidence/git_history.txt"
+    ],
+    "missing_files": [],
+    "attempts": 2,
+    "attempt_history": [
+      {
+        "attempt": 1,
+        "status": "error",
+        "reason": "审查异常: uncertainty 必须是 0—5 分的有限数值。"
+      },
+      {
+        "attempt": 2,
+        "status": "verified",
+        "reason": "README 与 ADR 明确记录选择顺序编排而非路由/并行的理由；git 历史中存在对应 commit message；代码包含工具注册、外层重试、SemanticLoss 中止、备用模型降级及指标聚合；受控故障注入轨迹覆盖工具失败、重试成功、降级成功、Token 截断中止、双模型失败并全部通过组件级断言。首轮 A1 为 WARN 的原因是编排决策链呈现不完整，本次补充的 README、设计文档与历史提交证据覆盖了该缺口。"
+      }
+    ],
+    "status": "verified",
+    "reason": "README 与 ADR 明确记录选择顺序编排而非路由/并行的理由；git 历史中存在对应 commit message；代码包含工具注册、外层重试、SemanticLoss 中止、备用模型降级及指标聚合；受控故障注入轨迹覆盖工具失败、重试成功、降级成功、Token 截断中止、双模型失败并全部通过组件级断言。首轮 A1 为 WARN 的原因是编排决策链呈现不完整，本次补充的 README、设计文档与历史提交证据覆盖了该缺口。",
+    "missing_signals": [],
+    "evidence_anchors": [
+      "当前任务链路是“读取文件 → 构造总结 Prompt → 调用模型”。后一步依赖前一步输出，存在严格的数据依赖屏障，因此选择**顺序编排**。",
+      "cd272a207d4e926f898e59725e627de6c8bbb303\t2026-11-30T16:23:45+08:00\tarch(A1): decision to use sequential over routing (no branching needed) and parallel (strict data dependency barrier exists)",
+      "454e400e5611b6cb23bffd636086da2226c4bdd2\t2026-11-30T15:42:42+08:00\tfeat(A1): implement sequential agent workflow with fallback strategy. Chose sequential over routing due to strict step dependencies.",
+      "- `RateLimitError`、`ServerError` 和其他 `LLMError`：主模型尝试耗尽后调用一次备用模型。",
+      "- `SemanticLossError`：返回 `abort`，不调用备用模型，避免同一超预算输入在备用模型上重复消耗。",
+      "全部场景及组件级断言：PASS",
+      "self.registry.register(\"read_file\", self._tool_read_file)",
+      "trace.append(\"[DEGRADED] 降级至 Claude 成功\")"
+    ],
+    "experience_vector": {
+      "complexity": 2.0,
+      "scale": 1.0,
+      "uncertainty": 2.0,
+      "autonomy": 2.0,
+      "evidence_strength": 4.0
+    }
+  }
+]
